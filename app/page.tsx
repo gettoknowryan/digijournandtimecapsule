@@ -26,7 +26,8 @@ import {
   UserRound,
 } from "lucide-react";
 import { Entry, blank, day, faces, moods, samples } from "./model";
-import Editor, { Attachment } from "./Editor";
+import Editor from "./Editor";
+import DiaryBook from "./DiaryBook";
 import Landscape from "./Landscape";
 import Reminder from "./Reminder";
 
@@ -571,6 +572,8 @@ export default function Home() {
       </main>
       <dialog
         ref={dialog}
+        className={modal === "read" && !entry.locked ? "book-dialog" : ""}
+        aria-label={modal === "read" ? entry.title : undefined}
         onCancel={(ev) => {
           ev.preventDefault();
           close();
@@ -579,50 +582,29 @@ export default function Home() {
         <button className="close" aria-label="Close" onClick={close}>
           <X />
         </button>
-        {modal === "read" && (
-          <div className={"reading theme" + entry.theme}>
-            <small>{date(entry.created, true)}</small>
-            <h2>
-              {entry.title} {entry.sticker}
-            </h2>
-            {entry.locked ? (
-              <>
-                <LockKeyhole />
-                <p>Sealed until {new Date(entry.unlock).toLocaleString()}</p>
-                <Clock
-                  until={entry.unlock}
-                  reload={() => {
-                    close();
-                    api();
-                  }}
-                />
-              </>
-            ) : (
-              <>
-                <small>
-                  {entry.category} · {entry.mood}
-                </small>
-                <p>{entry.body}</p>
-                {entry.media.map((m, i) => (
-                  <Attachment key={i} src={m} />
-                ))}
-                {preview ? (
-                  <button className="primary" onClick={() => open("register")}>
-                    Create your journal
-                  </button>
-                ) : (
-                  <button
-                    className="primary"
-                    onClick={() => open("edit", entry)}
-                  >
-                    <PenLine />
-                    Edit entry
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-        )}
+        {modal === "read" &&
+          (entry.locked ? (
+            <div className="reading">
+              <small>{date(entry.created, true)}</small>
+              <h2>{entry.title}</h2>
+              <LockKeyhole />
+              <p>Sealed until {new Date(entry.unlock).toLocaleString()}</p>
+              <Clock
+                until={entry.unlock}
+                reload={() => {
+                  close();
+                  api();
+                }}
+              />
+            </div>
+          ) : (
+            <DiaryBook
+              initial={entry}
+              entries={results}
+              preview={preview}
+              edit={(e) => (preview ? open("register") : open("edit", e))}
+            />
+          ))}
         {modal === "edit" && (
           <Editor
             guest={!account}

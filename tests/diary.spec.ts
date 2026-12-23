@@ -136,3 +136,32 @@ test("seal from the editor, reload and inspect countdown", async ({ page }) => {
   await expect(page.locator("dialog")).toContainText("Sealed until");
   await expect(page.locator("dialog")).not.toContainText("Secret letter");
 });
+test("diary cover opens and the book cycles only through readable entries", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Read Golden hour by the sea" })
+    .click();
+  const book = page.locator(".volume");
+  await expect(book.locator(".book-cover")).toBeAttached();
+  await expect(book).toHaveClass(/rest/);
+  await expect(book.locator("h2")).toHaveText("Golden hour by the sea");
+  await book.locator(".snapshot img").click();
+  await expect(book).toHaveClass(/rest/);
+  await expect(book.locator("h2")).toHaveText("Little things lately");
+  await page.keyboard.press("ArrowLeft");
+  await expect(book).toHaveClass(/rest/);
+  await expect(book.locator("h2")).toHaveText("Golden hour by the sea");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Previous page" }).click();
+  await expect(book).toHaveClass(/rest/);
+  await expect(book.locator("h2")).toHaveText("A weekend away");
+  await book.locator(".writing p").click();
+  await expect(book).toHaveClass(/rest/);
+  await expect(book.locator("h2")).toHaveText("Golden hour by the sea");
+  await page.getByRole("button", { name: "Edit entry" }).click();
+  await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
+    "Golden hour by the sea",
+  );
+});
