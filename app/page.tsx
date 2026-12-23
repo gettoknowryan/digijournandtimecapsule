@@ -23,10 +23,12 @@ import {
   Mic,
   Video,
   MailOpen,
+  UserRound,
 } from "lucide-react";
-import { Entry, blank, day, faces, moods } from "./model";
+import { Entry, blank, day, faces, moods, samples } from "./model";
 import Editor, { Attachment } from "./Editor";
 import Landscape from "./Landscape";
+import Reminder from "./Reminder";
 
 const tabs = ["Journal", "Time Capsules", "Calendar"];
 const date = (n: number, full = false) =>
@@ -143,6 +145,8 @@ function Logo() {
 export default function Home() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [account, user] = useState("");
+  const [cloud, setCloud] = useState<{ url: string; key: string } | null>(null);
+  const preview = !!cloud && !account;
   const [ready, loaded] = useState(false),
     [busy, working] = useState(false);
   const [tab, go] = useState(0),
@@ -158,6 +162,7 @@ export default function Home() {
     [error, warn] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const started = useRef(false);
+  const reminderId = (cloud?.url || "local") + "/" + account;
   function reset() {
     search("");
     cat("");
@@ -175,17 +180,41 @@ export default function Home() {
     working(true);
     warn("");
     try {
-      const res = await fetch("/api/journal", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, ...payload }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        warn(data.error);
-        return false;
+      let data;
+      if (!cloud) {
+        const res = await fetch("/api/journal", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, ...payload }),
+        });
+        data = await res.json();
+        if (!res.ok) {
+          warn(data.error);
+          return false;
+        }
       }
-      setEntries(data.entries);
+      const config = cloud || data?.cloud;
+      if (config) {
+        setCloud(config);
+        const { journal } = await import("./cloud");
+        data = await journal(config, action, payload);
+      }
+      setEntries(
+        config && !data.account
+          ? samples().map((e) =>
+              e.unlock
+                ? {
+                    ...blank,
+                    id: e.id,
+                    created: e.created,
+                    title: e.title,
+                    unlock: e.unlock,
+                    locked: true,
+                  }
+                : e,
+            )
+          : data.entries,
+      );
       user(data.account || "");
       loaded(true);
       if (action !== "list") {
@@ -198,8 +227,12 @@ export default function Home() {
       }
       if (data.warning) warn(data.warning);
       return true;
-    } catch {
-      warn("Unable to reach the diary. Please try again.");
+    } catch (err) {
+      warn(
+        err instanceof Error
+          ? err.message
+          : "Unable to reach the diary. Please try again.",
+      );
     } finally {
       working(false);
     }
@@ -267,7 +300,13 @@ export default function Home() {
             aria-label="Account"
             onClick={() => open(account ? "account" : "login")}
           >
-            <span>{account ? account[0].toUpperCase() : "R"}</span>
+            <span>
+              {account ? (
+                account[0].toUpperCase()
+              ) : (
+                <UserRound className="mx-auto my-2" />
+              )}
+            </span>
             <ChevronDown />
           </button>
         </div>
@@ -301,28 +340,53 @@ export default function Home() {
                 ][tab]
               }
             </p>
-            <button
-              className="primary"
-              disabled={!ready || busy}
-              onClick={() => open("edit")}
-            >
-              {tab === 1 ? <Plus /> : <PenLine />}
-              {tab === 1 ? "New capsule" : "New entry"}
-            </button>
+            <div className="flex gap-3 items-center">
+              <button
+                className="primary"
+                disabled={!ready || busy}
+                onClick={() => open(cloud && !account ? "login" : "edit")}
+              >
+                {tab === 1 ? <Plus /> : <PenLine />}
+                {cloud && !account
+                  ? "Sign in to write"
+                  : tab === 1
+                    ? "New capsule"
+                    : "New entry"}
+              </button>
+              {preview && (
+                <button className="register" onClick={() => open("register")}>
+                  Create account
+                </button>
+              )}
+            </div>
           </div>
         </section>
+        {account && (
+          <Reminder
+            identity={reminderId}
+            settings={false}
+            write={() => {
+              go(0);
+              open("edit");
+            }}
+          />
+        )}
         {tab === 2 && (
           <Calendar selected={selected} choose={choose} entries={entries} />
         )}
         <section className="toolbar">
           <h2>
-            {selected
-              ? date(+new Date(selected + "T12:00"))
-              : filtered
-                ? "Results"
-                : tab === 1
-                  ? "Your capsules"
-                  : "Recent entries"}
+            {preview
+              ? tab === 1
+                ? "Sample capsules"
+                : "Sample entries"
+              : selected
+                ? date(+new Date(selected + "T12:00"))
+                : filtered
+                  ? "Results"
+                  : tab === 1
+                    ? "Your capsules"
+                    : "Recent entries"}
           </h2>
           <div className="actions">
             <label className="search">
@@ -467,7 +531,11 @@ export default function Home() {
                     aria-pressed={e.favorite}
                     disabled={busy}
                     onClick={() =>
-                      api("save", { entry: { ...e, favorite: !e.favorite } })
+                      preview
+                        ? open("login")
+                        : api("save", {
+                            entry: { ...e, favorite: !e.favorite },
+                          })
                     }
                   >
                     <Heart fill={e.favorite ? "currentColor" : "none"} />
@@ -491,9 +559,11 @@ export default function Home() {
         )}
         <footer>
           <LockKeyhole />{" "}
-          {account
-            ? "Private journal · Saved on this computer"
-            : "Local preview · Includes sample memories"}{" "}
+          {cloud
+            ? "Private journal · Supabase"
+            : account
+              ? "Private journal · Saved on this computer"
+              : "Local preview · Includes sample memories"}{" "}
           <button onClick={() => open(account ? "account" : "login")}>
             {account ? "Account" : "Sign in or register"}
           </button>
@@ -536,10 +606,19 @@ export default function Home() {
                 {entry.media.map((m, i) => (
                   <Attachment key={i} src={m} />
                 ))}
-                <button className="primary" onClick={() => open("edit", entry)}>
-                  <PenLine />
-                  Edit entry
-                </button>
+                {preview ? (
+                  <button className="primary" onClick={() => open("register")}>
+                    Create your journal
+                  </button>
+                ) : (
+                  <button
+                    className="primary"
+                    onClick={() => open("edit", entry)}
+                  >
+                    <PenLine />
+                    Edit entry
+                  </button>
+                )}
               </>
             )}
           </div>
@@ -566,7 +645,12 @@ export default function Home() {
           <div className="reading">
             <h2>My account</h2>
             <p>{account}</p>
-            <p>Your diary and backups are stored on this computer.</p>
+            <Reminder identity={reminderId} settings write={() => {}} />
+            <p>
+              {cloud
+                ? "Your journal and attachments are stored in Supabase."
+                : "Your diary and backups are stored on this computer."}
+            </p>
             <button
               className="primary"
               disabled={busy}
@@ -586,8 +670,9 @@ export default function Home() {
           >
             <h2>{modal === "login" ? "Sign in" : "Create account"}</h2>
             <p>
-              Local accounts save a separate private journal on this computer.
-              Preview entries stay in the guest session.
+              {cloud
+                ? "Sign in to keep your own private journal. Sample entries stay in the preview."
+                : "Local accounts save a separate private journal on this computer. Preview entries stay in the guest session."}
             </p>
             <label>
               Email

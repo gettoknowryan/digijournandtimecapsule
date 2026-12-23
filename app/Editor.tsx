@@ -50,6 +50,37 @@ export default function Editor({
   const [message, warn] = useState("");
   const [recording, record] = useState("");
   const [reading, setReading] = useState(false);
+  const [transcribe, toggleSpeech] = useState(false);
+  const [transcript, setTranscript] = useState("");
+  const recognition = useRef<SpeechRecognition | null>(null);
+  const Speech =
+    typeof window !== "undefined" &&
+    (window.SpeechRecognition || window.webkitSpeechRecognition);
+  function listen() {
+    if (!Speech || !transcribe) return;
+    try {
+      const speech = new Speech();
+      recognition.current = speech;
+      speech.continuous = true;
+      speech.lang = navigator.language;
+      speech.onresult = (event) => {
+        if (!alive.current || recognition.current !== speech) return;
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            const words = event.results[i][0].transcript;
+            setTranscript((previous) => (previous + " " + words).trim());
+          }
+        }
+      };
+      speech.onerror = () => {
+        if (alive.current)
+          warn("Transcription stopped. Your recording will still be attached.");
+      };
+      speech.start();
+    } catch {
+      warn("Speech recognition is unavailable. Recording will continue.");
+    }
+  }
   const preview = useRef<HTMLVideoElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const recorder = useRef<MediaRecorder | null>(null);
@@ -58,6 +89,7 @@ export default function Editor({
     alive.current = true;
     return () => {
       alive.current = false;
+      recognition.current?.abort();
       recorder.current?.stream.getTracks().forEach((t) => t.stop());
     };
   }, []);
@@ -109,6 +141,7 @@ export default function Editor({
         if (size > 7800000 && r.state === "recording") r.stop();
       };
       r.onstop = () => {
+        recognition.current?.stop();
         r.stream.getTracks().forEach((t) => t.stop());
         if (!alive.current) return;
         record("");
@@ -116,6 +149,7 @@ export default function Editor({
         else warn("Recording empty. Please try again.");
       };
       r.start(500);
+      listen();
       record(video ? "Video" : "Voice");
       if (video && preview.current) preview.current.srcObject = stream;
     } catch {
@@ -239,6 +273,58 @@ export default function Editor({
         )}
         <small>8 MB total</small>
       </div>
+      {Speech && (
+        <div>
+          <label className="flex gap-2 items-center">
+            <input
+              type="checkbox"
+              checked={transcribe}
+              disabled={waiting}
+              onChange={(v) => toggleSpeech(v.target.checked)}
+            />
+            Transcribe voice and video while recording
+          </label>
+          <small>
+            Your browser may send audio to its speech service. Review the text
+            before adding it.
+          </small>
+        </div>
+      )}
+      {transcript && (
+        <div>
+          <label>
+            Transcript preview
+            <textarea
+              value={transcript}
+              onChange={(v) => setTranscript(v.target.value)}
+            />
+          </label>
+          <div className="tools">
+            <button
+              type="button"
+              disabled={waiting}
+              onClick={() => {
+                const body = [e.body, transcript].filter(Boolean).join("\n\n");
+                if (body.length > 30000)
+                  return warn(
+                    "Shorten your entry before adding the transcript.",
+                  );
+                patch({ body });
+                setTranscript("");
+              }}
+            >
+              Add to entry
+            </button>
+            <button
+              type="button"
+              disabled={waiting}
+              onClick={() => setTranscript("")}
+            >
+              Discard
+            </button>
+          </div>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-3">
         <label>
           Category

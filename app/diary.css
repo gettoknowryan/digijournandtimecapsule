@@ -741,3 +741,19 @@ audio {
     mask-image: linear-gradient(transparent, #000 28%);
   }
 }
+.welcome .register {
+  background: #fff9efdf;
+  border: 1px solid #dcb99c;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #743f2e;
+}
+@media (max-width: 740px) {
+  .welcome .register {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+  .welcome .flex {
+    gap: 6px;
+  }
+}

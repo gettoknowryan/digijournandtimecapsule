@@ -56,6 +56,21 @@ test("create, record, search, calendar, update, delete on mobile", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "SpeechRecognition", {
+      value: class {
+        onresult?: (event: unknown) => void;
+        start() {
+          this.onresult?.({
+            resultIndex: 0,
+            results: [{ isFinal: true, 0: { transcript: "Test recording" } }],
+          });
+        }
+        stop() {}
+        abort() {}
+      },
+    });
+  });
   await page.goto("/");
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
@@ -64,6 +79,7 @@ test("create, record, search, calendar, update, delete on mobile", async ({
   await page.getByLabel("Journal text").fill("sailboat day");
   await page.locator("input[type=file]").setInputFiles("public/lake.jpg");
   await expect(page.locator("dialog img")).toHaveCount(1);
+  await page.getByLabel("Transcribe voice and video while recording").check();
   for (const type of ["Voice", "Video"]) {
     await click(type);
     const stop = page.getByRole("button", {
@@ -75,6 +91,14 @@ test("create, record, search, calendar, update, delete on mobile", async ({
   }
   await expect(page.locator(".attachments video")).toHaveCount(1);
   await expect(page.locator(".attachments audio")).toHaveCount(1);
+  await expect(page.getByLabel("Transcript preview")).toHaveValue(
+    "Test recording Test recording",
+  );
+  await page.getByLabel("Transcript preview").fill("Corrected transcript");
+  await click("Add to entry");
+  await expect(page.getByLabel("Journal text")).toHaveValue(
+    "sailboat day\n\nCorrected transcript",
+  );
   await click("Save entry");
   await expect(page.getByText("My test", { exact: true })).toBeVisible();
   await page.reload();

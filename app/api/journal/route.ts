@@ -59,6 +59,21 @@ function visible(e: Entry) {
     : e;
 }
 export async function POST(req: NextRequest) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  if (process.env.TOMONI_TEST !== "1" && (url || key)) {
+    // Only a publishable key may cross this boundary.
+    if (
+      !url ||
+      !/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url) ||
+      !key?.startsWith("sb_publishable_")
+    )
+      return fail("Check the Supabase URL and publishable key.", 503);
+    return NextResponse.json(
+      { cloud: { url, key } },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
   if (process.env.VERCEL)
     return fail("Configure cloud storage before deployment.", 503);
   if (
