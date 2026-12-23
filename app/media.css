@@ -1,0 +1,337 @@
+.plain-scrap {
+  display: contents;
+}
+.collection {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: 10% 9%;
+  gap: 32px;
+  scrollbar-width: thin;
+}
+.verso:has(.collection) {
+  grid-template-rows: 100%;
+  grid-template-columns: 100%;
+}
+.collection > * {
+  flex: none;
+}
+.collection .scrap {
+  width: 73%;
+}
+.memory-player {
+  position: relative;
+  cursor: default;
+  width: 100%;
+  color: #493b30;
+  line-height: 1.3;
+}
+.collection .memory-player:has(.film-print) {
+  transform: rotate(-3deg);
+}
+.collection .memory-player:has(.tape-player) {
+  width: 96%;
+  transform: rotate(2deg);
+}
+.memory-photo {
+  display: block;
+  height: clamp(104px, 17vh, 162px);
+  background: center/cover;
+  border: 6px solid #fffdf9;
+  box-shadow: 0 3px 10px #57381b30;
+  transform: rotate(-2deg);
+  margin: 6% 0;
+}
+.film-print {
+  background: #fffef9;
+  padding: 10px 10px 0;
+  box-shadow:
+    0 2px 3px #40301e24,
+    0 8px 18px #46332024;
+  border-radius: 3px;
+}
+.film-print:before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 32%;
+  width: 36%;
+  height: 28px;
+  background:
+    repeating-linear-gradient(94deg, #fff2 0 1px, transparent 1px 4px),
+    #cba483c7;
+  transform: rotate(6deg);
+  z-index: 1;
+  pointer-events: none;
+}
+.movie-window {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #2e2725;
+}
+.movie-window video,
+.writing .movie-window video {
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  margin: 0;
+  border-radius: 0;
+  width: 100%;
+  height: auto;
+}
+.movie-window button {
+  color: white;
+  background: #3f292577;
+  border: 2px solid #fffdf6df;
+  backdrop-filter: blur(4px);
+  border-radius: 50%;
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  box-shadow: 0 2px 8px #40291c30;
+}
+.movie-window button:hover {
+  background: var(--red);
+  color: white;
+  transform: scale(1.08);
+}
+.film-caption,
+.tape-label,
+.tape-transport,
+.clip-actions,
+.camera-choice,
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.film-caption {
+  justify-content: center;
+  padding: 10px 0;
+  font: 500 24px Caveat;
+}
+.tape-player {
+  padding: 12px 14px;
+  background: #435951;
+  border: 2px solid #344840;
+  box-shadow:
+    inset 0 2px #ffffff30,
+    0 4px #2a4038,
+    0 7px 12px #46332033;
+  border-radius: 12px;
+  color: #fff9ec;
+}
+.tape-label {
+  background: linear-gradient(
+    to top,
+    #cf7051 0 4px,
+    #f1ba6e 4px 8px,
+    #f7eacb 8px
+  );
+  color: #44362a;
+  padding: 4px 10px 13px;
+  border-radius: 5px;
+  font: 500 23px Caveat;
+}
+.spools {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-left: auto;
+  background: #2a3a34;
+  padding: 4px;
+  border-radius: 16px;
+}
+.spools i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 4px dashed #ffefd6;
+  background: #584635;
+}
+.rolling i {
+  animation: revolve 2.6s linear infinite;
+}
+@keyframes revolve {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.tape-transport {
+  margin-top: 11px;
+  gap: 10px;
+}
+.tape-transport button {
+  background: #ffedcf;
+  color: #374c43;
+  border-radius: 50%;
+  width: 33px;
+  height: 33px;
+  flex: none;
+}
+.tape-transport button:hover {
+  background: #ffc37a;
+}
+dialog .tape-player input[type="range"] {
+  appearance: auto;
+  accent-color: #f9bb83;
+  cursor: pointer;
+  padding: 0;
+  flex: 1;
+  min-width: 32px;
+  background: none;
+  border: none;
+}
+.tape-transport time,
+.status-line time {
+  font: 12px "DM Sans Variable";
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tape-player audio {
+  display: none;
+}
+.writing .memory-player {
+  margin: 24px 0;
+}
+.writing .tape-label {
+  font-size: 20px;
+}
+.attachments > div {
+  padding: 0;
+  margin: 8px 0 16px;
+}
+.attachments button {
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+}
+.attachments .movie-window button {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: #33291e88;
+  border-radius: 50%;
+  color: white;
+  inset: auto;
+}
+.attachments .tape-transport button {
+  border-radius: 50%;
+  background: #ffedcf;
+  width: 34px;
+  height: 34px;
+}
+.attachments .memory-player {
+  max-width: 380px;
+  margin: auto;
+}
+.clip-actions {
+  justify-content: center;
+  margin-top: 12px;
+  font-size: 13px;
+  gap: 24px;
+  color: #844b3b;
+}
+.clip-actions button svg:not(.landscape) {
+  width: 15px;
+}
+.studio,
+.capture {
+  border: 1px solid #ded6ca;
+  border-radius: 15px;
+  background: #fffaf1;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+.capture .tools button,
+.studio .tools button {
+  flex: 1;
+  min-width: 76px;
+  white-space: nowrap;
+}
+.camera-choice {
+  justify-content: space-between;
+  font-size: 13px;
+  color: #765644;
+}
+.camera-choice select {
+  width: 60%;
+  padding: 4px;
+}
+.studio video {
+  max-height: 30dvh;
+  background: #302924;
+}
+.status-line {
+  font-size: 14px;
+  font-weight: 600;
+}
+.status-line span {
+  background: #dc583b;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 4px #db604822;
+}
+.status-line span.held {
+  background: #bc872d;
+}
+.status-line time {
+  margin-left: auto;
+  font-size: 16px;
+}
+.level-meter {
+  width: 100%;
+  height: 44px;
+}
+.studio .stop-clip {
+  color: white;
+  background: #ad452e;
+  border-color: #ad452e;
+}
+@media (max-width: 520px) {
+  .studio,
+  .capture {
+    padding: 10px;
+  }
+  .tools button {
+    gap: 4px;
+  }
+  .tape-player {
+    padding: 10px;
+  }
+  .spools {
+    gap: 9px;
+  }
+  .tape-transport time {
+    font-size: 11px;
+  }
+  .studio .tools button,
+  .capture .tools button {
+    padding: 0 5px;
+    min-width: auto;
+    font-size: 13px;
+  }
+  .film-caption {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rolling i {
+    animation: none;
+  }
+}
+/* Flatten resting pages so native player controls receive pointer events. */
+.volume.rest {
+  transform: none;
+  transform-style: flat;
+}

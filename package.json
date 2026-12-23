@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/gettoknowryan/digijournandtimecapsule#readme",
   "dependencies": {
+    "@fix-webm-duration/fix": "1.0.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/lora": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",

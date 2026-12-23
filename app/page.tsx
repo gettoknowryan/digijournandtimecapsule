@@ -28,6 +28,7 @@ import {
 import { Entry, blank, day, faces, moods, samples } from "./model";
 import Editor from "./Editor";
 import DiaryBook from "./DiaryBook";
+import { isVoice, isMovie, isPhoto } from "./Memory";
 import Landscape from "./Landscape";
 import Reminder from "./Reminder";
 
@@ -212,7 +213,16 @@ export default function Home() {
                     unlock: e.unlock,
                     locked: true,
                   }
-                : e,
+                : e.id === "shore"
+                  ? {
+                      ...e,
+                      media: [
+                        ...e.media,
+                        "/shore-film.webm",
+                        "/shore-voice.wav",
+                      ],
+                    }
+                  : e,
             )
           : data.entries,
       );
@@ -468,9 +478,7 @@ export default function Home() {
         {!modal && error && <p role="alert">{error}</p>}
         <div className={"cards " + (list ? "rows" : "")}>
           {results.map((e, i) => {
-            const photo = e.media?.find(
-              (s) => s.startsWith("/") || s.startsWith("data:image"),
-            );
+            const photo = e.media?.find(isPhoto);
             return (
               <article
                 key={e.id}
@@ -514,12 +522,8 @@ export default function Home() {
                           {faces[moods.indexOf(e.mood)]} {e.mood}
                         </span>
                         {photo && <Picture />}
-                        {e.media.some((s) => s.startsWith("data:audio")) && (
-                          <Mic />
-                        )}
-                        {e.media.some((s) => s.startsWith("data:video")) && (
-                          <Video />
-                        )}
+                        {e.media.some(isVoice) && <Mic />}
+                        {e.media.some(isMovie) && <Video />}
                       </div>
                     </>
                   )}

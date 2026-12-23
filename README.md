@@ -23,6 +23,12 @@ Open [Tomoni](http://127.0.0.1:3000). The server binds to your computer. If port
 6. For optional live transcription in supported browsers, check **Transcribe voice and video while recording** before recording. Speech processing may send audio to your browser's speech service. Edit the preview and press **Add to entry** to keep it. Uploaded clips do not get transcribed.
 7. Sign in and open **Account** to enable a daily writing reminder. It uses device-local time and runs while Tomoni is open. Desktop alerts require notification permission. If you close the app you can see an in-app reminder on returning later that day.
 
+## Living scrapbook
+
+Open **Golden hour by the sea** in the signed-out cloud preview to play an original animated sunset and a synthetic voice note. The public demonstration clips are separate from personal media. Select the cassette play button or video thumbnail to listen or watch. Click outside the players on the page to turn it, or use the arrow buttons.
+
+In **New entry** or **New capsule**, select a camera preference before recording video. Available camera choices depend on hardware and browser permissions. **Voice** and **Video** start recording immediately after permission is granted. Pause and resume as needed. Stop to review the clip, or cancel to discard it. Retaking keeps the previous clip until a replacement is recorded. The timer excludes pauses. Recording stops near the remaining 8 MB entry limit.
+
 ## Local storage and recovery
 
 The local route in [app/api/journal/route.ts](app/api/journal/route.ts) stores accounts, session hashes, entries and inline media in `.tomoni/diary.sqlite`. It uses salted scrypt password hashes and HTTP-only cookies. Keep the folder private. Anyone with access to the database or control over the computer clock can bypass the app's privacy controls. Files are unencrypted. Use sample data during development.

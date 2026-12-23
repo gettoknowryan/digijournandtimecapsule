@@ -165,3 +165,75 @@ test("diary cover opens and the book cycles only through readable entries", asyn
     "Golden hour by the sea",
   );
 });
+test("recordings can pause, resume, retake and play only after the capsule unlocks", async ({
+  page,
+}) => {
+  test.setTimeout(45000);
+  await page.goto("/");
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await click("Time Capsules");
+  await click("New capsule");
+  await page.getByLabel("Title", { exact: true }).fill("Hear me later");
+  await click("Voice");
+  await page.waitForTimeout(620);
+  await click("Pause");
+  await expect(page.locator(".status-line")).toContainText("Paused");
+  await click("Resume");
+  await page.waitForTimeout(850);
+  await click("Stop voice");
+  await click("Retake voice");
+  await click("Cancel");
+  await expect(page.locator(".attachments audio")).toHaveCount(1);
+  await click("Switch camera");
+  await click("Video");
+  await expect(page.locator(".studio video")).toBeVisible();
+  await page.waitForTimeout(1700);
+  await click("Stop video");
+  await expect(page.locator(".attachments video")).toHaveCount(1);
+  await click("Retake video");
+  await page.waitForTimeout(1700);
+  await click("Stop video");
+  await expect(page.locator(".attachments video")).toHaveCount(1);
+  const preview = await page
+    .locator(".attachments audio, .attachments video")
+    .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("src")));
+  expect(preview).toHaveLength(2);
+  const api = async (action: string, entry?: unknown) =>
+    (
+      await page.request.post("/api/journal", { data: { action, entry } })
+    ).json();
+  const saved = await api("save", {
+    ...blank,
+    title: "Hear me later",
+    media: preview.map((src) => src!.split("#")[0]),
+    unlock: Date.now() + 4300,
+  });
+  expect(saved.entries[0]).not.toHaveProperty("media");
+  await page.reload();
+  await click("Time Capsules");
+  await click("Read Hear me later");
+  await expect(page.locator("dialog")).toContainText("Sealed until");
+  await expect(page.locator("dialog video,dialog audio")).toHaveCount(0);
+  await expect(page.locator("dialog")).not.toBeVisible({ timeout: 8000 });
+  await click("Read Hear me later");
+  await page.locator(".volume.rest").waitFor();
+  await click("Play video memory");
+  await expect
+    .poll(() =>
+      page
+        .locator("dialog video")
+        .evaluate((v) => (v as HTMLVideoElement).currentTime),
+    )
+    .toBeGreaterThan(0.1);
+  await click("Play voice memory");
+  await expect
+    .poll(() =>
+      page
+        .locator("dialog audio")
+        .evaluate((v) => (v as HTMLAudioElement).currentTime),
+    )
+    .toBeGreaterThan(0.1);
+  await expect(page.locator(".writing h2")).toHaveText("Hear me later");
+  await expect(page.locator("dialog video")).toHaveJSProperty("paused", true);
+});

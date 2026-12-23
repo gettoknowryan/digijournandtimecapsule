@@ -1,6 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import {
   Camera,
+  Pause,
+  Play,
+  RotateCcw,
+  SwitchCamera,
   Mic,
   Paperclip,
   Square,
@@ -10,12 +14,8 @@ import {
 } from "lucide-react";
 import { Entry, moods, faces, themes } from "./model";
 
-export function Attachment({ src }: { src: string }) {
-  if (src.startsWith("data:audio")) return <audio controls src={src} />;
-  if (src.startsWith("data:video"))
-    return <video controls playsInline src={src} />;
-  return <img src={src} alt="Journal attachment" />;
-}
+import { Memory, LevelMeter, minutes, isPhoto, isMovie } from "./Memory";
+import { fixWebmDuration } from "@fix-webm-duration/fix";
 const readFile = (file: Blob) =>
   new Promise<string>((resolve, reject) => {
     const r = new FileReader();
@@ -81,6 +81,16 @@ export default function Editor({
       warn("Speech recognition is unavailable. Recording will continue.");
     }
   }
+  const [paused, pause] = useState(false);
+  const [elapsed, tick] = useState(0);
+  const [rear, flip] = useState(false);
+  const [devices, cameras] = useState<MediaDeviceInfo[]>([]);
+  const [camera, chooseCamera] = useState("");
+  const started = useRef(0),
+    accumulated = useRef(0);
+  const discarded = useRef(false);
+  const active = recording === "Voice" || recording === "Video";
+  const panel = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLVideoElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const recorder = useRef<MediaRecorder | null>(null);
@@ -90,39 +100,111 @@ export default function Editor({
     return () => {
       alive.current = false;
       recognition.current?.abort();
+      if (recorder.current && recorder.current.state !== "inactive")
+        recorder.current.stop();
       recorder.current?.stream.getTracks().forEach((t) => t.stop());
     };
   }, []);
   function patch(changes: Partial<Entry>) {
     set((old) => ({ ...old, ...changes }));
   }
-  async function add(files: Blob[]) {
-    warn("");
+
+  function remaining(replace = -1) {
+    return (
+      8388608 -
+      e.media.reduce(
+        (n, src, i) =>
+          n +
+          (i === replace || src.startsWith("/")
+            ? 0
+            : Math.ceil(src.length * 0.75)),
+        0,
+      )
+    );
+  }
+  async function add(files: Blob[], replace = -1) {
+    if (!files.length) return;
     if (
-      files.length + e.media.length > 8 ||
-      files.reduce((s, f) => s + f.size, 0) + e.media.join("").length * 0.75 >
-        8388608
+      files.length + e.media.length - (replace >= 0 ? 1 : 0) > 8 ||
+      files.reduce((n, f) => n + f.size + 80, 0) > remaining(replace)
     )
       return warn("Choose up to 8 files, 8 MB total.");
     setReading(true);
     try {
-      patch({
-        media: [...e.media, ...(await Promise.all(files.map(readFile)))],
-      });
+      const media = [...e.media];
+      media.splice(
+        replace >= 0 ? replace : media.length,
+        replace >= 0 ? 1 : 0,
+        ...(await Promise.all(files.map(readFile))),
+      );
+      patch({ media });
     } catch {
       warn("Could not read this file.");
     } finally {
       setReading(false);
     }
   }
-  async function start(video: boolean) {
+  function elapsedMs() {
+    return (
+      accumulated.current +
+      (started.current ? performance.now() - started.current : 0)
+    );
+  }
+  useEffect(() => {
+    if (!active) return;
+    panel.current?.scrollIntoView({ block: "nearest" });
+    const timer = setInterval(() => tick(elapsedMs()), 200);
+    return () => clearInterval(timer);
+  }, [active]);
+  function hold() {
+    const r = recorder.current;
+    if (r?.state === "recording") {
+      r.pause();
+      accumulated.current = elapsedMs();
+      started.current = 0;
+      recognition.current?.stop();
+      pause(true);
+    } else if (r?.state === "paused") {
+      r.resume();
+      started.current = performance.now();
+      pause(false);
+      listen();
+    }
+  }
+  function finish(cancel = false) {
+    const r = recorder.current;
+    if (!r || r.state === "inactive") return;
+    discarded.current = cancel;
+    accumulated.current = elapsedMs();
+    started.current = 0;
+    if (cancel) recognition.current?.abort();
+    else recognition.current?.stop();
+    r.stop();
+    record("Finishing…");
+  }
+  async function start(video: boolean, replace = -1) {
     warn("");
+    const budget = remaining(replace);
+    if (budget < 100000 || (replace < 0 && e.media.length >= 8))
+      return warn("Remove an attachment to make space for a recording.");
+    document
+      .querySelectorAll<HTMLMediaElement>("dialog audio,dialog video")
+      .forEach((m) => m.pause());
     record("Requesting permission…");
+    const before = transcript;
     let stream: MediaStream | undefined;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: true,
-        video: video ? { width: 640, height: 360 } : false,
+        video: video
+          ? {
+              width: 640,
+              height: 360,
+              ...(camera
+                ? { deviceId: { exact: camera } }
+                : { facingMode: { ideal: rear ? "environment" : "user" } }),
+            }
+          : false,
       });
       if (!alive.current) {
         stream.getTracks().forEach((t) => t.stop());
@@ -134,29 +216,72 @@ export default function Editor({
       });
       recorder.current = r;
       const chunks: Blob[] = [];
-      let size = 0;
+      let size = 0,
+        limited = false;
       r.ondataavailable = (event) => {
-        chunks.push(event.data);
-        size += event.data.size;
-        if (size > 7800000 && r.state === "recording") r.stop();
+        if (!event.data.size) return;
+        if (size + event.data.size < budget - 4096) {
+          chunks.push(event.data);
+          size += event.data.size;
+        } else limited = true;
+        if (size >= budget - 90000 || limited) {
+          limited = true;
+          if (r.state !== "inactive") finish();
+        }
       };
-      r.onstop = () => {
-        recognition.current?.stop();
+      r.onstop = async () => {
+        const ms = elapsedMs();
         r.stream.getTracks().forEach((t) => t.stop());
         if (!alive.current) return;
-        record("");
-        if (size) add([new Blob(chunks, { type: r.mimeType })]);
-        else warn("Recording empty. Please try again.");
+        if (preview.current) preview.current.srcObject = null;
+        try {
+          if (discarded.current) {
+            recognition.current = null;
+            setTranscript(before);
+            return;
+          }
+          if (!size) return warn("No recording captured. Please try again.");
+          let clip = new Blob(chunks, { type: r.mimeType.split(";")[0] });
+          if (clip.type.endsWith("/webm"))
+            clip = await fixWebmDuration(clip, ms, { logger: false }).catch(
+              () => clip,
+            );
+          await add([clip], replace);
+          if (limited)
+            warn(
+              "Recording stopped at the size limit. Review your clip before saving.",
+            );
+        } finally {
+          record("");
+          pause(false);
+          recorder.current = null;
+        }
       };
-      r.start(500);
+      accumulated.current = 0;
+      started.current = performance.now();
+      discarded.current = false;
+      tick(0);
+      pause(false);
+      r.start(400);
       listen();
       record(video ? "Video" : "Voice");
-      if (video && preview.current) preview.current.srcObject = stream;
+      if (video && preview.current) {
+        preview.current.srcObject = stream;
+        void preview.current.play().catch(() => {});
+        navigator.mediaDevices
+          .enumerateDevices()
+          .then((all) => {
+            if (alive.current)
+              cameras(all.filter((d) => d.kind === "videoinput"));
+          })
+          .catch(() => {});
+      }
     } catch {
       stream?.getTracks().forEach((t) => t.stop());
       record("");
+      chooseCamera("");
       warn(
-        "Recording unavailable. Check microphone or camera permissions, or attach a file.",
+        "Recording unavailable. Check permissions or choose another camera.",
       );
     }
   }
@@ -166,6 +291,7 @@ export default function Editor({
       className={"editor theme" + e.theme}
       onSubmit={(event) => {
         event.preventDefault();
+        if (waiting) return;
         const unlock = lock ? new Date(date).getTime() : e.unlock;
         if (lock && !(unlock > Date.now()))
           return warn("Choose a future date and time.");
@@ -196,82 +322,153 @@ export default function Editor({
         value={e.body}
         onChange={(v) => patch({ body: v.target.value })}
       />
+
       <div className="attachments">
         {e.media.map((src, i) => (
           <div key={i}>
-            <Attachment src={src} />
-            <button
-              type="button"
-              aria-label="Remove attachment"
-              disabled={waiting}
-              onClick={() =>
-                patch({ media: e.media.filter((_, j) => j !== i) })
-              }
-            >
-              <X />
-            </button>
+            {isPhoto(src) ? (
+              <img src={src} alt="Journal attachment" />
+            ) : (
+              <Memory src={src} />
+            )}
+            <div className="clip-actions">
+              {!isPhoto(src) && (
+                <button
+                  type="button"
+                  disabled={waiting}
+                  onClick={() => start(isMovie(src), i)}
+                >
+                  <RotateCcw />
+                  Retake {isMovie(src) ? "video" : "voice"}
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={waiting}
+                aria-label="Remove attachment"
+                onClick={() =>
+                  patch({ media: e.media.filter((_, j) => j !== i) })
+                }
+              >
+                <X />
+                Remove
+              </button>
+            </div>
           </div>
         ))}
       </div>
-      <video
-        hidden={recording !== "Video"}
-        playsInline
-        autoPlay
-        muted
-        ref={preview}
-      />
-      <div className="tools">
-        <input
-          hidden
-          type="file"
-          accept="image/*,audio/*,video/*"
-          multiple
-          ref={file}
-          onChange={(v) => {
-            add(Array.from(v.target.files || []));
-            v.target.value = "";
-          }}
+      <div className={recording ? "studio" : "capture"} ref={panel}>
+        <video
+          hidden={recording !== "Video"}
+          playsInline
+          autoPlay
+          muted
+          ref={preview}
         />
-        {recording ? (
-          <button
-            type="button"
-            disabled={recording.startsWith("Request")}
-            onClick={() => recorder.current?.stop()}
-          >
-            <Square />
-            {recording.startsWith("Request")
-              ? recording
-              : "Stop " + recording.toLowerCase()}
-          </button>
-        ) : (
+        {active && recorder.current && (
           <>
-            <button
-              type="button"
-              disabled={waiting}
-              onClick={() => file.current?.click()}
-            >
-              <Paperclip />
-              Attach
-            </button>
-            <button
-              type="button"
-              disabled={waiting}
-              onClick={() => start(false)}
-            >
-              <Mic />
-              Voice
-            </button>
-            <button
-              type="button"
-              disabled={waiting}
-              onClick={() => start(true)}
-            >
-              <Camera />
-              Video
-            </button>
+            <div className="status-line">
+              <span className={paused ? "held" : ""} />
+              {paused ? "Paused" : recording + " recording"}
+              <time>{minutes(elapsed / 1000)}</time>
+            </div>
+            <LevelMeter stream={recorder.current.stream} paused={paused} />
           </>
         )}
-        <small>8 MB total</small>
+        <div className="tools">
+          <input
+            hidden
+            type="file"
+            accept="image/*,audio/*,video/*"
+            multiple
+            ref={file}
+            onChange={(v) => {
+              warn("");
+              add(Array.from(v.target.files || []));
+              v.target.value = "";
+            }}
+          />
+          {recording ? (
+            active ? (
+              <>
+                <button type="button" onClick={hold}>
+                  {paused ? <Play /> : <Pause />}
+                  {paused ? "Resume" : "Pause"}
+                </button>
+                <button
+                  type="button"
+                  className="stop-clip"
+                  onClick={() => finish()}
+                >
+                  <Square />
+                  {"Stop " + recording.toLowerCase()}
+                </button>
+                <button type="button" onClick={() => finish(true)}>
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <span role="status">{recording}</span>
+            )
+          ) : (
+            <>
+              <button
+                type="button"
+                disabled={waiting}
+                onClick={() => file.current?.click()}
+              >
+                <Paperclip />
+                Attach
+              </button>
+              <button
+                type="button"
+                disabled={waiting}
+                onClick={() => start(false)}
+              >
+                <Mic />
+                Voice
+              </button>
+              <button
+                type="button"
+                disabled={waiting}
+                onClick={() => start(true)}
+              >
+                <Camera />
+                Video
+              </button>
+            </>
+          )}
+        </div>
+        {!recording && (
+          <div className="camera-choice">
+            {devices.length > 1 ? (
+              <select
+                aria-label="Choose camera"
+                value={camera}
+                onChange={(v) => chooseCamera(v.target.value)}
+              >
+                <option value="">Default camera</option>
+                {devices.map((d, i) => (
+                  <option key={d.deviceId} value={d.deviceId}>
+                    {d.label || "Camera " + (i + 1)}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <button
+                type="button"
+                aria-label="Switch camera"
+                onClick={() => flip(!rear)}
+              >
+                <SwitchCamera />
+                {rear ? "Rear preferred" : "Front preferred"}
+              </button>
+            )}
+            <small>
+              {Math.max(0, remaining() / 1048576).toFixed(1)} MB left
+            </small>
+          </div>
+        )}
       </div>
       {Speech && (
         <div>
@@ -385,15 +582,21 @@ export default function Editor({
         Seal as a time capsule
       </label>
       {lock && (
-        <label>
-          Open on (local time)
-          <input
-            type="datetime-local"
-            required
-            value={date}
-            onChange={(v) => setDate(v.target.value)}
-          />
-        </label>
+        <>
+          <small>
+            Your writing, photos, voice notes and videos will stay sealed
+            together until this time.
+          </small>
+          <label>
+            Open on (local time)
+            <input
+              type="datetime-local"
+              required
+              value={date}
+              onChange={(v) => setDate(v.target.value)}
+            />
+          </label>
+        </>
       )}
       {guest && (
         <small>

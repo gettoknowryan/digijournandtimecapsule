@@ -7,7 +7,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { Entry, moods, faces } from "./model";
-import { Attachment } from "./Editor";
+import { isMovie, isPhoto, Memory } from "./Memory";
 
 function Bouquet() {
   return (
@@ -62,27 +62,48 @@ function Bouquet() {
   );
 }
 function Leaf({ e, left }: { e: Entry; left: boolean }) {
-  const photo = e.media.find(
-    (m) => m.startsWith("/") || m.startsWith("data:image"),
+  const photo = e.media.find(isPhoto);
+  const recordings = e.media
+    .filter((m) => !isPhoto(m))
+    .sort((a, b) => Number(isMovie(b)) - Number(isMovie(a)));
+  const film = recordings.some(isMovie);
+  const [compact, setCompact] = useState(
+    () => window.matchMedia("(max-width:740px),(max-aspect-ratio:4/5)").matches,
   );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width:740px),(max-aspect-ratio:4/5)");
+    const change = () => setCompact(mq.matches);
+    mq.addEventListener("change", change);
+    return () => mq.removeEventListener("change", change);
+  }, []);
+  const players = recordings.map((m, i) => <Memory key={i} src={m} />);
   const date = new Date(e.created);
   return (
     <div className={"leaf " + (left ? "verso" : "recto") + " paper" + e.theme}>
       {left ? (
-        <div className="scrap">
-          <div className="snapshot">
-            {photo ? <img src={photo} alt="Journal photograph" /> : <Bouquet />}
-            <div>
-              {date.toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
+        <div className={recordings.length ? "collection" : "plain-scrap"}>
+          {!film && (
+            <div className="scrap">
+              <div className="snapshot">
+                {photo ? (
+                  <img src={photo} alt="Journal photograph" />
+                ) : (
+                  <Bouquet />
+                )}
+                <div>
+                  {date.toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </div>
+              </div>
+              <span className="souvenir">
+                {e.sticker || <Heart fill="currentColor" />}
+              </span>
             </div>
-          </div>
-          <span className="souvenir">
-            {e.sticker || <Heart fill="currentColor" />}
-          </span>
+          )}
+          {!compact && players}
         </div>
       ) : (
         <div className="writing">
@@ -98,17 +119,18 @@ function Leaf({ e, left }: { e: Entry; left: boolean }) {
           <div className="byline">
             {faces[moods.indexOf(e.mood)]} {e.mood} · {e.category} {e.sticker}
           </div>
-          {photo && (
+          {compact && players}
+          {photo && (compact || film) && (
             <div
-              className="pocket-photo"
+              className="pocket-photo memory-photo"
               style={{ backgroundImage: "url(" + photo + ")" }}
             />
           )}
           <p>{e.body}</p>
           {e.media
-            .filter((m) => m !== photo)
+            .filter((m) => isPhoto(m) && m !== photo)
             .map((m, i) => (
-              <Attachment key={i} src={m} />
+              <img key={i} src={m} alt="Journal attachment" />
             ))}
           <div className="flourish">
             <Heart />
@@ -167,7 +189,8 @@ export default function DiaryBook({
   }, [motion, pages.length]);
   useEffect(() => {
     function key(ev: KeyboardEvent) {
-      if ((ev.target as Element)?.closest("video,audio")) return;
+      if ((ev.target as Element)?.closest(".memory-player,video,audio,input"))
+        return;
       if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
         ev.preventDefault();
         turn(ev.key === "ArrowRight" ? "next" : "back");
@@ -190,7 +213,9 @@ export default function DiaryBook({
           }
           onClick={(event) => {
             if (
-              (event.target as Element).closest("audio,video,button") ||
+              (event.target as Element).closest(
+                ".memory-player,audio,video,button,input",
+              ) ||
               window.getSelection()?.toString()
             )
               return;
