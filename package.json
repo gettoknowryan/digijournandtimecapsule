@@ -1,43 +1,35 @@
 {
-  "name": "digital-journal-and-time-capsule",
+  "name": "tomoni",
   "version": "1.0.0",
-  "description": "Tomoni private multimedia diary and time capsules",
+  "description": "",
+  "main": "index.js",
   "scripts": {
-    "test": "node tests/policies.mjs && playwright test",
-    "dev": "next dev --hostname 127.0.0.1",
-    "build": "next build",
-    "start": "next start --hostname 127.0.0.1"
+    "test": "node test.cjs",
+    "build": "node build.cjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/gettoknowryan/digijournandtimecapsule.git"
-  },
-  "bugs": {
-    "url": "https://github.com/gettoknowryan/digijournandtimecapsule/issues"
-  },
-  "homepage": "https://github.com/gettoknowryan/digijournandtimecapsule#readme",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
   "dependencies": {
-    "@fix-webm-duration/fix": "1.0.1",
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/lora": "^5.3.1",
-    "@fontsource/caveat": "^5.3.1",
-    "@supabase/supabase-js": "^2.121.0",
-    "lucide-react": "^1.96.0",
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "@electric-sql/pglite": "^0.6.4",
-    "@playwright/test": "^1.66.1",
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/dom-speech-recognition": "^0.0.12",
-    "@types/node": "^26.6.12",
+    "@fontsource/caveat": "^6.0.1",
+    "@fontsource/yomogi": "^6.0.1",
+    "@fontsource/zen-maru-gothic": "^6.0.1",
+    "@fontsource/zen-old-mincho": "^6.0.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "prettier": "^3.10.3",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2"
   },
-  "private": true
+  "devDependencies": {
+    "gifenc": "^1.0.3",
+    "pngjs": "^7.0.0"
+  }
 }
