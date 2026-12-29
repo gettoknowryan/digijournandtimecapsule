@@ -1,0 +1,821 @@
+/* Seasonal journal covers */
+.notice {
+  position: absolute;
+  right: -7px;
+  top: 22%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bd655b;
+}
+.scenic,
+.heading:before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #ffecdb 10%, #ffecdbfa 30%, #ffecdb00 79%),
+    url(assets/jp1.jpg) right 45% / 72% auto no-repeat;
+}
+.scene2 .scenic {
+  background-image:
+    linear-gradient(90deg, #e6dfe4 10%, #e6dfe4fc 30%, #e6dfe400 80%),
+    url(assets/jp2.jpg);
+}
+.scene3 .scenic {
+  background-image:
+    linear-gradient(90deg, #e0e7da 10%, #e0e7dafa 30%, #e0e7da00 80%),
+    url(assets/jp0.jpg);
+}
+.scenic + .intro {
+  padding: 28px 4%;
+}
+.scenic + .intro h1 {
+  font-size: clamp(30px, 3.5vw, 45px);
+  margin: 5px 0;
+}
+.scenic + .intro .primary {
+  margin-top: 16px;
+  padding: 11px 18px;
+}
+.calendar {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  gap: 3px;
+  padding: 18px 26px;
+}
+.calendar div button {
+  font: 600 22px var(--mincho);
+}
+.calendar b {
+  font: 700 12px var(--sans);
+  color: var(--muted);
+  padding-bottom: 10px;
+}
+.calendar button {
+  position: relative;
+  border-radius: 6px;
+  min-height: 44px;
+}
+.calendar .marked {
+  background: var(--soft-sage);
+}
+.calendar button:hover {
+  box-shadow: inset 0 0 0 1px var(--slate);
+}
+.dots {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  bottom: 4px;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.dots .m1 {
+  background: #e59f76;
+}
+.dots .m2 {
+  background: #ae8fb3;
+}
+.dots .m3 {
+  background: #b8656d;
+}
+.dots .m4 {
+  background: var(--slate);
+}
+.dots .caps {
+  background: var(--ink);
+  border-radius: 1px;
+}
+.empty {
+  text-align: center;
+  padding: 28px;
+  background: #ffffff80;
+}
+.empty .envelope {
+  width: 90px;
+  margin-bottom: 20px;
+}
+.folded .photo,
+.empty {
+  background-color: var(--soft-sage);
+  background-image: radial-gradient(
+    circle at 50% 100%,
+    transparent 25%,
+    #fff5 26% 28%,
+    transparent 29% 50%,
+    #fff5 51% 53%,
+    transparent 54%
+  );
+  background-size: 28px 14px;
+}
+.folded:has(.sunrise) .photo,
+.empty {
+  background-color: var(--peach);
+}
+.envelope {
+  display: block;
+  width: min(48%, 162px);
+  aspect-ratio: 1.55;
+  background: #fffcf4;
+  position: relative;
+  box-shadow: 0 7px 18px #3a304026;
+  transform: rotate(-6deg);
+  margin: 0 auto;
+  border-radius: 5px;
+  isolation: isolate;
+}
+.envelope:before,
+.envelope:after,
+.envelope i {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  background: var(--mauve);
+}
+.envelope:after {
+  background: #fff5e8;
+  top: -2px;
+}
+.envelope i {
+  background: #f3e3cc;
+  clip-path: polygon(0 100%, 50% 36%, 100% 100%);
+}
+.envelope b {
+  position: absolute;
+  color: #ffeada;
+  font:
+    16px var(--mincho),
+    serif;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  background: #a4514e;
+  box-shadow:
+    0 2px 3px #49222940,
+    inset 0 0 0 2px #ba7568;
+  outline: 1px solid #93493f;
+  width: 21%;
+  aspect-ratio: 1;
+  left: 39.5%;
+  top: 40%;
+  border-radius: 50%;
+}
+.sunrise {
+  transform: rotate(6deg);
+}
+.folded .card:hover .envelope {
+  transition: transform 0.35s;
+  transform: translateY(-6px);
+}
+.sealed .envelope {
+  margin-bottom: 38px;
+}
+.sealed p + p,
+.tag {
+  display: inline-block;
+  font-size: 14px;
+  background: #efe7ef;
+  border-radius: 30px;
+  padding: 6px 14px;
+  margin: 4px auto 20px;
+}
+.sealed .outline {
+  margin: auto;
+}
+.sheet,
+.account {
+  padding: 0;
+  background: var(--surface);
+}
+dialog {
+  border-radius: 14px;
+  max-height: 93dvh;
+  overscroll-behavior: contain;
+}
+.writing {
+  width: min(870px, 95vw);
+}
+.heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 30px;
+  isolation: isolate;
+}
+.heading:before {
+  content: "";
+  z-index: -1;
+  background-size:
+    auto,
+    65% auto;
+}
+.heading button {
+  background: #ffffffef;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  align-self: flex-start;
+}
+.heading h2 {
+  margin: 4px 0 0;
+  font-size: 27px;
+}
+.heading small {
+  color: #73443e;
+  letter-spacing: 4px;
+}
+.pad {
+  padding: 22px 30px 28px;
+}
+.sheet.letters {
+  background: #fff8ef;
+}
+.letters .heading:before {
+  background-image:
+    linear-gradient(90deg, #ffecdb 35%, #ffecdb00), url(assets/jp0.jpg);
+}
+.retro .heading:before {
+  background-image:
+    linear-gradient(90deg, #e9e0e6 35%, #ffecdb00), url(assets/jp2.jpg);
+}
+.sheet.retro {
+  background-color: #fcf4fb;
+  background-image: radial-gradient(var(--mauve) 60 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(255px, 1fr);
+  gap: 30px;
+  margin-top: 14px;
+}
+aside {
+  border-left: 1px solid var(--line);
+  padding-left: 25px;
+}
+aside small {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+.moodchoices,
+.stickers {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.moodchoices button,
+.stickers button,
+.sketch button {
+  border-radius: 9px;
+  width: 35px;
+  height: 35px;
+  background: var(--ivory);
+  font-size: 20px;
+}
+.stickers button {
+  background: transparent;
+}
+.chosen,
+.moodchoices .chosen,
+.stickers .chosen {
+  background: var(--soft-sage);
+  box-shadow: inset 0 0 0 1px var(--green);
+  color: var(--ink);
+}
+.note,
+.dictate,
+.seal,
+aside p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.note {
+  margin: 7px 0 16px;
+}
+aside select {
+  margin: 9px 0 17px;
+  width: 100%;
+  font-size: 14px;
+}
+aside .primary {
+  width: 100%;
+  margin-top: 14px;
+}
+aside .seal {
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+input {
+  accent-color: var(--green);
+}
+input.title {
+  background: none;
+  margin: 0;
+  padding-top: 0;
+}
+.writingpage {
+  position: relative;
+  min-width: 0;
+}
+.writingpage textarea,
+.letters .body {
+  resize: vertical;
+  background: repeating-linear-gradient(
+    transparent 0 29px,
+    #b6a2a747 29px 30px
+  );
+  line-height: 30px;
+  border: none;
+  border-radius: 0;
+  min-height: 182px;
+  padding: 0 5px;
+}
+.writingpage .transcript {
+  min-height: 75px;
+  font-size: 14px;
+}
+.decal {
+  font-size: 30px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: rotate(12deg);
+}
+.writingpage:has(.decal) .title {
+  padding-right: 48px;
+}
+.attach {
+  gap: 7px;
+  justify-content: flex-start;
+}
+.attach button,
+.attach label,
+.outline {
+  font-size: 13px;
+  border: 1px solid #ded9d9;
+  border-radius: 24px;
+  padding: 9px 12px;
+  gap: 6px;
+  background: #fffdf9;
+}
+.attach button:hover,
+.attach label:hover,
+.outline:hover {
+  background: var(--peach);
+}
+.recording {
+  background: #f8efed;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.recording b,
+.recording span {
+  color: #933a42;
+}
+.recording span {
+  float: right;
+}
+.sketch canvas {
+  position: static;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  background: white;
+  cursor: crosshair;
+  border: 1px dashed var(--mauve);
+  border-radius: 8px;
+}
+.sketch button:last-child {
+  font-size: 13px;
+  width: auto;
+  padding: 0 8px;
+}
+.sketch .row {
+  justify-content: start;
+}
+.drawing {
+  width: 100%;
+}
+.memory {
+  animation: unfold 0.55s ease-out;
+  transform-origin: top;
+}
+@keyframes unfold {
+  from {
+    opacity: 0.1;
+    transform: perspective(900px) rotateX(-38deg) translateY(15px);
+  }
+}
+.memory h2 {
+  margin-top: 12px;
+}
+.memory .cover {
+  background: white;
+  box-shadow: 0 2px 8px #3528311a;
+  border: 7px solid white;
+  border-radius: 3px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+}
+blockquote {
+  margin: 14px 0;
+  padding-left: 15px;
+  border-left: 3px solid var(--mauve);
+  overflow-wrap: anywhere;
+}
+.footer,
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+.identity,
+.plan {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.identity img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.identity label,
+.plan span {
+  flex: 1;
+}
+.account .primary {
+  margin-top: 15px;
+}
+progress {
+  width: 100%;
+  accent-color: var(--green);
+}
+.plan {
+  width: 100%;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.plan em {
+  font: 14px var(--sans);
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+@media (max-width: 790px) {
+  .studio {
+    display: block;
+  }
+  aside {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+    padding: 16px 0 0;
+  }
+  .pad,
+  .heading {
+    padding: 18px;
+  }
+  .heading h2 {
+    font-size: 23px;
+  }
+  .writingpage textarea {
+    min-height: 95px;
+  }
+  .calendar {
+    padding: 12px 8px;
+  }
+  .calendar button {
+    padding: 6px;
+    min-height: 36px;
+  }
+  .scenic + .intro {
+    padding: 23px 5%;
+    font-size: 13px;
+  }
+  .scenic + .intro > div {
+    max-width: 60%;
+  }
+  .scenic {
+    background-size: auto, cover;
+  }
+  .scenic + .intro h1 {
+    font-size: 28px;
+    letter-spacing: -1px;
+  }
+  .sealed {
+    padding: 25px 4px;
+  }
+  .attach button,
+  .attach label {
+    font-size: 12px;
+    padding: 7px;
+    gap: 3px;
+  }
+  .attach svg,
+  .attach button svg.lucide {
+    width: 15px;
+  }
+  .footer button {
+    font-size: 13px;
+  }
+  .list .envelope {
+    width: 78%;
+  }
+  .list .envelope b {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .heading button,
+  .footer {
+    display: none;
+  }
+  dialog[open] {
+    max-height: none;
+  }
+  .sheet {
+    print-color-adjust: exact;
+  }
+  .memory {
+    animation: none;
+  }
+}
+.heading:before {
+  background-size:
+    auto,
+    62% auto;
+}
+.heading:before,
+.letters .heading:before,
+.retro .heading:before {
+  background-image:
+    linear-gradient(90deg, var(--wash, #e0e7da) 39%, transparent 93%),
+    var(--paper, url(assets/jp1.jpg));
+}
+.letters {
+  --paper: url(assets/jp0.jpg);
+}
+.retro {
+  --paper: url(assets/jp2.jpg);
+  --wash: #e9e0e6;
+}
+@media (max-width: 600px) {
+  .heading:before,
+  .letters .heading:before,
+  .retro .heading:before {
+    background-image:
+      linear-gradient(90deg, var(--wash, #e0e7da) 50%, transparent),
+      var(--paper, url(assets/jp1.jpg));
+  }
+  .scenic:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #f7f5ef85 45%, transparent);
+  }
+}
+@media print {
+  dialog[open] .pad {
+    overflow: visible;
+  }
+  .sheet {
+    break-inside: auto;
+  }
+  .heading button {
+    display: none;
+  }
+}
+.letters {
+  --wash: var(--peach);
+}
+.account {
+  --wash: var(--soft-sage);
+}
+.profile .primary,
+.account .primary {
+  color: white;
+}
+.outline,
+.attach button,
+.attach label {
+  color: var(--ink);
+  border-color: var(--sage);
+}
+.calendar .selected .dots i {
+  outline: 1px solid var(--ivory);
+}
+.sealed p + p {
+  background: var(--soft-sage);
+  color: var(--ink);
+}
+/* Ink on rice paper */
+.writing {
+  --ink: #302e2b;
+  --ivory: #f5efe4;
+  --green: #657153;
+  --sage: #bdb59d;
+  --line: #e3d8c5;
+  --soft-sage: #e8e7d7;
+  --muted: #66574c;
+  --wash: #f5efe4;
+}
+.writing .sheet:not(.retro, .letters) {
+  background: #fbf7ee;
+}
+.writing .heading small {
+  color: #87473e;
+}
+.writing .heading {
+  border-bottom: 2px solid var(--sand);
+}
+.writingpage textarea:not(.transcript),
+.memory .body {
+  font: 400 18px/30px var(--written);
+  color: var(--ink);
+}
+.memory .body {
+  resize: none;
+}
+.writingpage textarea:not(.transcript) {
+  background: repeating-linear-gradient(
+    transparent 0 29px,
+    #89756540 29px 30px
+  );
+}
+.writing .primary:hover {
+  background: #414c37;
+}
+.writing .seal {
+  color: #5e5046;
+}
+.writing .decal {
+  pointer-events: none;
+}
+.heading h2 {
+  font-size: 28px;
+}
+.sheet .memory h2 {
+  font-size: 26px;
+}
+.sheet .memory .tag {
+  background: var(--soft-sage);
+  color: var(--ink);
+}
+/* Japanese Spring */
+[data-section="calendar"] {
+  --ink: #514451;
+  --green: #625364;
+  --surface: #fffcf8;
+  --soft-sage: #e0ebd9;
+  --line: #e7dfe6;
+}
+.scene1 .scenic {
+  background-image:
+    linear-gradient(90deg, #ffe4cf 29%, #f5c6d083 55%, transparent 87%),
+    url(assets/jp1.jpg);
+}
+.calendar {
+  background: var(--surface);
+}
+.calendar .marked {
+  background: #f9dee4;
+}
+.calendar .marked:has(.m2, .caps) {
+  background: #eae4f3;
+}
+.calendar .marked:has(.m0, .m4) {
+  background: #e0ebd9;
+}
+.calendar b {
+  color: #66556b;
+}
+.calendar .dots .m2 {
+  background: #877196;
+}
+.calendar .dots .m1 {
+  background: #bd7746;
+}
+.calendar .dots .m4 {
+  background: #52796f;
+}
+/* Kyoto Twilight */
+[data-section="capsules"],
+.twilight {
+  --ink: #354563;
+  --green: #354563;
+  --muted: #515971;
+  --line: #e0dce4;
+  --surface: #faf7f2;
+  --soft-sage: #e6e3ec;
+  --peach: #ffdbd3;
+}
+.scene2 .scenic {
+  background-image:
+    linear-gradient(90deg, #e4dbe2 29%, #ffdbd37a 58%, transparent 84%),
+    url(assets/jp2.jpg);
+}
+.scene2 .primary:hover {
+  background: #475772;
+}
+.twilight .sheet {
+  --wash: #e5dce4;
+  --paper: url(assets/jp2.jpg);
+  background: var(--surface);
+}
+.twilight .heading small {
+  color: #514451;
+}
+.twilight .sealed p + p {
+  background: #e6e3ec;
+  color: var(--ink);
+}
+.twilight .primary:hover {
+  background: #475772;
+}
+[data-section="capsules"] .folded .photo {
+  background-color: #e2deea;
+}
+[data-section="capsules"] .folded:has(.sunrise) .photo {
+  background-color: #ffdfd9;
+}
+[data-section="capsules"] .folded .meta span {
+  background: #e2deea;
+}
+@media (max-width: 790px) {
+  .heading h2,
+  .sheet .memory h2 {
+    font-size: 22px;
+  }
+  .scene1 .scenic:after {
+    background: linear-gradient(90deg, #ffe4cf9c 40%, transparent);
+  }
+}
+
+@media (max-width: 600px) {
+  .writing .heading {
+    padding: 12px 16px;
+  }
+  .writing .pad {
+    padding: 12px 16px;
+  }
+  .studio {
+    margin-top: 6px;
+  }
+  .writingpage .title {
+    margin-bottom: 0;
+    padding-bottom: 6px;
+  }
+  .writingpage textarea:not(.transcript) {
+    line-height: 28px;
+    min-height: 86px;
+    background-size: 100% 28px;
+    background-image: linear-gradient(transparent 27px, #89756540 27px);
+  }
+  .attach {
+    margin: 6px 0 10px;
+  }
+  .studio aside {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .studio .note {
+    margin: 4px 0 9px;
+  }
+  .studio aside select {
+    margin: 6px 0 10px;
+  }
+  .studio .seal {
+    margin: 9px 0;
+    padding-top: 10px;
+  }
+  .studio aside .primary {
+    margin-top: 8px;
+  }
+}

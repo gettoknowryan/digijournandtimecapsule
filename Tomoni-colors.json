@@ -1,0 +1,58 @@
+{
+  "interface": {
+    "pink": "#f6c9cc",
+    "peach": "#f9e7d8",
+    "mauve": "#c9b8b1",
+    "slate": "#617b93",
+    "ink": "#273f3b",
+    "charcoal": "#2e3937",
+    "green": "#406c60",
+    "sage": "#adbd9d",
+    "sand": "#dfc19c",
+    "ivory": "#faf7f0",
+    "surface": "#fffdf8",
+    "line": "#dedfd2",
+    "muted": "#536360",
+    "soft-sage": "#e5ecdd",
+    "accent": "#865258"
+  },
+  "finishes": [
+    {
+      "name": "Sakura",
+      "wood": "#a6bc82",
+      "end": "#566444",
+      "edge": "#d0cf95"
+    },
+    {
+      "name": "Fuji",
+      "wood": "#94b5ca",
+      "end": "#455e76",
+      "edge": "#cadbe4"
+    },
+    {
+      "name": "Momiji",
+      "wood": "#c58d66",
+      "end": "#70412d",
+      "edge": "#ebbf91"
+    },
+    {
+      "name": "Yuki",
+      "wood": "#e2d7be",
+      "end": "#948771",
+      "edge": "#f5ead4"
+    },
+    {
+      "name": "Tsuki",
+      "wood": "#456a5e",
+      "end": "#253e38",
+      "edge": "#99b0a0"
+    }
+  ],
+  "details": {
+    "Paper light": "#fffdf7",
+    "Paper shade": "#faf7ed",
+    "Blue ruling": "#a2b5c4",
+    "Navy ink": "#1b3657",
+    "Brass clasp": "#d6b58a"
+  }
+}

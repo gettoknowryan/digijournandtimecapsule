@@ -1,0 +1,249 @@
+.access {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 51% 49%;
+  background: var(--ivory);
+}
+.coverArt {
+  position: relative;
+  overflow: hidden;
+  background: var(--peach);
+  min-height: 650px;
+}
+.coverArt .logo {
+  position: absolute;
+  top: 5%;
+  left: 7%;
+  display: flex;
+  align-items: center;
+}
+.motto {
+  position: absolute;
+  top: 17%;
+  left: 5%;
+  right: 5%;
+  text-align: center;
+}
+.motto h2 {
+  font-size: clamp(32px, 3.5vw, 56px);
+  letter-spacing: -0.045em;
+  line-height: 1.19;
+  margin-bottom: 18px;
+}
+.motto span {
+  font:
+    15px var(--mincho),
+    serif;
+  color: #735851;
+  letter-spacing: 5px;
+}
+.credentials {
+  display: grid;
+  place-items: center;
+  padding: 46px 8%;
+}
+.authPanel {
+  width: min(100%, 406px);
+}
+.greeting,
+.localNote,
+.field,
+.or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.greeting {
+  font-size: 13px;
+  color: #77534f;
+  letter-spacing: 3px;
+}
+.greeting span:first-child {
+  font: 24px var(--mincho);
+  color: #b56867;
+  letter-spacing: 0;
+}
+.authPanel h1 {
+  font-size: clamp(34px, 3.4vw, 49px);
+  margin: 10px 0 5px;
+  line-height: 1.2;
+}
+.authPanel p {
+  font-size: 16px;
+  margin: 0 0 30px;
+  color: var(--muted);
+}
+.authPanel form {
+  display: grid;
+  gap: 19px;
+}
+.authPanel label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.field {
+  background: var(--surface);
+  padding: 0 15px;
+  border: 1px solid #cbd2c8;
+  border-radius: 12px;
+  gap: 12px;
+  color: #60786f;
+  height: 52px;
+}
+.field:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #52796f1e;
+}
+.field svg {
+  width: 19px;
+  flex-shrink: 0;
+}
+.field input:not([type="checkbox"]) {
+  color: var(--ink);
+  margin: 0;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  outline: none;
+  padding: 12px 0;
+}
+.field input::placeholder {
+  color: #68736f;
+  font-size: 15px;
+}
+.field button {
+  height: 44px;
+}
+.authPanel .primary,
+.demo {
+  height: 51px;
+  width: 100%;
+  font-size: 16px;
+}
+.authPanel .primary {
+  margin-top: 7px;
+}
+.authPanel [role="alert"] {
+  color: #944644;
+  font-size: 14px;
+}
+.swap {
+  text-align: center;
+  font-size: 15px;
+  margin-top: 22px;
+}
+.swap a {
+  color: #41685c;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.or {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 22px 0;
+}
+.or:before,
+.or:after {
+  content: "";
+  height: 1px;
+  background: #d8dcd3;
+  flex: 1;
+}
+.demo {
+  border-radius: 32px;
+  border: 1px solid #9eafa2;
+  color: #42645a;
+}
+.demo:hover {
+  background: var(--soft-sage);
+  color: var(--ink);
+}
+.localNote {
+  margin-top: 24px;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--muted);
+  gap: 6px;
+  text-align: center;
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: var(--soft-sage);
+  font: 20px var(--mincho);
+}
+.identity .monogram {
+  width: 68px;
+  height: 68px;
+  font-size: 30px;
+}
+@media (max-width: 760px) {
+  .access {
+    display: block;
+  }
+  .coverArt {
+    min-height: 0;
+    height: clamp(142px, 22dvh, 205px);
+  }
+  .coverArt .logo {
+    top: 15%;
+    left: 6%;
+    font-size: 25px;
+  }
+  .coverArt .logo svg {
+    width: 34px;
+  }
+  .motto {
+    display: none;
+  }
+  .credentials {
+    padding: 24px 6% 30px;
+  }
+  .authPanel h1 {
+    font-size: 35px;
+    margin: 4px 0;
+  }
+  .authPanel p {
+    margin-bottom: 19px;
+    font-size: 15px;
+  }
+  .authPanel form {
+    gap: 13px;
+  }
+  .field,
+  .authPanel .primary,
+  .demo {
+    height: 47px;
+  }
+  .authPanel label {
+    margin-bottom: 5px;
+  }
+  .swap,
+  .localNote {
+    margin-top: 16px;
+  }
+  .or {
+    margin: 15px 0;
+  }
+  .localNote {
+    font-size: 12px;
+  }
+}
+.authPanel h1,
+.motto h2 {
+  letter-spacing: -0.035em;
+}
+.authPanel .primary,
+.authPanel .demo {
+  font-size: 15px;
+}
+@media (max-width: 420px) {
+  .authPanel h1 {
+    font-size: 32px;
+  }
+}
