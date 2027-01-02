@@ -210,7 +210,6 @@ function buildModel(ready: boolean, movie = false, finish = 0) {
     for (const a of [-0.138, 0.138])
       stud(lid, x + a, -0.076, 0.165, 0.032, dark);
   }
-  // Two halves of the clasp separate at the lid seam.
   box(model, 0, 0.652, 1.253, 0.92, 0.265, 0.069, brass);
   box(lid, 0, 0.127, 2.468, 0.79, 0.212, 0.057, brass);
   for (const s of [-1, 1]) {
@@ -411,7 +410,7 @@ export default function Capsule({
   );
 }
 
-// Independent scene so a reveal cannot move the cached card models.
+// The reveal needs its own scene so it cannot move the cached card models.
 declare const PHOTO_SCENES: string;
 function openingScene(
   title: string,
@@ -467,7 +466,6 @@ function openingScene(
     mat.side = T.DoubleSide;
     return surface(front, g, mat, 0, 0, 0.08);
   }
-  // The pocket, triangular flap, and folded sheet are separate physical layers.
   surface(
     front,
     new T.PlaneGeometry(2.73, 1.55),
@@ -576,7 +574,6 @@ function openingScene(
   const textWidth = ctx.canvas.width - 2 * margin;
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#1e3651";
-  // Let longer titles wrap without narrowing the individual letterforms.
   function wrap(text: string, limit: number) {
     const lines: string[] = [];
     for (const paragraph of text.split(/\r?\n/)) {
@@ -687,7 +684,6 @@ function openingScene(
     button.rotation.z = (turn * Math.PI) / 2 + 0.07 * Math.sin(Math.PI * turn);
     hasp.rotation.x =
       -1.52 * release + 0.19 * ease(t, 1.14, 1.32) + 0.51 * ease(t, 1.5, 3.12);
-    // Pull back from the latch as the lid swings around its rear hinge.
     const pan = ease(t, 1.26, 3.12),
       focus = ease(t, 3.94, 5.34);
     const closeUp = 1 - ease(t, 0.73, 2.1);
@@ -728,13 +724,11 @@ function openingScene(
       0.57 + 0.38 * lift + 0.82 * focus,
     );
     front.rotation.z = -0.04 + 0.115 * lift - 0.075 * focus - 0.19 * drift;
-    // Leave the wax on the flap. It travels with the paper as the seal breaks.
     flap.position.z = 0.095 - 0.165 * ease(t, 5.87, 6.26);
     flap.rotation.x =
       -0.14 * ease(t, 5.38, 5.55) -
       3.34 * flapOpen +
       0.08 * ease(t, 6.38, 6.57);
-    // Lift the folded note out through the pocket before the sleeve drifts away.
     const rise =
       (-0.66 * scale +
         1.175 * draw +
@@ -754,7 +748,6 @@ function openingScene(
     crease.material.transparent = true;
     crease.material.opacity = 1 - ease(unfold, 0.54, 0.98);
     fold.rotation.x = -Math.PI + 0.016 + (Math.PI - 0.016) * unfold;
-    // A slight curl follows the crease, relaxing toward the free edge.
     const bend = Math.sin(Math.PI * unfold);
     reverse.color.setScalar(1 - 0.26 * bend);
     const pos = lower.attributes.position;

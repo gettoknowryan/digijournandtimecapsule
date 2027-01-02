@@ -1,6 +1,11 @@
+import { Page, pages } from "@/constants/pages";
 import { BookOpen, CalendarDays, Hourglass, Bookmark } from "lucide-react";
-const pages = ["My Diary", "Calendar", "Time Capsules", "Bookmarks"],
-  icons = [BookOpen, CalendarDays, Hourglass, Bookmark];
+const icons = {
+  [Page.Diary]: BookOpen,
+  [Page.Calendar]: CalendarDays,
+  [Page.Capsules]: Hourglass,
+  [Page.Bookmarks]: Bookmark,
+};
 
 export function Navigation({
   page,
@@ -13,21 +18,21 @@ export function Navigation({
 }) {
   return (
     <nav>
-      {pages.map((p, i) => {
-        const Icon = icons[i];
+      {pages.map(({ id, label, japanese }) => {
+        const Icon = icons[id];
         return (
           <button
-            key={p}
-            className={page === i ? "active" : ""}
-            onClick={() => navigate(i)}
+            key={id}
+            className={page === id ? "active" : ""}
+            onClick={() => navigate(id)}
           >
             <Icon />
-            <span>{p}</span>
-            {i === 2 && ready > 0 && (
+            <span>{label}</span>
+            {id === Page.Capsules && ready > 0 && (
               <i className="notice" aria-label="Capsule ready" />
             )}
             <span className="jp" lang="ja">
-              {["日記", "暦", "タイムカプセル", "しおり"][i]}
+              {japanese}
             </span>
           </button>
         );

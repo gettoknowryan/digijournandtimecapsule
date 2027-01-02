@@ -4,11 +4,11 @@ import Capsule from "./Capsule";
 import { Countdown } from "./Countdown";
 import { finishOf } from "./finish";
 export function SealedLetter({
-  e,
+  entry,
   begin,
   close,
 }: {
-  e: Entry;
+  entry: Entry;
   begin: () => void;
   close: () => void;
 }) {
@@ -17,21 +17,21 @@ export function SealedLetter({
       <div className="chestDetail">
         <Capsule
           preview
-          finish={finishOf(e)}
-          ready={!locked(e)}
-          date={fmt(e.unlock!)}
+          finish={finishOf(entry)}
+          ready={!locked(entry)}
+          date={fmt(entry.unlock!)}
         />
       </div>
-      {locked(e) ? (
+      {locked(entry) ? (
         <>
           <p>
-            {new Date(e.unlock!).toLocaleTimeString([], {
+            {new Date(entry.unlock!).toLocaleTimeString([], {
               hour: "2-digit",
               minute: "2-digit",
             })}{" "}
             · Local time
           </p>
-          <Countdown date={e.unlock!} />
+          <Countdown date={entry.unlock!} />
           <button className="outline" onClick={close}>
             Close letter
           </button>
@@ -39,7 +39,7 @@ export function SealedLetter({
       ) : (
         <>
           <h2>Your letter is here</h2>
-          <p>Written on {fmt(e.id)}</p>
+          <p>Written on {fmt(entry.id)}</p>
           <button className="primary" onClick={begin}>
             Open letter
           </button>

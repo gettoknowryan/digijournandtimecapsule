@@ -1,4 +1,4 @@
-/* Tomoni • illustrated diary edition */
+/* Theme colors */
 :root,
 body [data-section],
 body .writing,
@@ -111,7 +111,7 @@ input:not([type="checkbox"]) {
   border-color: var(--line);
   background: var(--surface);
 }
-/* Painted plates */
+/* Scene crops */
 .painting,
 .illustration,
 .avatarArt {
@@ -672,7 +672,7 @@ input.title {
     background: var(--surface);
   }
 }
-/* Spring watercolor */
+/* Page background and header */
 body {
   background-color: var(--ivory);
   background-image:
@@ -905,7 +905,7 @@ body .sheet .tag {
     border-radius: 0;
   }
 }
-/* Spring keepsakes */
+/* Controls and capsule cards */
 body .primary,
 .primary,
 .authPanel .primary,
@@ -1218,7 +1218,7 @@ body [data-section] .folded .photo::before,
   }
 }
 
-/* Let the cover fill the capsule header, with a paper wash behind the copy. */
+/* Capsule header */
 .hero.scene2 {
   display: flex;
   justify-content: flex-end;

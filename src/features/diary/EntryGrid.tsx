@@ -1,3 +1,4 @@
+import { Page } from "@/constants/pages";
 import { finishOf } from "@/features/capsules/finish";
 import type { Entry } from "@/types/Entry";
 import {
@@ -41,75 +42,82 @@ export function EntryGrid({
 }) {
   return (
     <div className={list ? "grid list" : "grid"}>
-      {visible.map((a) => {
-        const Face = faces[a.mood];
+      {visible.map((entry) => {
+        const Face = faces[entry.mood];
         return (
           <article
-            key={a.id}
+            key={entry.id}
             className={
-              (a.theme || "") + (pending(a) || page === 2 ? " folded" : "")
+              (entry.theme || "") +
+              (pending(entry) || page === Page.Capsules ? " folded" : "")
             }
-            data-state={page === 2 ? statusOf(a) : undefined}
+            data-state={page === Page.Capsules ? statusOf(entry) : undefined}
           >
-            <button className="card" onClick={() => display(a)}>
+            <button className="card" onClick={() => display(entry)}>
               <div className="photo">
-                {pending(a) || page === 2 ? (
+                {pending(entry) || page === Page.Capsules ? (
                   <Capsule
-                    finish={finishOf(a)}
-                    collection={page === 2}
-                    ready={!locked(a)}
-                    date={fmt(a.unlock!)}
+                    finish={finishOf(entry)}
+                    collection={page === Page.Capsules}
+                    ready={!locked(entry)}
+                    date={fmt(entry.unlock!)}
                   />
-                ) : a.photo ? (
-                  <MemoryArt src={a.photo} />
+                ) : entry.photo ? (
+                  <MemoryArt src={entry.photo} />
                 ) : (
                   <BookOpen size={48} />
                 )}{" "}
-                {page !== 2 && !pending(a) && a.sticker}
+                {page !== Page.Capsules && !pending(entry) && entry.sticker}
               </div>
-              {page === 2 ? (
+              {page === Page.Capsules ? (
                 <div className="letterInfo">
                   <h3>
-                    {a.revealed || a.publicTitle
-                      ? a.title
-                      : finishes[finishOf(a)].name + " capsule"}
+                    {entry.revealed || entry.publicTitle
+                      ? entry.title
+                      : finishes[finishOf(entry)].name + " capsule"}
                   </h3>
                   <div className="letterStatus">
-                    {locked(a) ? <Hourglass size={14} /> : <Mail size={15} />}
-                    {locked(a)
-                      ? whenReady(a.unlock!)
-                      : a.revealed
+                    {locked(entry) ? (
+                      <Hourglass size={14} />
+                    ) : (
+                      <Mail size={15} />
+                    )}
+                    {locked(entry)
+                      ? whenReady(entry.unlock!)
+                      : entry.revealed
                         ? "Opened"
                         : "Ready to read"}
                   </div>
                 </div>
               ) : (
-                !pending(a) && (
+                !pending(entry) && (
                   <div className="copy">
                     <div className="meta">
-                      {fmt(a.id)}
-                      <span className={"m" + a.mood}>
+                      {fmt(entry.id)}
+                      <span className={"m" + entry.mood}>
                         <Face />
-                        {moods[a.mood]}
+                        {moods[entry.mood]}
                       </span>
                     </div>
-                    <h3>{a.title}</h3>
-                    <p>{a.body || a.transcript || "View memory"}</p>
+                    <h3>{entry.title}</h3>
+                    <p>{entry.body || entry.transcript || "View memory"}</p>
                   </div>
                 )
               )}
             </button>
-            {!pending(a) && (
+            {!pending(entry) && (
               <button
-                aria-label={a.star ? "Remove bookmark" : "Bookmark"}
+                aria-label={entry.star ? "Remove bookmark" : "Bookmark"}
                 className="star"
                 onClick={() =>
                   save(
-                    entries.map((t) => (t === a ? { ...t, star: !t.star } : t)),
+                    entries.map((item) =>
+                      item === entry ? { ...item, star: !item.star } : item,
+                    ),
                   )
                 }
               >
-                <Bookmark fill={a.star ? "currentColor" : "none"} />
+                <Bookmark fill={entry.star ? "currentColor" : "none"} />
               </button>
             )}
           </article>

@@ -5,13 +5,13 @@ import { LetterReader } from "@/features/capsules/LetterReader";
 import { MemoryArt } from "@/components/common/Illustration";
 import { moods } from "@/utils/journal";
 export function Memory({
-  e,
+  entry,
   media,
   begin,
   edit,
   remove,
 }: {
-  e: Entry;
+  entry: Entry;
   media: ReactNode;
   begin: () => void;
   edit: () => void;
@@ -19,22 +19,22 @@ export function Memory({
 }) {
   return (
     <div className="memory">
-      {e.unlock && e.revealed ? (
-        <LetterReader key={e.id} entry={e} />
+      {entry.unlock && entry.revealed ? (
+        <LetterReader key={entry.id} entry={entry} />
       ) : (
         <>
           <h2>
-            {e.title} {e.sticker}
+            {entry.title} {entry.sticker}
           </h2>
-          <span className="tag">{moods[e.mood]}</span>
-          {e.photo && <MemoryArt src={e.photo} variant="cover" />}
-          <p className="body">{e.body}</p>
+          <span className="tag">{moods[entry.mood]}</span>
+          {entry.photo && <MemoryArt src={entry.photo} variant="cover" />}
+          <p className="body">{entry.body}</p>
         </>
       )}
-      {e.sketch && <img className="drawing" src={e.sketch} />}{" "}
-      {e.transcript && <blockquote>{e.transcript}</blockquote>}
+      {entry.sketch && <img className="drawing" src={entry.sketch} />}{" "}
+      {entry.transcript && <blockquote>{entry.transcript}</blockquote>}
       {media}
-      {e.unlock && e.revealed && (
+      {entry.unlock && entry.revealed && (
         <button className="replay" onClick={begin}>
           Replay opening
         </button>

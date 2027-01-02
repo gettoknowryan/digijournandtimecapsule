@@ -1,3 +1,4 @@
+import { Page } from "@/constants/pages";
 import { defaultUnlock, minuteMs, storageLimitMB } from "@/constants/limits";
 import { finishOf } from "@/features/capsules/finish";
 import { type ReactNode } from "react";
@@ -12,7 +13,7 @@ import { locked, moods, size } from "@/utils/journal";
 type EditorProps = {
   draw: boolean;
   setDraw: (state: boolean) => void;
-  e: Entry;
+  entry: Entry;
   entries: Entry[];
   used: number;
   plus: boolean;
@@ -27,7 +28,7 @@ type EditorProps = {
 export function EntryEditor({
   draw,
   setDraw,
-  e,
+  entry,
   entries,
   used,
   plus,
@@ -54,29 +55,30 @@ export function EntryEditor({
     <form
       onSubmit={async (ev) => {
         ev.preventDefault();
-        const old = entries.find((t) => t.id === e.id);
+        const old = entries.find((t) => t.id === entry.id);
         if (
-          size(e) > size(old || { ...e, media: "", photo: "", sketch: "" }) &&
-          used + size(e) - (old ? size(old) : 0) > storageLimitMB(plus)
+          size(entry) >
+            size(old || { ...entry, media: "", photo: "", sketch: "" }) &&
+          used + size(entry) - (old ? size(old) : 0) > storageLimitMB(plus)
         )
           return warn(
             "Media limit reached. Remove an attachment or review plans in your profile.",
           );
-        if (!e.title.trim()) return warn("Add a title first.");
+        if (!entry.title.trim()) return warn("Add a title first.");
         if (
-          e.unlock &&
-          e.unlock <= Date.now() &&
-          !entries.find((a) => a.id === e.id)?.unlock
+          entry.unlock &&
+          entry.unlock <= Date.now() &&
+          !entries.find((a) => a.id === entry.id)?.unlock
         )
           return warn("Choose a future time.");
         if (
           await save(
-            [e, ...entries.filter((a) => a.id !== e.id)].sort(
+            [entry, ...entries.filter((a) => a.id !== entry.id)].sort(
               (a, b) => b.id - a.id,
             ),
           )
         ) {
-          navigate(e.unlock ? 2 : 0);
+          navigate(entry.unlock ? Page.Capsules : Page.Diary);
           close();
         }
       }}
@@ -87,21 +89,21 @@ export function EntryEditor({
             className="title"
             placeholder="Entry title"
             required
-            value={e.title}
+            value={entry.title}
             onChange={(ev) => patch({ title: ev.target.value })}
           />
           <textarea
             placeholder="Write your thoughts…"
-            value={e.body}
+            value={entry.body}
             onChange={(ev) => patch({ body: ev.target.value })}
           />
-          {e.sticker && <div className="decal">{e.sticker}</div>}
+          {entry.sticker && <div className="decal">{entry.sticker}</div>}
           {draw && (
-            <Sketch src={e.sketch} change={(sketch) => patch({ sketch })} />
+            <Sketch src={entry.sketch} change={(sketch) => patch({ sketch })} />
           )}
-          {e.photo && (
+          {entry.photo && (
             <button type="button" onClick={() => patch({ photo: "" })}>
-              <MemoryArt src={e.photo} variant="thumb" />
+              <MemoryArt src={entry.photo} variant="thumb" />
               Remove photo
             </button>
           )}
@@ -114,7 +116,7 @@ export function EntryEditor({
             ref={preview}
           />
           {media}
-          {e.media && (
+          {entry.media && (
             <button type="button" onClick={() => patch({ media: "" })}>
               Remove recording
             </button>
@@ -172,11 +174,11 @@ export function EntryEditor({
           {speech && (
             <p className="note">Your browser may process speech online.</p>
           )}
-          {(speech || e.transcript !== undefined || e.media) && (
+          {(speech || entry.transcript !== undefined || entry.media) && (
             <textarea
               className="transcript"
               placeholder="Transcript preview · edit or type here"
-              value={e.transcript || ""}
+              value={entry.transcript || ""}
               onChange={(ev) => patch({ transcript: ev.target.value })}
             />
           )}
@@ -192,7 +194,7 @@ export function EntryEditor({
                   type="button"
                   title={m}
                   aria-label={m}
-                  className={e.mood === i ? "chosen" : ""}
+                  className={entry.mood === i ? "chosen" : ""}
                   onClick={() => patch({ mood: i })}
                 >
                   <Face />
@@ -200,11 +202,11 @@ export function EntryEditor({
               );
             })}
           </div>
-          <p className="note">{moods[e.mood]}</p>
+          <p className="note">{moods[entry.mood]}</p>
           <small>便箋 · Stationery</small>
           <select
             aria-label="Theme"
-            value={e.theme || ""}
+            value={entry.theme || ""}
             onChange={(ev) => patch({ theme: ev.target.value })}
           >
             <option value="">Polaroid Stories</option>
@@ -226,19 +228,19 @@ export function EntryEditor({
                 type="button"
                 key={s}
                 aria-label={s || "Remove sticker"}
-                className={s && s === e.sticker ? "chosen" : ""}
+                className={s && s === entry.sticker ? "chosen" : ""}
                 onClick={() => patch({ sticker: s })}
               >
                 {s || <X />}
               </button>
             ))}
           </div>
-          {!entries.find((a) => a.id === e.id)?.unlock && (
+          {!entries.find((a) => a.id === entry.id)?.unlock && (
             <>
               <label className="seal">
                 <input
                   type="checkbox"
-                  checked={!!e.unlock}
+                  checked={!!entry.unlock}
                   onChange={(ev) =>
                     patch({
                       unlock: ev.target.checked
@@ -249,7 +251,7 @@ export function EntryEditor({
                 />{" "}
                 Seal as a time capsule
               </label>
-              {e.unlock && (
+              {entry.unlock && (
                 <>
                   <fieldset className="finishPicker">
                     <legend>Wood finish</legend>
@@ -257,7 +259,7 @@ export function EntryEditor({
                       <button
                         type="button"
                         key={f.name}
-                        aria-pressed={finishOf(e) === i}
+                        aria-pressed={finishOf(entry) === i}
                         onClick={() => patch({ finish: i })}
                       >
                         <i style={{ backgroundColor: f.wood }} />
@@ -268,7 +270,7 @@ export function EntryEditor({
                   <label className="seal">
                     <input
                       type="checkbox"
-                      checked={!!e.publicTitle}
+                      checked={!!entry.publicTitle}
                       onChange={(ev) =>
                         patch({
                           publicTitle: ev.target.checked,
@@ -282,8 +284,8 @@ export function EntryEditor({
                     type="datetime-local"
                     required
                     defaultValue={new Date(
-                      e.unlock -
-                        new Date(e.unlock).getTimezoneOffset() * minuteMs,
+                      entry.unlock -
+                        new Date(entry.unlock).getTimezoneOffset() * minuteMs,
                     )
                       .toISOString()
                       .slice(0, 16)}
@@ -301,7 +303,7 @@ export function EntryEditor({
             </>
           )}
           <button className="primary" disabled={!!record || reading}>
-            {e.unlock && locked(e) ? "Seal capsule" : "Save entry"}
+            {entry.unlock && locked(entry) ? "Seal capsule" : "Save entry"}
           </button>
         </aside>
       </div>

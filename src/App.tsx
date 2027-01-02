@@ -1,3 +1,4 @@
+import { Page, pages } from "@/constants/pages";
 import { Navigation } from "@/components/layout/Navigation";
 import { Memory } from "@/features/diary/Memory";
 import { SealedLetter } from "@/features/capsules/SealedLetter";
@@ -32,64 +33,69 @@ import { CapsulesIntro, LetterTabs } from "@/features/capsules/TimeCapsules";
 import { BookmarksIntro } from "@/features/bookmarks/Bookmarks";
 
 function App({ user, logout }: { user: Profile; logout: () => void }) {
-  const nameKey = "tomoniName" + user.id,
-    plusKey = "tomoniPlus" + user.id;
-  const [page, go] = useState(0),
-    [list, toggle] = useState(false),
-    [status, setStatus] = useState(0),
-    [filter, choose] = useState(-1),
-    [query, search] = useState(""),
-    [finding, find] = useState(false),
-    [entry, open] = useState<Entry | null>(null),
-    [editing, edit] = useState(false),
-    [profile, show] = useState(false),
-    [name, rename] = useState(localStorage[nameKey] || user.name),
-    [month, move] = useState(
-      new Date(today.getFullYear(), today.getMonth(), 1),
-    ),
-    [date, pick] = useState(""),
-    [error, warn] = useState("");
-  const [plus, upgrade] = useState(localStorage[plusKey] === "true"),
-    [draw, setDraw] = useState(false),
-    [, tick] = useState(0);
-  const { entries, save } = useJournal(user, warn);
-  const used = entries.reduce((n, e) => n + size(e), 0);
+  const nameKey = "tomoniName" + user.id;
+  const plusKey = "tomoniPlus" + user.id;
+  const [page, setPage] = useState<number>(Page.Diary);
+  const [list, setList] = useState(false);
+  const [status, setStatus] = useState(0);
+  const [filter, setFilter] = useState(-1);
+  const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [entry, setEntry] = useState<Entry | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [name, setName] = useState(localStorage[nameKey] || user.name);
+  const [month, setMonth] = useState(
+    new Date(today.getFullYear(), today.getMonth(), 1),
+  );
+  const [date, setDate] = useState("");
+  const [error, setError] = useState("");
+  const [plus, setPlus] = useState(localStorage[plusKey] === "true");
+  const [draw, setDraw] = useState(false);
+  const [, tick] = useState(0);
+  const { entries, save } = useJournal(user, setError);
+  const used = entries.reduce((n, entry) => n + size(entry), 0);
   const ready = entries.filter((a) => pending(a) && !locked(a)).length;
+
   useEffect(() => {
     const id = setInterval(() => tick((t) => t + 1), 1000);
     return () => clearInterval(id);
   }, []);
   const dialog = useRef<HTMLDialogElement>(null);
-  const recording = useCapture(entry, open, dialog, warn);
-  function navigate(i: number) {
+  const recording = useCapture(entry, setEntry, dialog, setError);
+
+  function navigate(nextPage: number) {
     window.scrollTo(0, 0);
-    go(i);
+    setPage(nextPage);
     setStatus(0);
-    choose(-1);
-    search("");
-    find(false);
-    pick("");
-    show(false);
+    setFilter(-1);
+    setQuery("");
+    setSearchOpen(false);
+    setDate("");
+    setProfileOpen(false);
   }
-  function display(e: Entry, write = false) {
-    show(false);
-    setDraw(!!e.sketch);
+
+  function display(entry: Entry, write = false) {
+    setProfileOpen(false);
+    setDraw(!!entry.sketch);
     recording.transcribe(false);
-    warn("");
-    open(e);
-    edit(write);
+    setError("");
+    setEntry(entry);
+    setEditing(write);
     dialog.current?.showModal();
   }
-  function patch(p: Partial<Entry>) {
-    open((old) => old && { ...old, ...p });
+
+  function patch(changes: Partial<Entry>) {
+    setEntry((old) => old && { ...old, ...changes });
   }
-  const [playing, play] = useState(false);
+
   function close() {
-    play(false);
+    setPlaying(false);
     recording.stopCapture();
     dialog.current?.close();
-    open(null);
-    warn("");
+    setEntry(null);
+    setError("");
   }
   const { matching, visible } = filterEntries(entries, {
     page,
@@ -99,39 +105,40 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
     query,
     status,
   });
-  const e = entry;
   const completing = useRef(false);
+
   async function reveal() {
-    if (!e || locked(e) || completing.current) return;
+    if (!entry || locked(entry) || completing.current) return;
     completing.current = true;
-    const letter = { ...e, revealed: true };
+    const letter = { ...entry, revealed: true };
     const saved =
-      e.revealed ||
-      (await save(entries.map((t) => (t.id === e.id ? letter : t))));
-    if (saved) open((old) => (old?.id === e.id ? letter : old));
-    play(false);
+      entry.revealed ||
+      (await save(entries.map((t) => (t.id === entry.id ? letter : t))));
+    if (saved) setEntry((old) => (old?.id === entry.id ? letter : old));
+    setPlaying(false);
     completing.current = false;
   }
+
   function begin() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       void reveal();
       return;
     }
-    play(true);
+    setPlaying(true);
     dialog.current?.scrollTo(0, 0);
   }
   const media =
-    e?.media &&
-    (e.media.startsWith("data:audio") ? (
-      <audio controls src={e.media} />
+    entry?.media &&
+    (entry.media.startsWith("data:audio") ? (
+      <audio controls src={entry.media} />
     ) : (
-      <video controls src={e.media} />
+      <video controls src={entry.media} />
     ));
   return (
     <>
       <header>
         <div className="bar">
-          <button className="logo" onClick={() => navigate(0)}>
+          <button className="logo" onClick={() => navigate(Page.Diary)}>
             <Brand />
           </button>
           <Navigation page={page} ready={ready} navigate={navigate} />
@@ -139,45 +146,51 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
             <button
               aria-label="Search"
               onClick={() => {
-                find(!finding);
-                search("");
-                show(false);
+                setSearchOpen(!searchOpen);
+                setQuery("");
+                setProfileOpen(false);
               }}
             >
               <Search />
             </button>
-            <button aria-label="Profile" onClick={() => show(!profile)}>
+            <button
+              aria-label="Profile"
+              onClick={() => setProfileOpen(!profileOpen)}
+            >
               <Avatar guest={!user.id} name={name} />
               <ChevronDown size={16} />
             </button>
           </div>
-          {profile && (
+          {profileOpen && (
             <Account
               guest={!user.id}
               logout={logout}
               name={name}
-              rename={(n) => rename((localStorage[nameKey] = n))}
+              rename={(n) => {
+                localStorage[nameKey] = n;
+                setName(n);
+              }}
               used={used}
-              close={() => show(false)}
+              close={() => setProfileOpen(false)}
               plus={plus}
               upgrade={(b) => {
                 localStorage[plusKey] = String(b);
-                upgrade(b);
+                setPlus(b);
               }}
             />
           )}
         </div>
       </header>
-      <main
-        data-section={["journal", "calendar", "capsules", "bookmarks"][page]}
-      >
+      <main data-section={pages[page].section}>
         <section className={"hero scene" + page}>
           <Cover page={page} />
           <div className="intro">
-            {page === 0 && <DiaryIntro name={name} />}
-            {page === 1 && <CalendarIntro />}
-            {page === 2 && <CapsulesIntro entries={entries} ready={ready} />}
-            {page === 3 && <BookmarksIntro entries={entries} />}
+            {page === Page.Diary && <DiaryIntro name={name} />}
+            {page === Page.Calendar && <CalendarIntro />}
+            {page === Page.Capsules && (
+              <CapsulesIntro entries={entries} ready={ready} />
+            )}
+            {page === Page.Bookmarks && <BookmarksIntro entries={entries} />}
             <button
               className="primary"
               onClick={() =>
@@ -188,7 +201,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
                     body: "",
                     photo: "",
                     mood: 0,
-                    ...(page === 2
+                    ...(page === Page.Capsules
                       ? {
                           theme: "letters",
                           finish:
@@ -203,37 +216,29 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
               }
             >
               <Feather />
-              {page === 2 ? "New capsule" : "New entry"}
+              {page === Page.Capsules ? "New capsule" : "New entry"}
             </button>
           </div>
         </section>
-        {page === 1 && (
+        {page === Page.Calendar && (
           <Calendar
             entries={entries}
             month={month}
-            move={move}
+            move={setMonth}
             date={date}
-            pick={pick}
+            pick={setDate}
           />
         )}
         <div className="tools">
           <span className="flower" aria-hidden="true">
             ✿
           </span>
-          <h2>
-            {page === 0
-              ? "Recent entries"
-              : page === 1
-                ? date || "Month entries"
-                : page === 2
-                  ? "My letters"
-                  : "Saved entries"}
-          </h2>
+          <h2>{page === Page.Calendar && date ? date : pages[page].heading}</h2>
           <label className="select">
             <select
               aria-label="Filter by mood"
               value={filter}
-              onChange={(ev) => choose(+ev.target.value)}
+              onChange={(ev) => setFilter(+ev.target.value)}
             >
               <option value={-1}>All moods</option>
               {moods.map((m, i) => (
@@ -250,49 +255,49 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
                 key={i}
                 aria-label={i ? "List view" : "Grid view"}
                 className={list === !!i ? "selected" : ""}
-                onClick={() => toggle(!!i)}
+                onClick={() => setList(!!i)}
               >
                 <Icon />
               </button>
             ))}
           </div>
         </div>
-        {page === 2 && (
+        {page === Page.Capsules && (
           <LetterTabs
             matching={matching}
             status={status}
             setStatus={setStatus}
           />
         )}
-        {finding && (
+        {searchOpen && (
           <input
             className="search"
             placeholder="Search unlocked entries…"
             autoFocus
             value={query}
-            onChange={(ev) => search(ev.target.value)}
+            onChange={(ev) => setQuery(ev.target.value)}
           />
         )}
         {!visible.length && (
           <div className="empty">
             <Letter />
             <h3>
-              {page === 2 && status
+              {page === Page.Capsules && status
                 ? "No " + statuses[status].toLowerCase() + " letters"
                 : query || filter !== -1
                   ? "No matching entries"
-                  : page === 3
+                  : page === Page.Bookmarks
                     ? "Keep a memory close"
                     : "No entries here yet"}
             </h3>
             <p>
-              {page === 2 && status ? (
+              {page === Page.Capsules && status ? (
                 <button className="outline" onClick={() => setStatus(0)}>
                   Show all letters
                 </button>
               ) : query || filter !== -1 ? (
                 "Try another word or mood."
-              ) : page === 3 ? (
+              ) : page === Page.Bookmarks ? (
                 "Tap the bookmark on a diary card to save it here."
               ) : (
                 "Start a new memory or choose another day."
@@ -308,61 +313,73 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
           display={display}
           save={save}
         />
-        {!e && error}
+        {!entry && error}
       </main>
       <dialog
         ref={dialog}
         onCancel={close}
         className={
-          editing ? "writing" : e && pending(e) ? "reading twilight" : "reading"
+          editing
+            ? "writing"
+            : entry && pending(entry)
+              ? "reading twilight"
+              : "reading"
         }
       >
-        {e && (
+        {entry && (
           <div
             className={
-              "sheet " + (e.theme || "") + (e.unlock ? " correspondence" : "")
+              "sheet " +
+              (entry.theme || "") +
+              (entry.unlock ? " correspondence" : "")
             }
           >
             <Heading
               close={close}
               text={
                 editing
-                  ? e.unlock
+                  ? entry.unlock
                     ? "Letter to tomorrow"
                     : "Diary studio"
-                  : pending(e)
+                  : pending(entry)
                     ? "Time capsule"
-                    : e.unlock
+                    : entry.unlock
                       ? "A letter from the past"
                       : "Diary entry"
               }
-              jp={editing ? "日記を書く" : e.unlock ? "未来への手紙" : "思い出"}
+              jp={
+                editing
+                  ? "日記を書く"
+                  : entry.unlock
+                    ? "未来への手紙"
+                    : "思い出"
+              }
             />
             <div className="pad">
               {playing ? (
                 <Opening
-                  photo={e.photo}
-                  finishIndex={finishOf(e)}
-                  title={e.title}
-                  body={e.body}
+                  photo={entry.photo}
+                  finishIndex={finishOf(entry)}
+                  title={entry.title}
+                  body={entry.body}
                   finish={reveal}
                 />
               ) : (
                 <>
-                  <small>{fmt(e.id)}</small>
-                  {pending(e) && !editing ? (
-                    <SealedLetter e={e} begin={begin} close={close} />
+                  <small>{fmt(entry.id)}</small>
+                  {pending(entry) && !editing ? (
+                    <SealedLetter entry={entry} begin={begin} close={close} />
                   ) : editing ? (
                     <EntryEditor
                       draw={draw}
                       setDraw={setDraw}
-                      e={e}
+                      entry={entry}
                       entries={entries}
                       used={used}
                       plus={plus}
                       media={media}
                       patch={patch}
-                      warn={warn}
+                      warn={setError}
                       save={save}
                       navigate={navigate}
                       close={close}
@@ -370,14 +387,14 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
                     />
                   ) : (
                     <Memory
-                      e={e}
+                      entry={entry}
                       media={media}
                       begin={begin}
-                      edit={() => edit(true)}
+                      edit={() => setEditing(true)}
                       remove={async () => {
                         if (
                           confirm("Delete this entry?") &&
-                          (await save(entries.filter((t) => t.id !== e.id)))
+                          (await save(entries.filter((t) => t.id !== entry.id)))
                         )
                           close();
                       }}
@@ -394,9 +411,10 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
   );
 }
 function Root() {
-  const [user, change] = useState<Profile | null>(() =>
+  const [user, setUser] = useState<Profile | null>(() =>
     sessionStorage.tomoniDemo && !location.hash ? demo : null,
   );
+
   function enter(profile: Profile | null) {
     if (profile && !profile.id) sessionStorage.tomoniDemo = "1";
     else sessionStorage.removeItem("tomoniDemo");
@@ -404,7 +422,7 @@ function Root() {
       history.replaceState(null, "", location.href.split("#")[0]);
     document.title = "Tomoni · My Diary";
     window.scrollTo(0, 0);
-    change(profile);
+    setUser(profile);
   }
   return user ? (
     <App user={user} logout={() => enter(null)} />

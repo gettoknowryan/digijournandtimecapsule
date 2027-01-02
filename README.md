@@ -1,25 +1,14 @@
 # Tomoni 共に
 
-A personal browser diary with voice and video entries, a calendar, and letters to open on a future date.
+Tomoni is a diary that lives in your browser. Write about today, record a voice note or tuck a photo into a letter for your future self.
 
 ![Tomoni time capsules](docs/branding/Collection.jpg)
 
-## Features
+## Try it out
 
-- Write diary entries with photos, doodles, stickers and mood tags.
-- Record voice and video, add transcripts, and revisit memories using the calendar, search or bookmarks.
-- Seal letters in one of five wooden boxes. When the date arrives, play the 3D opening sequence, view the photo and turn it over to read the letter.
-- Explore a demo journal or create a local account.
+Choose **Explore demo** to open Mika’s diary. Pick a marked day on the calendar or go to **Time Capsules** and open the letter marked **Ready to read**. Turn the photo over to read the letter.
 
-## Technology
-
-| Area                        | Tools                                                    |
-| --------------------------- | -------------------------------------------------------- |
-| Interface                   | React, TypeScript, CSS and Lucide                        |
-| Illustrations and animation | Three.js, Canvas and Fontsource                          |
-| Local data                  | IndexedDB via idb-keyval, Web Crypto                     |
-| Browser recording           | MediaRecorder and optional speech recognition            |
-| Build and checks            | esbuild, ESLint, Prettier, Playwright and GitHub Actions |
+For your own entries, create a local account. You can add stickers, sketches, mood tags, voice notes and video. Bookmark a memory to find it again, or seal a letter in one of five wooden boxes and choose when it opens.
 
 ## Run locally
 
@@ -30,26 +19,30 @@ npm ci
 npm run build
 ```
 
-Open the generated `index.html` in Chrome or Edge. Choose **Explore demo** to try sample entries. Rebuild after changing the source. The build generates `app.js`, `index.html`, and the runtime `assets/` directory with local fonts. Keep `src/styles/` alongside the build because the HTML loads its stylesheets directly.
+Open `index.html` in Chrome or Edge. Rebuild after editing the source. The page loads `app.js`, `assets/` and `src/styles/` from the project folder.
+
+## How it works
+
+The React and TypeScript app uses Three.js for the wooden boxes, Lucide for icons and Fontsource for local fonts. IndexedDB stores entries through idb-keyval. Web Crypto protects local account data. MediaRecorder handles audio and video, with optional speech recognition.
 
 ## Project structure
 
 Read the [architecture guide](docs/architecture.md) and [contributing guide](CONTRIBUTING.md) for implementation details and the review process.
 
-| Path                          | Purpose                                                             |
-| ----------------------------- | ------------------------------------------------------------------- |
-| `src/App.tsx`                 | Application entry point, session and view coordination              |
-| `src/features/`               | Auth, diary, calendar, capsule and bookmark UI                      |
-| `src/constants/`              | Shared quotas, recording limits and timing defaults                 |
-| `src/components/`             | Shared UI, navigation, illustrations and stationery                 |
-| `src/hooks/`                  | React state, journal loading and media capture                      |
-| `src/services/`               | Local accounts, storage and journal persistence                     |
-| `src/styles/`                 | Stylesheets in their original cascade order                         |
-| `src/types/` and `src/utils/` | Entry types, sample entries, journal helpers and texture generation |
-| `public/assets/`              | Source artwork and license files                                    |
-| `scripts/`                    | Build, screen gallery and animation preview                         |
-| `tests/`                      | Unit, visual and end-to-end checks                                  |
-| `docs/branding/`              | Color palette, brand colors and UI preview                          |
+| Path                          | Purpose                                                |
+| ----------------------------- | ------------------------------------------------------ |
+| `src/App.tsx`                 | Application entry point, session and view coordination |
+| `src/features/`               | Auth, diary, calendar, capsule and bookmark UI         |
+| `src/constants/`              | Navigation labels, storage limits and timing defaults  |
+| `src/components/`             | Shared UI, navigation, illustrations and stationery    |
+| `src/hooks/`                  | React state, journal loading and media capture         |
+| `src/services/`               | Local accounts, storage and journal persistence        |
+| `src/styles/`                 | Stylesheets in their original cascade order            |
+| `src/types/` and `src/utils/` | Entry types, sample entries, filters and date helpers  |
+| `public/assets/`              | Source artwork and license files                       |
+| `scripts/`                    | Build, screen gallery and animation preview            |
+| `tests/`                      | Unit, visual and end-to-end checks                     |
+| `docs/branding/`              | Color palette, brand colors and UI preview             |
 
 Edit artwork in `public/assets/`. The build copies it to `assets/` to keep existing journal image paths working.
 

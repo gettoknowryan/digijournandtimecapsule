@@ -1,4 +1,5 @@
-// The six painted scenes share one asset. Clip each panel without changing user uploads.
+import { Page } from "@/constants/pages";
+// Only the bundled scenes use the six-panel sprite sheet.
 export function Scene({ index }: { index: number }) {
   return (
     <span aria-hidden className={"painting panel" + index}>
@@ -25,18 +26,18 @@ export function MemoryArt({
 export function Cover({ page }: { page: number }) {
   return (
     <div className="frontispiece">
-      {page === 0 ? (
+      {page === Page.Diary ? (
         <img
           src="assets/spring-diary.png"
           alt="Writing in a diary by a window overlooking the mountains"
         />
-      ) : page === 2 ? (
+      ) : page === Page.Capsules ? (
         <img
           src="assets/spring-letters.png"
           alt="A wooden time capsule filled with sealed letters"
         />
       ) : (
-        <Scene index={page === 1 ? 3 : 4} />
+        <Scene index={page === Page.Calendar ? 3 : 4} />
       )}
     </div>
   );
