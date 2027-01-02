@@ -1,5 +1,5 @@
 import { get, update } from "idb-keyval";
-import { derive, pack, unpack, type Packet } from "./storage";
+import { derive, pack, unpack, type Packet } from "@/services/storage";
 export type Profile = { id: string; name: string; key?: CryptoKey };
 type AccountRecord = { salt: Uint8Array<ArrayBuffer>; identity: Packet };
 export const demo = { id: "", name: "Mika" };

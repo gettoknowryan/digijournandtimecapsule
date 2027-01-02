@@ -1,3 +1,4 @@
+import { attachmentLimitMB, MB, recordingLimitMs } from "@/constants/limits";
 import {
   useRef,
   useState,
@@ -5,7 +6,7 @@ import {
   type SetStateAction,
   type RefObject,
 } from "react";
-import type { Entry } from "../types/Entry";
+import type { Entry } from "@/types/Entry";
 export function useCapture(
   entry: Entry | null,
   open: Dispatch<SetStateAction<Entry | null>>,
@@ -19,7 +20,8 @@ export function useCapture(
   const recorder = useRef<MediaRecorder | null>(null),
     preview = useRef<HTMLVideoElement>(null);
   function attach(file: Blob) {
-    if (file.size > 25 * 1024 * 1024) return warn("Choose a file under 25 MB.");
+    if (file.size > attachmentLimitMB * MB)
+      return warn("Choose a file under " + attachmentLimitMB + " MB.");
     busy(true);
     warn("");
     const reader = new FileReader(),
@@ -98,7 +100,7 @@ export function useCapture(
       if (video && preview.current) preview.current.srcObject = stream;
       setTimeout(() => {
         if (r.state === "recording") r.stop();
-      }, 60000);
+      }, recordingLimitMs);
     } catch {
       stream?.getTracks().forEach((t) => t.stop());
       rec("");

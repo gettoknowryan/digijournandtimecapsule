@@ -1,4 +1,5 @@
-import type { Entry } from "../types/Entry";
+import { finishOf } from "@/features/capsules/finish";
+import type { Entry } from "@/types/Entry";
 import {
   Bookmark,
   BookOpen,
@@ -10,8 +11,8 @@ import {
   Heart,
   Sun,
 } from "lucide-react";
-import Capsule, { finishes } from "./Capsule";
-import { MemoryArt } from "./Illustration";
+import Capsule, { finishes } from "@/features/capsules/Capsule";
+import { MemoryArt } from "@/components/common/Illustration";
 import {
   fmt,
   locked,
@@ -19,11 +20,9 @@ import {
   pending,
   statusOf,
   whenReady,
-} from "../utils/journal";
+} from "@/utils/journal";
 
 export const faces = [Cloud, Smile, Moon, Heart, Sun];
-export const finishOf = (e: Entry) =>
-  e.finish ?? Math.floor(e.id / 86400000) % finishes.length;
 
 export function EntryGrid({
   list,

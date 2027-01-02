@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { authenticate, demo, type Profile } from "../services/auth";
+import { authenticate, demo, type Profile } from "@/services/auth";
 import {
   Eye,
   EyeOff,
@@ -10,7 +10,7 @@ import {
   BookOpen,
   HardDrive,
 } from "lucide-react";
-import { Scene } from "./Illustration";
+import { Scene } from "@/components/common/Illustration";
 
 export function Brand() {
   return (

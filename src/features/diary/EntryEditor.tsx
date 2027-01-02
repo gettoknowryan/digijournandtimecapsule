@@ -1,12 +1,14 @@
+import { defaultUnlock, minuteMs, storageLimitMB } from "@/constants/limits";
+import { finishOf } from "@/features/capsules/finish";
 import { type ReactNode } from "react";
 import { X, ImagePlus, Mic, Video, Square, PenLine } from "lucide-react";
-import { Recording, Sketch } from "./Stationery";
-import { MemoryArt } from "./Illustration";
-import { faces, finishOf } from "./EntryGrid";
-import { finishes } from "./Capsule";
-import type { useCapture } from "../hooks/useCapture";
-import type { Entry } from "../types/Entry";
-import { day, locked, moods, size } from "../utils/journal";
+import { Recording, Sketch } from "@/components/common/Stationery";
+import { MemoryArt } from "@/components/common/Illustration";
+import { faces } from "@/features/diary/EntryGrid";
+import { finishes } from "@/features/capsules/Capsule";
+import type { useCapture } from "@/hooks/useCapture";
+import type { Entry } from "@/types/Entry";
+import { locked, moods, size } from "@/utils/journal";
 type EditorProps = {
   draw: boolean;
   setDraw: (state: boolean) => void;
@@ -55,7 +57,7 @@ export function EntryEditor({
         const old = entries.find((t) => t.id === e.id);
         if (
           size(e) > size(old || { ...e, media: "", photo: "", sketch: "" }) &&
-          used + size(e) - (old ? size(old) : 0) > (plus ? 500 : 100)
+          used + size(e) - (old ? size(old) : 0) > storageLimitMB(plus)
         )
           return warn(
             "Media limit reached. Remove an attachment or review plans in your profile.",
@@ -240,7 +242,7 @@ export function EntryEditor({
                   onChange={(ev) =>
                     patch({
                       unlock: ev.target.checked
-                        ? Math.floor((Date.now() + day) / 60000) * 60000
+                        ? defaultUnlock(Date.now())
                         : undefined,
                     })
                   }
@@ -280,7 +282,8 @@ export function EntryEditor({
                     type="datetime-local"
                     required
                     defaultValue={new Date(
-                      e.unlock - new Date(e.unlock).getTimezoneOffset() * 60000,
+                      e.unlock -
+                        new Date(e.unlock).getTimezoneOffset() * minuteMs,
                     )
                       .toISOString()
                       .slice(0, 16)}

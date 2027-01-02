@@ -1,6 +1,6 @@
-import type { Entry } from "../types/Entry";
+import type { Entry } from "@/types/Entry";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { fmt, moods, pending } from "../utils/journal";
+import { fmt, moods, pending } from "@/utils/journal";
 
 export function CalendarIntro() {
   return (

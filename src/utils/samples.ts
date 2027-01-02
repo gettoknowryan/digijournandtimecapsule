@@ -1,5 +1,5 @@
-import type { Entry } from "../types/Entry";
-import { day, today } from "./journal";
+import type { Entry } from "@/types/Entry";
+import { day, today } from "@/utils/journal";
 
 export const samples: Entry[] = [
   "An evening in Gion",

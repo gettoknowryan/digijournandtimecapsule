@@ -1,4 +1,4 @@
-import { fmt, today } from "../utils/journal";
+import { fmt, today } from "@/utils/journal";
 
 export function DiaryIntro({ name }: { name: string }) {
   return (

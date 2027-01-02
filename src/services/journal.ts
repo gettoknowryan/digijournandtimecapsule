@@ -1,7 +1,7 @@
 import { get, set } from "idb-keyval";
-import type { Profile } from "./auth";
-import type { Entry } from "../types/Entry";
-import { pack, unpack, type Packet } from "./storage";
+import type { Profile } from "@/services/auth";
+import type { Entry } from "@/types/Entry";
+import { pack, unpack, type Packet } from "@/services/storage";
 export async function loadJournal(
   profile: Profile,
 ): Promise<Entry[] | undefined> {

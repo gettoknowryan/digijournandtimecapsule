@@ -14,17 +14,17 @@
   inset: 0;
   background:
     linear-gradient(90deg, #ffecdb 10%, #ffecdbfa 30%, #ffecdb00 79%),
-    url(../../assets/jp1.jpg) right 45% / 72% auto no-repeat;
+    url(../../../assets/jp1.jpg) right 45% / 72% auto no-repeat;
 }
 .scene2 .scenic {
   background-image:
     linear-gradient(90deg, #e6dfe4 10%, #e6dfe4fc 30%, #e6dfe400 80%),
-    url(../../assets/jp2.jpg);
+    url(../../../assets/jp2.jpg);
 }
 .scene3 .scenic {
   background-image:
     linear-gradient(90deg, #e0e7da 10%, #e0e7dafa 30%, #e0e7da00 80%),
-    url(../../assets/jp0.jpg);
+    url(../../../assets/jp0.jpg);
 }
 .scenic + .intro {
   padding: 28px 4%;
@@ -240,11 +240,11 @@ dialog {
 }
 .letters .heading:before {
   background-image:
-    linear-gradient(90deg, #ffecdb 35%, #ffecdb00), url(../../assets/jp0.jpg);
+    linear-gradient(90deg, #ffecdb 35%, #ffecdb00), url(../../../assets/jp0.jpg);
 }
 .retro .heading:before {
   background-image:
-    linear-gradient(90deg, #e9e0e6 35%, #ffecdb00), url(../../assets/jp2.jpg);
+    linear-gradient(90deg, #e9e0e6 35%, #ffecdb00), url(../../../assets/jp2.jpg);
 }
 .sheet.retro {
   background-color: #fcf4fb;
@@ -577,13 +577,13 @@ progress {
 .retro .heading:before {
   background-image:
     linear-gradient(90deg, var(--wash, #e0e7da) 39%, transparent 93%),
-    var(--paper, url(../../assets/jp1.jpg));
+    var(--paper, url(../../../assets/jp1.jpg));
 }
 .letters {
-  --paper: url(../../assets/jp0.jpg);
+  --paper: url(../../../assets/jp0.jpg);
 }
 .retro {
-  --paper: url(../../assets/jp2.jpg);
+  --paper: url(../../../assets/jp2.jpg);
   --wash: #e9e0e6;
 }
 @media (max-width: 600px) {
@@ -592,7 +592,7 @@ progress {
   .retro .heading:before {
     background-image:
       linear-gradient(90deg, var(--wash, #e0e7da) 50%, transparent),
-      var(--paper, url(../../assets/jp1.jpg));
+      var(--paper, url(../../../assets/jp1.jpg));
   }
   .scenic:after {
     content: "";
@@ -699,7 +699,7 @@ progress {
 .scene1 .scenic {
   background-image:
     linear-gradient(90deg, #ffe4cf 29%, #f5c6d083 55%, transparent 87%),
-    url(../../assets/jp1.jpg);
+    url(../../../assets/jp1.jpg);
 }
 .calendar {
   background: var(--surface);
@@ -739,14 +739,14 @@ progress {
 .scene2 .scenic {
   background-image:
     linear-gradient(90deg, #e4dbe2 29%, #ffdbd37a 58%, transparent 84%),
-    url(../../assets/jp2.jpg);
+    url(../../../assets/jp2.jpg);
 }
 .scene2 .primary:hover {
   background: #475772;
 }
 .twilight .sheet {
   --wash: #e5dce4;
-  --paper: url(../../assets/jp2.jpg);
+  --paper: url(../../../assets/jp2.jpg);
   background: var(--surface);
 }
 .twilight .heading small {

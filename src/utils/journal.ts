@@ -1,5 +1,6 @@
-import type { Entry } from "../types/Entry";
-export const day = 86400000,
+import { MB, dayMs } from "@/constants/limits";
+import type { Entry } from "@/types/Entry";
+export const day = dayMs,
   today = new Date(),
   fmt = (
     n: number,
@@ -27,7 +28,7 @@ export function whenReady(date: number) {
 export const pending = (e: Entry) => !!e.unlock && !e.revealed;
 export function size(e: Entry) {
   return [e.media, e.photo, e.sketch].reduce(
-    (n, s) => n + (s?.startsWith("data:") ? (s.length * 0.75) / 1048576 : 0),
+    (n, s) => n + (s?.startsWith("data:") ? (s.length * 0.75) / MB : 0),
     0,
   );
 }

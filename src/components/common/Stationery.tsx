@@ -1,4 +1,5 @@
-import { Avatar } from "./Auth";
+import { storageLimitMB } from "@/constants/limits";
+import { Avatar } from "@/features/auth/Auth";
 import { useState, useRef, useEffect } from "react";
 import {
   X,
@@ -159,7 +160,7 @@ export function Account({
   useEffect(() => {
     ref.current?.showModal();
   }, []);
-  const total = plus ? 500 : 100;
+  const total = storageLimitMB(plus);
   return (
     <dialog ref={ref} onCancel={close} className="account">
       <Heading
@@ -185,8 +186,8 @@ export function Account({
                   {s}
                   <em>
                     {i
-                      ? "500 MB · Extra seasonal stickers"
-                      : "100 MB · Three diary themes"}
+                      ? storageLimitMB(true) + " MB · Extra seasonal stickers"
+                      : storageLimitMB(false) + " MB · Three diary themes"}
                   </em>
                 </span>
                 {plus === !!i ? <Check /> : "Try"}

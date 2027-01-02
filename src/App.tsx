@@ -1,48 +1,35 @@
-import { demo, type Profile } from "./services/auth";
-import { EntryEditor } from "./components/EntryEditor";
-import { useCapture } from "./hooks/useCapture";
-import Capsule, { Opening, finishes } from "./components/Capsule";
-import { Account, Heading, Letter } from "./components/Stationery";
+import { Navigation } from "@/components/layout/Navigation";
+import { Memory } from "@/features/diary/Memory";
+import { SealedLetter } from "@/features/capsules/SealedLetter";
+import { filterEntries } from "@/utils/filterEntries";
+import { finishOf } from "@/features/capsules/finish";
+import { defaultUnlock } from "@/constants/limits";
+import { demo, type Profile } from "@/services/auth";
+import { EntryEditor } from "@/features/diary/EntryEditor";
+import { useCapture } from "@/hooks/useCapture";
+import { Opening, finishes } from "@/features/capsules/Capsule";
+import { Account, Heading, Letter } from "@/components/common/Stationery";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { Auth, Avatar, Brand } from "./components/Auth";
+import { Auth, Avatar, Brand } from "@/features/auth/Auth";
+import { Search, ChevronDown, Feather, LayoutGrid, List } from "lucide-react";
+import { Cover } from "@/components/common/Illustration";
+import type { Entry } from "@/types/Entry";
+import { useJournal } from "@/hooks/useJournal";
 import {
-  BookOpen,
-  CalendarDays,
-  Hourglass,
-  Search,
-  ChevronDown,
-  Feather,
-  Bookmark,
-  LayoutGrid,
-  List,
-  Trash2,
-  Printer,
-} from "lucide-react";
-import { Cover, MemoryArt } from "./components/Illustration";
-import type { Entry } from "./types/Entry";
-import { useJournal } from "./hooks/useJournal";
-import {
-  day,
   today,
   fmt,
   moods,
   statuses,
-  statusOf,
   pending,
   locked,
   size,
-} from "./utils/journal";
-import { EntryGrid, finishOf } from "./components/EntryGrid";
-import { Countdown } from "./components/Countdown";
-import { LetterReader } from "./components/LetterReader";
-import { DiaryIntro } from "./pages/Diary";
-import { Calendar, CalendarIntro } from "./pages/Calendar";
-import { CapsulesIntro, LetterTabs } from "./pages/TimeCapsules";
-import { BookmarksIntro } from "./pages/Bookmarks";
-
-const pages = ["My Diary", "Calendar", "Time Capsules", "Bookmarks"],
-  icons = [BookOpen, CalendarDays, Hourglass, Bookmark];
+} from "@/utils/journal";
+import { EntryGrid } from "@/features/diary/EntryGrid";
+import { DiaryIntro } from "@/features/diary/Diary";
+import { Calendar, CalendarIntro } from "@/features/calendar/Calendar";
+import { CapsulesIntro, LetterTabs } from "@/features/capsules/TimeCapsules";
+import { BookmarksIntro } from "@/features/bookmarks/Bookmarks";
 
 function App({ user, logout }: { user: Profile; logout: () => void }) {
   const nameKey = "tomoniName" + user.id,
@@ -104,28 +91,14 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
     open(null);
     warn("");
   }
-  const matching = entries.filter(
-    (e) =>
-      (page === 2
-        ? !!e.unlock
-        : page === 3
-          ? e.star
-          : page === 1
-            ? fmt(e.id, { month: "long", year: "numeric" }) ===
-                fmt(+month, { month: "long", year: "numeric" }) &&
-              (!date || date === fmt(e.id))
-            : !e.unlock) &&
-      (pending(e)
-        ? filter === -1 && !query
-        : (filter === -1 || filter === e.mood) &&
-          (e.title + " " + e.body + " " + (e.transcript || ""))
-            .toLowerCase()
-            .includes(query.toLowerCase())),
-  );
-  const visible =
-    page === 2 && status
-      ? matching.filter((a) => statusOf(a) === status)
-      : matching;
+  const { matching, visible } = filterEntries(entries, {
+    page,
+    month,
+    date,
+    filter,
+    query,
+    status,
+  });
   const e = entry;
   const completing = useRef(false);
   async function reveal() {
@@ -161,27 +134,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
           <button className="logo" onClick={() => navigate(0)}>
             <Brand />
           </button>
-          <nav>
-            {pages.map((p, i) => {
-              const Icon = icons[i];
-              return (
-                <button
-                  key={p}
-                  className={page === i ? "active" : ""}
-                  onClick={() => navigate(i)}
-                >
-                  <Icon />
-                  <span>{p}</span>
-                  {i === 2 && ready > 0 && (
-                    <i className="notice" aria-label="Capsule ready" />
-                  )}
-                  <span className="jp" lang="ja">
-                    {["日記", "暦", "タイムカプセル", "しおり"][i]}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
+          <Navigation page={page} ready={ready} navigate={navigate} />
           <div className="actions">
             <button
               aria-label="Search"
@@ -241,8 +194,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
                           finish:
                             entries.filter((a) => a.unlock).length %
                             finishes.length,
-                          unlock:
-                            Math.floor((Date.now() + day) / 60000) * 60000,
+                          unlock: defaultUnlock(Date.now()),
                         }
                       : {}),
                   },
@@ -399,39 +351,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
                 <>
                   <small>{fmt(e.id)}</small>
                   {pending(e) && !editing ? (
-                    <div className="sealed">
-                      <div className="chestDetail">
-                        <Capsule
-                          preview
-                          finish={finishOf(e)}
-                          ready={!locked(e)}
-                          date={fmt(e.unlock!)}
-                        />
-                      </div>
-                      {locked(e) ? (
-                        <>
-                          <p>
-                            {new Date(e.unlock!).toLocaleTimeString([], {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}{" "}
-                            · Local time
-                          </p>
-                          <Countdown date={e.unlock!} />
-                          <button className="outline" onClick={close}>
-                            Close letter
-                          </button>
-                        </>
-                      ) : (
-                        <>
-                          <h2>Your letter is here</h2>
-                          <p>Written on {fmt(e.id)}</p>
-                          <button className="primary" onClick={begin}>
-                            Open letter
-                          </button>
-                        </>
-                      )}
-                    </div>
+                    <SealedLetter e={e} begin={begin} close={close} />
                   ) : editing ? (
                     <EntryEditor
                       draw={draw}
@@ -449,51 +369,19 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
                       recording={recording}
                     />
                   ) : (
-                    <div className="memory">
-                      {e.unlock && e.revealed ? (
-                        <LetterReader key={e.id} entry={e} />
-                      ) : (
-                        <>
-                          <h2>
-                            {e.title} {e.sticker}
-                          </h2>
-                          <span className="tag">{moods[e.mood]}</span>
-                          {e.photo && (
-                            <MemoryArt src={e.photo} variant="cover" />
-                          )}
-                          <p className="body">{e.body}</p>
-                        </>
-                      )}
-                      {e.sketch && <img className="drawing" src={e.sketch} />}{" "}
-                      {e.transcript && <blockquote>{e.transcript}</blockquote>}
-                      {media}
-                      {e.unlock && e.revealed && (
-                        <button className="replay" onClick={begin}>
-                          Replay opening
-                        </button>
-                      )}
-                      <div className="row footer">
-                        <button
-                          aria-label="Delete"
-                          onClick={async () => {
-                            if (
-                              confirm("Delete this entry?") &&
-                              (await save(entries.filter((t) => t.id !== e.id)))
-                            )
-                              close();
-                          }}
-                        >
-                          <Trash2 />
-                        </button>
-                        <button onClick={() => window.print()}>
-                          <Printer />
-                          Print / PDF
-                        </button>
-                        <button className="primary" onClick={() => edit(true)}>
-                          Edit entry
-                        </button>
-                      </div>
-                    </div>
+                    <Memory
+                      e={e}
+                      media={media}
+                      begin={begin}
+                      edit={() => edit(true)}
+                      remove={async () => {
+                        if (
+                          confirm("Delete this entry?") &&
+                          (await save(entries.filter((t) => t.id !== e.id)))
+                        )
+                          close();
+                      }}
+                    />
                   )}
                 </>
               )}

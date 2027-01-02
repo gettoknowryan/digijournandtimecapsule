@@ -132,7 +132,7 @@ input:not([type="checkbox"]) {
   transform: translate(-50%, -50%);
   width: max(101cqw, 228cqh);
   height: max(45cqw, 101cqh);
-  background-image: url(../../assets/spring-scenes.png);
+  background-image: url(../../../assets/spring-scenes.png);
   background-size: 200% 300%;
   background-repeat: no-repeat;
 }
@@ -340,11 +340,11 @@ body .writing .sheet:not(.retro, .letters),
 .sheet,
 .account {
   --wash: var(--surface);
-  --paper: url(../../assets/spring-diary.png);
+  --paper: url(../../../assets/spring-diary.png);
 }
 .sheet.correspondence,
 .twilight .sheet {
-  --paper: url(../../assets/spring-letters.png);
+  --paper: url(../../../assets/spring-letters.png);
   --wash: var(--surface);
 }
 .heading {
@@ -980,11 +980,11 @@ body [data-section] .folded .photo:has(.opened),
   filter: drop-shadow(0 7px 5px #2c34232b);
 }
 .vessel:has(canvas[hidden]) {
-  background-image: url(../../assets/closed-case.png);
+  background-image: url(../../../assets/closed-case.png);
   background-size: 100% 100%;
 }
 .vessel.opened:has(canvas[hidden]) {
-  background-image: url(../../assets/open-case.png);
+  background-image: url(../../../assets/open-case.png);
 }
 .nameplate {
   position: absolute;
@@ -1089,11 +1089,11 @@ body [data-section="capsules"] .grid:not(.list) {
   content: "";
   position: absolute;
   inset: 0;
-  background: center/contain no-repeat url(../../assets/closed-case.png);
+  background: center/contain no-repeat url(../../../assets/closed-case.png);
   animation: removeBox 1.8s forwards;
 }
 .paperFallback:after {
-  background-image: url(../../assets/open-case.png);
+  background-image: url(../../../assets/open-case.png);
   animation: openBox 3.5s forwards;
 }
 .paperFallback .fallbackSheet {
@@ -1166,7 +1166,7 @@ body [data-section] .folded .photo::before,
   content: "";
   position: absolute;
   inset: 0;
-  background: url(../../assets/lacquer.png) right bottom/202% 202% no-repeat;
+  background: url(../../../assets/lacquer.png) right bottom/202% 202% no-repeat;
   opacity: 0.38;
   mask-image: linear-gradient(black 48%, transparent 89%);
   pointer-events: none;
@@ -1422,7 +1422,7 @@ body
     [data-section]:not([data-section="capsules"]) .folded .photo,
     .chestDetail
   ):has([data-finish="1"])::before {
-  background: url(../../assets/spring-scenes.png) 0 50%/200% 300%;
+  background: url(../../../assets/spring-scenes.png) 0 50%/200% 300%;
   opacity: 0.55;
 }
 body
@@ -1437,7 +1437,7 @@ body
     [data-section]:not([data-section="capsules"]) .folded .photo,
     .chestDetail
   ):has([data-finish="2"])::before {
-  background: url(../../assets/spring-scenes.png) right top/200% 300%;
+  background: url(../../../assets/spring-scenes.png) right top/200% 300%;
   filter: sepia(0.6) saturate(1.6);
   opacity: 0.46;
 }
@@ -1453,7 +1453,7 @@ body
     [data-section]:not([data-section="capsules"]) .folded .photo,
     .chestDetail
   ):has([data-finish="3"])::before {
-  background: url(../../assets/spring-scenes.png) left top/200% 300%;
+  background: url(../../../assets/spring-scenes.png) left top/200% 300%;
   filter: grayscale(0.85);
   opacity: 0.33;
 }

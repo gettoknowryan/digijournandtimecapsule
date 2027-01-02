@@ -1,8 +1,8 @@
-import type { Entry } from "../types/Entry";
+import type { Entry } from "@/types/Entry";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { MemoryArt } from "./Illustration";
-import { moods } from "../utils/journal";
+import { MemoryArt } from "@/components/common/Illustration";
+import { moods } from "@/utils/journal";
 
 export function LetterReader({ entry }: { entry: Entry }) {
   const [back, showPhoto] = useState(Boolean(entry.photo));

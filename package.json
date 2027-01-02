@@ -5,14 +5,18 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "typecheck": "tsc --noEmit",
-    "test": "node tests/test.cjs",
-    "test:all": "node tests/auth-test.cjs && node tests/capsule-test.cjs && node tests/collection-test.cjs && node tests/opening-test.cjs && node tests/test.cjs && node tests/typography-test.cjs && node tests/recording-test.cjs",
+    "test": "node tests/e2e/test.cjs",
+    "test:all": "npm run test:unit && npm run test:visual && npm run test:e2e",
     "gallery": "node scripts/gallery.cjs",
     "preview:opening": "node scripts/preview-opening.cjs",
     "lint": "eslint src scripts tests eslint.config.mjs",
-    "format": "prettier --write src scripts tests eslint.config.mjs .prettierrc.json package.json tsconfig.json README.md .github/workflows",
-    "format:check": "prettier --check src scripts tests eslint.config.mjs .prettierrc.json package.json tsconfig.json README.md .github/workflows",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm run build && npm run test:all"
+    "format": "prettier --write src scripts tests eslint.config.mjs .prettierrc.json package.json tsconfig.json README.md CONTRIBUTING.md docs/architecture.md .github",
+    "format:check": "prettier --check src scripts tests eslint.config.mjs .prettierrc.json package.json tsconfig.json README.md CONTRIBUTING.md docs/architecture.md .github",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run build && npm run test:all",
+    "test:e2e": "node tests/e2e/auth-test.cjs && node tests/e2e/capsule-test.cjs && node tests/e2e/collection-test.cjs && node tests/e2e/opening-test.cjs && node tests/e2e/test.cjs && node tests/e2e/typography-test.cjs && node tests/e2e/recording-test.cjs",
+    "test:unit": "tsx --test tests/unit/*.test.cjs",
+    "test:visual": "node tests/visual/compare.cjs",
+    "visual:update": "node tests/visual/compare.cjs --update"
   },
   "keywords": [],
   "author": "",
@@ -42,6 +46,7 @@
     "playwright": "^1.66.1",
     "pngjs": "^7.0.0",
     "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
     "typescript": "6.0.3",
     "typescript-eslint": "^8.79.0"
   }

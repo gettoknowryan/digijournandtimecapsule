@@ -1,5 +1,5 @@
-import type { Entry } from "../types/Entry";
-import { locked, statuses, statusOf } from "../utils/journal";
+import type { Entry } from "@/types/Entry";
+import { locked, statuses, statusOf } from "@/utils/journal";
 
 export function CapsulesIntro({
   entries,

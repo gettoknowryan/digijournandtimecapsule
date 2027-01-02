@@ -1,4 +1,4 @@
-import type { Entry } from "../types/Entry";
+import type { Entry } from "@/types/Entry";
 
 export function BookmarksIntro({ entries }: { entries: Entry[] }) {
   return (

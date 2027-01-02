@@ -34,18 +34,21 @@ Open the generated `index.html` in Chrome or Edge. Choose **Explore demo** to tr
 
 ## Project structure
 
+Read the [architecture guide](docs/architecture.md) and [contributing guide](CONTRIBUTING.md) for implementation details and the review process.
+
 | Path                          | Purpose                                                             |
 | ----------------------------- | ------------------------------------------------------------------- |
-| `src/App.tsx`                 | Application entry point, navigation and editor                      |
-| `src/pages/`                  | Diary, calendar, time capsule and bookmark views                    |
-| `src/components/`             | Shared React UI, illustrations, letter reader and 3D capsule        |
+| `src/App.tsx`                 | Application entry point, session and view coordination              |
+| `src/features/`               | Auth, diary, calendar, capsule and bookmark UI                      |
+| `src/constants/`              | Shared quotas, recording limits and timing defaults                 |
+| `src/components/`             | Shared UI, navigation, illustrations and stationery                 |
 | `src/hooks/`                  | React state, journal loading and media capture                      |
 | `src/services/`               | Local accounts, storage and journal persistence                     |
 | `src/styles/`                 | Stylesheets in their original cascade order                         |
 | `src/types/` and `src/utils/` | Entry types, sample entries, journal helpers and texture generation |
 | `public/assets/`              | Source artwork and license files                                    |
 | `scripts/`                    | Build, screen gallery and animation preview                         |
-| `tests/`                      | Browser checks using Playwright and Chrome                          |
+| `tests/`                      | Unit, visual and end-to-end checks                                  |
 | `docs/branding/`              | Color palette, brand colors and UI preview                          |
 
 Edit artwork in `public/assets/`. The build copies it to `assets/` to keep existing journal image paths working.
@@ -67,7 +70,10 @@ Install Google Chrome and run `npm run check` from the root after `npm ci`. GitH
 | `npm run format`          | Apply Prettier formatting                      |
 | `npm run typecheck`       | Check TypeScript without emitting files        |
 | `npm test`                | Run the main browser smoke test                |
-| `npm run test:all`        | Run all seven browser checks                   |
+| `npm run test:all`        | Run unit, visual and end-to-end tests          |
+| `npm run test:unit`       | Run journal logic tests                        |
+| `npm run test:visual`     | Compare 12 desktop and mobile screens          |
+| `npm run test:e2e`        | Run seven browser checks                       |
 | `npm run gallery`         | Generate the desktop and mobile screen gallery |
 | `npm run preview:opening` | Render the capsule opening GIF                 |
 
