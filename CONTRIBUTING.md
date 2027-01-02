@@ -18,4 +18,4 @@ Use Node.js 24 or 26, npm and Google Chrome. From a fresh checkout run `npm ci` 
 
 ## Dependency changes
 
-Dependabot proposes weekly npm and GitHub Actions updates. Review compatibility and check results before merging. Changes to journal formats or browser storage require a compatibility plan and tests using disposable profiles.
+Review npm and GitHub Actions updates manually. Check compatibility and test results before merging. Changes to journal formats or browser storage require a compatibility plan and tests using disposable profiles.
