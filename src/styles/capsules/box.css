@@ -1,0 +1,115 @@
+.chestDetail,
+.folded .photo,
+.list .folded .photo {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 13px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+body [data-section] .folded .photo,
+.chestDetail {
+  background: linear-gradient(160deg, #e7eff1, #e8efe3 58%, #c2cdbd);
+}
+body [data-section] .folded .photo:has(.opened),
+.chestDetail:has(.opened) {
+  background: linear-gradient(145deg, #fff4e6, #f9dedc 54%, #dac7bd);
+}
+.chestDetail {
+  margin: 0 auto 14px;
+  max-width: 430px;
+}
+.vessel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: radial-gradient(
+    ellipse 41% 8% at 50% 85%,
+    #344e424a,
+    transparent
+  );
+}
+.vessel.opened {
+  background: radial-gradient(
+    ellipse 45% 8% at 50% 94%,
+    #54352a40,
+    transparent
+  );
+}
+.vessel canvas {
+  filter: drop-shadow(0 7px 5px #2c34232b);
+}
+.vessel:has(canvas[hidden]) {
+  background-image: url(../../../assets/closed-case.png);
+  background-size: 100% 100%;
+}
+.vessel.opened:has(canvas[hidden]) {
+  background-image: url(../../../assets/open-case.png);
+}
+.nameplate {
+  position: absolute;
+  width: 57.7%;
+  height: 25.7%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7cqw;
+  line-height: 1.16;
+  color: #192b20;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.nameplate {
+  text-shadow: 0 1px 2px #ffffdc99;
+}
+.nameplate strong {
+  font: 600 5.05cqw/1.1 var(--mincho);
+}
+.nameplate span {
+  font: 500 3.95cqw/1.15 var(--sans);
+}
+.vessel:after {
+  opacity: 0.15;
+}
+.list .folded .card {
+  max-width: 445px;
+  margin: auto;
+}
+.list article.folded {
+  width: min(100%, 445px);
+}
+body [data-section="capsules"] .grid:not(.list) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1020px;
+  margin: auto;
+}
+@media (max-width: 700px) {
+  body [data-section="capsules"] .grid:not(.list) {
+    grid-template-columns: 1fr;
+  }
+}
+.nameplate strong,
+.nameplate span {
+  font-family: var(--mincho);
+  color: #342e26;
+}
+.nameplate {
+  text-shadow: 0 1px 2px #ffffdc99;
+}
+.nameplate strong {
+  font-weight: 600;
+  font-size: 5.1cqw;
+  letter-spacing: -0.015em;
+}
+.nameplate span {
+  font-weight: 500;
+  font-size: 3.9cqw;
+  letter-spacing: 0.01em;
+}
+.nameplate {
+  gap: 0.95cqw;
+}

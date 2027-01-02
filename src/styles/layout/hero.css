@@ -1,0 +1,55 @@
+.hero {
+  position: relative;
+  margin-top: 34px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.intro {
+  position: relative;
+  padding: 46px 5%;
+  color: var(--ink);
+  font-size: 17px;
+}
+small {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font: 700 12px var(--sans);
+  color: #415b53;
+}
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font:
+    600 28px var(--mincho),
+    serif;
+  letter-spacing: -1px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(36px, 3.8vw, 48px);
+  letter-spacing: -2px;
+  margin: 12px 0 8px;
+}
+.primary {
+  background: var(--green);
+  color: white;
+  padding: 14px 24px;
+  font-size: 15px;
+  border-radius: 30px;
+  gap: 10px;
+}
+.primary:hover {
+  background: var(--ink);
+  color: white;
+}
+.intro .primary {
+  margin-top: 29px;
+}

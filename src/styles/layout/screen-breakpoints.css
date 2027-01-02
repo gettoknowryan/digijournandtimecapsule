@@ -1,0 +1,155 @@
+@media (max-width: 790px) {
+  .studio {
+    display: block;
+  }
+  aside {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+    padding: 16px 0 0;
+  }
+  .pad,
+  .heading {
+    padding: 18px;
+  }
+  .heading h2 {
+    font-size: 23px;
+  }
+  .writingpage textarea {
+    min-height: 95px;
+  }
+  .calendar {
+    padding: 12px 8px;
+  }
+  .calendar button {
+    padding: 6px;
+    min-height: 36px;
+  }
+  .scenic + .intro {
+    padding: 23px 5%;
+    font-size: 13px;
+  }
+  .scenic + .intro > div {
+    max-width: 60%;
+  }
+  .scenic {
+    background-size: auto, cover;
+  }
+  .scenic + .intro h1 {
+    font-size: 28px;
+    letter-spacing: -1px;
+  }
+  .sealed {
+    padding: 25px 4px;
+  }
+  .attach button,
+  .attach label {
+    font-size: 12px;
+    padding: 7px;
+    gap: 3px;
+  }
+  .attach svg,
+  .attach button svg.lucide {
+    width: 15px;
+  }
+  .footer button {
+    font-size: 13px;
+  }
+  .list .envelope {
+    width: 78%;
+  }
+  .list .envelope b {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .heading button,
+  .footer {
+    display: none;
+  }
+  dialog[open] {
+    max-height: none;
+  }
+  .sheet {
+    print-color-adjust: exact;
+  }
+  .memory {
+    animation: none;
+  }
+}
+.heading:before {
+  background-size:
+    auto,
+    62% auto;
+}
+.heading:before,
+.letters .heading:before,
+.retro .heading:before {
+  background-image:
+    linear-gradient(90deg, var(--wash, #e0e7da) 39%, transparent 93%),
+    var(--paper, url(../../../assets/jp1.jpg));
+}
+.letters {
+  --paper: url(../../../assets/jp0.jpg);
+}
+.retro {
+  --paper: url(../../../assets/jp2.jpg);
+  --wash: #e9e0e6;
+}
+@media (max-width: 600px) {
+  .heading:before,
+  .letters .heading:before,
+  .retro .heading:before {
+    background-image:
+      linear-gradient(90deg, var(--wash, #e0e7da) 50%, transparent),
+      var(--paper, url(../../../assets/jp1.jpg));
+  }
+  .scenic:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #f7f5ef85 45%, transparent);
+  }
+}
+@media print {
+  dialog[open] .pad {
+    overflow: visible;
+  }
+  .sheet {
+    break-inside: auto;
+  }
+  .heading button {
+    display: none;
+  }
+}
+.letters {
+  --wash: var(--peach);
+}
+.account {
+  --wash: var(--soft-sage);
+}
+.profile .primary,
+.account .primary {
+  color: white;
+}
+.outline,
+.attach button,
+.attach label {
+  color: var(--ink);
+  border-color: var(--sage);
+}
+.calendar .selected .dots i {
+  outline: 1px solid var(--ivory);
+}
+.sealed p + p {
+  background: var(--soft-sage);
+  color: var(--ink);
+}

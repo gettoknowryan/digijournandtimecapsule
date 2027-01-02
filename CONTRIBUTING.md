@@ -11,7 +11,7 @@ Use Node.js 24 or 26, npm and Google Chrome. From a fresh checkout run `npm ci` 
 
 ## Tests
 
-- `npm run test:unit` runs journal and filtering rules without launching a browser.
+- `npm run test:unit` checks journal filters, local accounts, storage and recording. The tests use an in-memory IndexedDB and simulated media tracks.
 - `npm run test:visual` compares a built app to the committed desktop and mobile images. On failure inspect the actual images in `output/visual/` or the GitHub Actions artifact alongside `tests/visual/baseline/`.
 - `npm run test:e2e` exercises browser workflows, including synthetic microphone and camera input. The 3D test writes runtime fallback images. Rebuild before a separate visual test.
 - For an intentional design change, build and run `npm run visual:update` locally. Review every changed image and explain the differences in the pull request. Never regenerate baselines to bypass a failed comparison.

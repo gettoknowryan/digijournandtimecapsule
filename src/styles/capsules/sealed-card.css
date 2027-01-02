@@ -1,0 +1,15 @@
+body .folded .photo {
+  background-size: 28px 14px;
+}
+body [data-section] .folded .photo {
+  background-color: #e5e5ee;
+}
+body [data-section] .folded:has(.sunrise) .photo {
+  background-color: var(--pink);
+}
+.folded .envelope {
+  width: 40%;
+}
+body .empty {
+  background-color: #eee6eb;
+}

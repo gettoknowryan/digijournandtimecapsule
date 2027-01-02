@@ -1,0 +1,53 @@
+/* Ink on rice paper */
+.writing {
+  --ink: #302e2b;
+  --ivory: #f5efe4;
+  --green: #657153;
+  --sage: #bdb59d;
+  --line: #e3d8c5;
+  --soft-sage: #e8e7d7;
+  --muted: #66574c;
+  --wash: #f5efe4;
+}
+.writing .sheet:not(.retro, .letters) {
+  background: #fbf7ee;
+}
+.writing .heading small {
+  color: #87473e;
+}
+.writing .heading {
+  border-bottom: 2px solid var(--sand);
+}
+.writingpage textarea:not(.transcript),
+.memory .body {
+  font: 400 18px/30px var(--written);
+  color: var(--ink);
+}
+.memory .body {
+  resize: none;
+}
+.writingpage textarea:not(.transcript) {
+  background: repeating-linear-gradient(
+    transparent 0 29px,
+    #89756540 29px 30px
+  );
+}
+.writing .primary:hover {
+  background: #414c37;
+}
+.writing .seal {
+  color: #5e5046;
+}
+.writing .decal {
+  pointer-events: none;
+}
+.heading h2 {
+  font-size: 28px;
+}
+.sheet .memory h2 {
+  font-size: 26px;
+}
+.sheet .memory .tag {
+  background: var(--soft-sage);
+  color: var(--ink);
+}

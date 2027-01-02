@@ -1,0 +1,113 @@
+/* Theme colors */
+:root,
+body [data-section],
+body .writing,
+body .twilight {
+  --pink: #f6c9cc;
+  --peach: #f9e7d8;
+  --mauve: #c9b8b1;
+  --slate: #617b93;
+  --ink: #273f3b;
+  --charcoal: #2e3937;
+  --green: #406c60;
+  --sage: #adbd9d;
+  --sand: #dfc19c;
+  --ivory: #faf7f0;
+  --surface: #fffdf8;
+  --line: #dedfd2;
+  --muted: #536360;
+  --soft-sage: #e5ecdd;
+  --accent: #865258;
+}
+body {
+  background-color: var(--ivory);
+  background-image: url("data:image/svg+xml,%3Csvg width='185' height='185' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23825d3f' filter='url(%23p)' opacity='.078' d='M0 0h185v185H0z'/%3E%3C/svg%3E");
+}
+header,
+.access,
+.coverArt {
+  background: transparent;
+}
+header {
+  border-color: var(--line);
+}
+.logo,
+.active,
+.active:hover,
+.jp,
+.greeting,
+.authPanel a,
+nav button:hover {
+  color: var(--green);
+}
+.active:after,
+.notice {
+  background: var(--accent);
+}
+small,
+.intro small,
+.heading small,
+.greeting,
+.sealmark,
+.flower {
+  color: var(--accent);
+}
+.primary,
+.authPanel .primary,
+.demo,
+.outline,
+.attach button,
+.attach label,
+.select select,
+.switch,
+.switch button,
+form select,
+input:not([type="checkbox"]),
+.field,
+.plan,
+.selected,
+.tag,
+.meta span,
+.sealed p + p,
+dialog,
+.calendar,
+.calendar button,
+.moodchoices button,
+.stickers button {
+  border-radius: 3px;
+}
+.primary,
+.authPanel .primary {
+  background: var(--green);
+  color: white;
+}
+body .primary:hover,
+body .writing .primary:hover,
+body .scene2 .primary:hover {
+  background: var(--ink);
+  color: white;
+}
+.primary:focus-visible,
+button:focus-visible {
+  outline-color: var(--accent);
+}
+button:hover,
+.demo:hover,
+.swap a {
+  color: var(--accent);
+}
+button.primary {
+  padding: 13px 23px;
+}
+.select select,
+.switch,
+.outline,
+.attach button,
+.attach label,
+.field,
+.demo,
+form select,
+input:not([type="checkbox"]) {
+  border-color: var(--line);
+  background: var(--surface);
+}

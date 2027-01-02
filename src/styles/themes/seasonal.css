@@ -1,0 +1,131 @@
+/* Japanese Spring */
+[data-section="calendar"] {
+  --ink: #514451;
+  --green: #625364;
+  --surface: #fffcf8;
+  --soft-sage: #e0ebd9;
+  --line: #e7dfe6;
+}
+.scene1 .scenic {
+  background-image:
+    linear-gradient(90deg, #ffe4cf 29%, #f5c6d083 55%, transparent 87%),
+    url(../../../assets/jp1.jpg);
+}
+.calendar {
+  background: var(--surface);
+}
+.calendar .marked {
+  background: #f9dee4;
+}
+.calendar .marked:has(.m2, .caps) {
+  background: #eae4f3;
+}
+.calendar .marked:has(.m0, .m4) {
+  background: #e0ebd9;
+}
+.calendar b {
+  color: #66556b;
+}
+.calendar .dots .m2 {
+  background: #877196;
+}
+.calendar .dots .m1 {
+  background: #bd7746;
+}
+.calendar .dots .m4 {
+  background: #52796f;
+}
+/* Kyoto Twilight */
+[data-section="capsules"],
+.twilight {
+  --ink: #354563;
+  --green: #354563;
+  --muted: #515971;
+  --line: #e0dce4;
+  --surface: #faf7f2;
+  --soft-sage: #e6e3ec;
+  --peach: #ffdbd3;
+}
+.scene2 .scenic {
+  background-image:
+    linear-gradient(90deg, #e4dbe2 29%, #ffdbd37a 58%, transparent 84%),
+    url(../../../assets/jp2.jpg);
+}
+.scene2 .primary:hover {
+  background: #475772;
+}
+.twilight .sheet {
+  --wash: #e5dce4;
+  --paper: url(../../../assets/jp2.jpg);
+  background: var(--surface);
+}
+.twilight .heading small {
+  color: #514451;
+}
+.twilight .sealed p + p {
+  background: #e6e3ec;
+  color: var(--ink);
+}
+.twilight .primary:hover {
+  background: #475772;
+}
+[data-section="capsules"] .folded .photo {
+  background-color: #e2deea;
+}
+[data-section="capsules"] .folded:has(.sunrise) .photo {
+  background-color: #ffdfd9;
+}
+[data-section="capsules"] .folded .meta span {
+  background: #e2deea;
+}
+@media (max-width: 790px) {
+  .heading h2,
+  .sheet .memory h2 {
+    font-size: 22px;
+  }
+  .scene1 .scenic:after {
+    background: linear-gradient(90deg, #ffe4cf9c 40%, transparent);
+  }
+}
+
+@media (max-width: 600px) {
+  .writing .heading {
+    padding: 12px 16px;
+  }
+  .writing .pad {
+    padding: 12px 16px;
+  }
+  .studio {
+    margin-top: 6px;
+  }
+  .writingpage .title {
+    margin-bottom: 0;
+    padding-bottom: 6px;
+  }
+  .writingpage textarea:not(.transcript) {
+    line-height: 28px;
+    min-height: 86px;
+    background-size: 100% 28px;
+    background-image: linear-gradient(transparent 27px, #89756540 27px);
+  }
+  .attach {
+    margin: 6px 0 10px;
+  }
+  .studio aside {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .studio .note {
+    margin: 4px 0 9px;
+  }
+  .studio aside select {
+    margin: 6px 0 10px;
+  }
+  .studio .seal {
+    margin: 9px 0;
+    padding-top: 10px;
+  }
+  .studio aside .primary {
+    margin-top: 8px;
+  }
+}

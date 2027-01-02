@@ -1,0 +1,284 @@
+/* Letter collection */
+[data-section="capsules"] .tools {
+  margin-bottom: 16px;
+}
+.letterTabs {
+  display: flex;
+  gap: clamp(14px, 3vw, 36px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.letterTabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0 13px;
+  font: 500 15px var(--sans);
+  color: #656962;
+  border-bottom: 2px solid transparent;
+}
+.letterTabs button[aria-pressed="true"] {
+  border-color: #476e61;
+  color: #30574b;
+  font-weight: 700;
+}
+.letterTabs span {
+  font-size: 12px;
+  background: #ebe7de;
+  min-width: 20px;
+  border-radius: 16px;
+  padding: 1px 5px;
+}
+.letterTabs [aria-pressed="true"] span {
+  background: #dce7dd;
+}
+body [data-section="capsules"] .grid:not(.list) {
+  max-width: none;
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+[data-section="capsules"] .grid article.folded,
+body [data-section="capsules"] .grid .folded .photo {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+[data-section="capsules"] .folded :is(.photo, .vessel)::after,
+[data-section="capsules"] .folded .photo::before {
+  display: none;
+}
+[data-section="capsules"] .grid .star {
+  top: 0;
+  right: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+[data-section="capsules"] .vessel.opened {
+  transform: translateY(-4%);
+}
+[data-section="capsules"] .nameplate span {
+  font: 600 5.2cqw var(--mincho);
+}
+[data-section="capsules"] .nameplate [aria-label] {
+  color: #24322a;
+}
+[data-section="capsules"] [data-finish="4"] .nameplate span {
+  color: #fff7df;
+}
+[data-section="capsules"] .grid:not(.list) .letterInfo {
+  text-align: center;
+  padding: 12px 0 0;
+}
+[data-section="capsules"] .grid:not(.list) .letterStatus {
+  justify-content: center;
+}
+[data-section="capsules"] .grid:not(.list) .letterInfo h3 {
+  font-size: clamp(21px, 2vw, 24px);
+}
+[data-section="capsules"] .list .letterInfo {
+  padding-right: 36px;
+}
+[data-section="capsules"] .card:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+[data-section="capsules"] .folded .card {
+  padding: 0;
+  max-width: none;
+  text-align: left;
+}
+.letterInfo {
+  padding: 14px 11px 10px;
+  min-width: 0;
+}
+.letterInfo h3 {
+  font: 600 21px/1.4 var(--mincho);
+  margin: 0 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.letterStatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 15px var(--sans);
+  color: #86524d;
+}
+[data-state="2"] .letterStatus {
+  color: #306651;
+}
+[data-state="3"] .letterStatus {
+  color: #586779;
+}
+[data-section="capsules"] .list article.folded {
+  width: 100%;
+}
+[data-section="capsules"] .list .card {
+  align-items: center;
+}
+body [data-section="capsules"] .list .folded .photo {
+  width: clamp(170px, 32%, 280px);
+}
+body
+  :is(
+    [data-section]:not([data-section="capsules"]) .folded .photo,
+    .chestDetail
+  ):has([data-finish="1"]) {
+  background: linear-gradient(#f4ede9, #d0dde7) !important;
+}
+body
+  :is(
+    [data-section]:not([data-section="capsules"]) .folded .photo,
+    .chestDetail
+  ):has([data-finish="1"])::before {
+  background: url(../../../assets/spring-scenes.png) 0 50%/200% 300%;
+  opacity: 0.55;
+}
+body
+  :is(
+    [data-section]:not([data-section="capsules"]) .folded .photo,
+    .chestDetail
+  ):has([data-finish="2"]) {
+  background: linear-gradient(#ffebd2, #e3c0a5) !important;
+}
+body
+  :is(
+    [data-section]:not([data-section="capsules"]) .folded .photo,
+    .chestDetail
+  ):has([data-finish="2"])::before {
+  background: url(../../../assets/spring-scenes.png) right top/200% 300%;
+  filter: sepia(0.6) saturate(1.6);
+  opacity: 0.46;
+}
+body
+  :is(
+    [data-section]:not([data-section="capsules"]) .folded .photo,
+    .chestDetail
+  ):has([data-finish="3"]) {
+  background: linear-gradient(#f6fafc, #d9dfe2) !important;
+}
+body
+  :is(
+    [data-section]:not([data-section="capsules"]) .folded .photo,
+    .chestDetail
+  ):has([data-finish="3"])::before {
+  background: url(../../../assets/spring-scenes.png) left top/200% 300%;
+  filter: grayscale(0.85);
+  opacity: 0.33;
+}
+body
+  :is(
+    [data-section]:not([data-section="capsules"]) .folded .photo,
+    .chestDetail
+  ):has([data-finish="4"]) {
+  background: linear-gradient(#606885, #bbc9ce) !important;
+}
+body
+  :is(
+    [data-section]:not([data-section="capsules"]) .folded .photo,
+    .chestDetail
+  ):has([data-finish="4"])::before {
+  filter: grayscale(1);
+  opacity: 0.56;
+}
+[data-finish="4"] .nameplate :is(span, strong) {
+  color: #fff7df;
+  text-shadow: 0 1px 2px #152f28;
+}
+.finishPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 0;
+  border: none;
+  margin: 0;
+}
+.finishPicker button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 13px var(--sans);
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  border-radius: 12px;
+}
+.finishPicker i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.finishPicker button[aria-pressed="true"] {
+  background: #e4ede4;
+  border-color: #476e61;
+}
+@media (max-width: 1050px) {
+  body [data-section="capsules"] .grid:not(.list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  body [data-section="capsules"] .grid:not(.list) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .letterTabs {
+    gap: 0;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .letterTabs button {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .letterTabs span {
+    font-size: 11px;
+    min-width: 15px;
+    padding: 1px 3px;
+  }
+  .list .letterInfo {
+    padding: 6px 3px 6px 10px;
+  }
+  .list .letterInfo h3 {
+    font-size: 16px;
+  }
+  .list .letterStatus {
+    font-size: 11px;
+  }
+  body [data-section="capsules"] .list .folded .photo {
+    width: 42%;
+  }
+}
+@media (max-width: 365px) {
+  .letterTabs span {
+    display: none;
+  }
+}
+@media (min-width: 1051px) {
+  body
+    [data-section="capsules"]
+    .grid:not(.list):has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1020px;
+  }
+}
+[data-section="capsules"] .list .star {
+  top: 6px;
+  right: 6px;
+}
+.vessel[data-finish="1"]:has(canvas[hidden]) {
+  filter: hue-rotate(128deg);
+}
+.vessel[data-finish="2"]:has(canvas[hidden]) {
+  filter: hue-rotate(-48deg);
+}
+.vessel[data-finish="3"]:has(canvas[hidden]) {
+  filter: saturate(0.35) brightness(1.23);
+}
+.vessel[data-finish="4"]:has(canvas[hidden]) {
+  filter: hue-rotate(75deg) brightness(0.8);
+}

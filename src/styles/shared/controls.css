@@ -1,0 +1,40 @@
+button,
+.attach label,
+.seal,
+.row,
+.bar,
+.tools,
+nav,
+.actions,
+.meta,
+.meta span,
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button,
+select,
+.attach label {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  justify-content: center;
+  font-weight: 700;
+}
+button:hover,
+.attach label:hover {
+  color: var(--green);
+}
+button:disabled {
+  opacity: 0.55;
+}
+svg.lucide {
+  stroke-width: 1.7;
+}
+button svg.lucide:not([width="16"]),
+.attach svg {
+  width: 20px;
+  height: 20px;
+}

@@ -1,0 +1,31 @@
+/* Controls and capsule cards */
+body .primary,
+.primary,
+.authPanel .primary,
+.calendar .selected,
+.selected,
+.active:after {
+  background: var(--green);
+}
+body .primary:hover {
+  background: var(--ink);
+}
+.field:focus-within {
+  box-shadow: 0 0 0 3px #adbd9d55;
+}
+.meta span.m0,
+.calendar .marked:has(.m0, .m4),
+.sheet .memory .tag {
+  background: var(--soft-sage);
+}
+.meta span.m2,
+.calendar .marked:has(.m2, .caps) {
+  background: #e0ebf2;
+}
+.meta span.m3,
+.calendar .marked:has(.m3) {
+  background: #f9dedc;
+}
+.moodchoices button {
+  background: #f2efe6;
+}

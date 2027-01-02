@@ -1,0 +1,41 @@
+.tools {
+  margin: 38px 0 30px;
+  gap: 14px;
+}
+.tools h2 {
+  margin-right: auto;
+}
+.switch,
+.select select,
+form select {
+  background: var(--surface);
+  border: 1px solid #e3dfdc;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.select {
+  position: relative;
+}
+.select select {
+  appearance: none;
+  padding: 11px 34px 11px 17px;
+}
+.select svg {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  pointer-events: none;
+}
+.switch {
+  padding: 3px;
+  gap: 0;
+}
+.switch button {
+  padding: 7px 12px;
+  border-radius: 30px;
+}
+.selected,
+.selected:hover {
+  background: var(--green);
+  color: white;
+}

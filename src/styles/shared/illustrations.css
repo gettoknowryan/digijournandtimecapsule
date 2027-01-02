@@ -1,0 +1,53 @@
+/* Scene crops */
+.painting,
+.illustration,
+.avatarArt {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.painting {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.painting > span {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(101cqw, 228cqh);
+  height: max(45cqw, 101cqh);
+  background-image: url(../../../assets/spring-scenes.png);
+  background-size: 200% 300%;
+  background-repeat: no-repeat;
+}
+.panel1 > span {
+  background-position: 100% 0;
+}
+.panel2 > span {
+  background-position: 0 50%;
+}
+.panel3 > span {
+  background-position: 100% 50%;
+}
+.panel4 > span {
+  background-position: 0 100%;
+}
+.panel5 > span {
+  background-position: 100% 100%;
+}
+.avatarArt {
+  height: 41px;
+  width: 41px;
+  border-radius: 50%;
+  border: 1px solid var(--mauve);
+}
+.avatarArt .painting {
+  transform: scale(1.4) translateX(-22%);
+}
+.identity .avatarArt {
+  width: 72px;
+  height: 72px;
+}

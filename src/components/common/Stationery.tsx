@@ -1,5 +1,5 @@
 import { storageLimitMB } from "@/constants/limits";
-import { Avatar } from "@/features/auth/Auth";
+import { Avatar } from "./Avatar";
 import { useState, useRef, useEffect } from "react";
 import {
   X,

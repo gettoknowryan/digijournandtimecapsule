@@ -1,0 +1,89 @@
+.folded .photo,
+.empty {
+  background-color: var(--soft-sage);
+  background-image: radial-gradient(
+    circle at 50% 100%,
+    transparent 25%,
+    #fff5 26% 28%,
+    transparent 29% 50%,
+    #fff5 51% 53%,
+    transparent 54%
+  );
+  background-size: 28px 14px;
+}
+.folded:has(.sunrise) .photo,
+.empty {
+  background-color: var(--peach);
+}
+.envelope {
+  display: block;
+  width: min(48%, 162px);
+  aspect-ratio: 1.55;
+  background: #fffcf4;
+  position: relative;
+  box-shadow: 0 7px 18px #3a304026;
+  transform: rotate(-6deg);
+  margin: 0 auto;
+  border-radius: 5px;
+  isolation: isolate;
+}
+.envelope:before,
+.envelope:after,
+.envelope i {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  background: var(--mauve);
+}
+.envelope:after {
+  background: #fff5e8;
+  top: -2px;
+}
+.envelope i {
+  background: #f3e3cc;
+  clip-path: polygon(0 100%, 50% 36%, 100% 100%);
+}
+.envelope b {
+  position: absolute;
+  color: #ffeada;
+  font:
+    16px var(--mincho),
+    serif;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  background: #a4514e;
+  box-shadow:
+    0 2px 3px #49222940,
+    inset 0 0 0 2px #ba7568;
+  outline: 1px solid #93493f;
+  width: 21%;
+  aspect-ratio: 1;
+  left: 39.5%;
+  top: 40%;
+  border-radius: 50%;
+}
+.sunrise {
+  transform: rotate(6deg);
+}
+.folded .card:hover .envelope {
+  transition: transform 0.35s;
+  transform: translateY(-6px);
+}
+.sealed .envelope {
+  margin-bottom: 38px;
+}
+.sealed p + p,
+.tag {
+  display: inline-block;
+  font-size: 14px;
+  background: #efe7ef;
+  border-radius: 30px;
+  padding: 6px 14px;
+  margin: 4px auto 20px;
+}
+.sealed .outline {
+  margin: auto;
+}

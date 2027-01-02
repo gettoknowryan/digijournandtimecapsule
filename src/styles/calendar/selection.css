@@ -1,0 +1,10 @@
+.calendar {
+  background: var(--surface);
+  margin-top: 38px;
+}
+.calendar div button {
+  color: var(--green);
+}
+.calendar .selected {
+  background: var(--green);
+}

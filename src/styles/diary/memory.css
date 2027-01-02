@@ -1,0 +1,24 @@
+.memory .cover {
+  background: white;
+  box-shadow: 0 2px 8px #3528311a;
+  border: 7px solid white;
+  border-radius: 3px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+}
+blockquote {
+  margin: 14px 0;
+  padding-left: 15px;
+  border-left: 3px solid var(--mauve);
+  overflow-wrap: anywhere;
+}
+.footer,
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 18px;
+}

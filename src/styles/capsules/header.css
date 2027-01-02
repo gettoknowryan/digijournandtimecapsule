@@ -1,0 +1,65 @@
+/* Capsule header */
+.hero.scene2 {
+  display: flex;
+  justify-content: flex-end;
+  min-height: clamp(290px, 30vw, 404px);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fbf6ee;
+  isolation: isolate;
+}
+.hero.scene2 .frontispiece {
+  position: absolute;
+  inset: 0;
+  width: 81%;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 0.91;
+  mask-image: linear-gradient(
+    90deg,
+    black 42%,
+    #000c 55%,
+    #0002 74%,
+    transparent
+  );
+}
+.hero.scene2 .frontispiece img {
+  object-position: 50% 55%;
+}
+.hero.scene2 .intro {
+  width: 43%;
+  padding: 32px 3% 32px 1%;
+  color: #43524c;
+}
+@media (max-width: 790px) {
+  .hero.scene2 {
+    align-items: flex-end;
+    min-height: clamp(285px, 77vw, 365px);
+  }
+  .hero.scene2 .frontispiece {
+    width: 100%;
+    height: calc(100% - 64px);
+    mask-image: linear-gradient(black 42%, #0005 70%, transparent);
+  }
+  .hero.scene2 .intro {
+    width: 100%;
+    padding: 36px 16px 20px;
+  }
+}
+@media (max-width: 380px) {
+  .hero.scene2 {
+    min-height: 340px;
+  }
+  .hero.scene2 .frontispiece {
+    height: 215px;
+  }
+  .hero.scene2 .intro {
+    display: block;
+  }
+  .hero.scene2 .primary {
+    margin-top: 8px;
+  }
+}

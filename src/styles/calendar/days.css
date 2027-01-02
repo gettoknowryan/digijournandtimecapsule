@@ -1,0 +1,63 @@
+.calendar {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  gap: 3px;
+  padding: 18px 26px;
+}
+.calendar div button {
+  font: 600 22px var(--mincho);
+}
+.calendar b {
+  font: 700 12px var(--sans);
+  color: var(--muted);
+  padding-bottom: 10px;
+}
+.calendar button {
+  position: relative;
+  border-radius: 6px;
+  min-height: 44px;
+}
+.calendar .marked {
+  background: var(--soft-sage);
+}
+.calendar button:hover {
+  box-shadow: inset 0 0 0 1px var(--slate);
+}
+.dots {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  bottom: 4px;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.dots .m1 {
+  background: #e59f76;
+}
+.dots .m2 {
+  background: #ae8fb3;
+}
+.dots .m3 {
+  background: #b8656d;
+}
+.dots .m4 {
+  background: var(--slate);
+}
+.dots .caps {
+  background: var(--ink);
+  border-radius: 1px;
+}
+.empty {
+  text-align: center;
+  padding: 28px;
+  background: #ffffff80;
+}
+.empty .envelope {
+  width: 90px;
+  margin-bottom: 20px;
+}

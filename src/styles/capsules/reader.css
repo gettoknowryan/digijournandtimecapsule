@@ -1,0 +1,124 @@
+.letterReader {
+  width: min(100%, 406px);
+  margin: 0 auto 16px;
+  perspective: 1500px;
+}
+.turnSheet {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.82s cubic-bezier(0.45, 0.04, 0.25, 1);
+}
+.letterReader[data-back="true"] .turnSheet {
+  transform: rotateY(-180deg);
+}
+.letterReader .letterPaper {
+  width: 100%;
+  margin: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.letterReader .letterPaper[aria-hidden="true"] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  height: 100%;
+}
+.letterReader .letterBack {
+  transform: rotateY(180deg);
+  display: grid;
+  align-content: center;
+  padding: clamp(14px, 3vw, 23px);
+  background: #fffefb;
+}
+.letterBack figure {
+  margin: 0;
+  min-width: 0;
+}
+.letterBack img,
+.keepsakePhoto {
+  display: block;
+  width: 100%;
+  margin: auto;
+}
+.keepsakePhoto {
+  aspect-ratio: 16/10;
+}
+.letterBack img {
+  max-height: clamp(270px, 46vh, 410px);
+  object-fit: contain;
+}
+.letterBack figcaption {
+  font:
+    500 26px/1.3 Caveat,
+    var(--written);
+  text-align: center;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.turnControls,
+.turnButton {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.turnControls {
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.sheet .turnControls .tag {
+  margin: 0;
+}
+.turnButton {
+  color: var(--green);
+  font: 700 15px var(--sans);
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 25px;
+}
+.turnButton:hover {
+  background: var(--soft-sage);
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .turnSheet {
+    transition: none;
+  }
+  .memory {
+    animation: none;
+  }
+}
+@media print {
+  .turnControls {
+    display: none;
+  }
+  .letterReader {
+    perspective: none;
+  }
+  .letterReader[data-back] .turnSheet,
+  .letterReader .letterBack {
+    transform: none;
+  }
+  .letterReader .letterPaper,
+  .letterReader .letterPaper[aria-hidden="true"] {
+    position: static;
+    height: auto;
+    overflow: visible;
+    aspect-ratio: auto;
+    box-shadow: none;
+  }
+  .letterReader .letterBack {
+    break-inside: avoid;
+  }
+}
+.paperFallback .fallbackSheet img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 790px) {
+  .bar nav {
+    background: transparent;
+  }
+}

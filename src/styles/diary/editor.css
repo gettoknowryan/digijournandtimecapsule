@@ -1,0 +1,168 @@
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(255px, 1fr);
+  gap: 30px;
+  margin-top: 14px;
+}
+aside {
+  border-left: 1px solid var(--line);
+  padding-left: 25px;
+}
+aside small {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+.moodchoices,
+.stickers {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.moodchoices button,
+.stickers button,
+.sketch button {
+  border-radius: 9px;
+  width: 35px;
+  height: 35px;
+  background: var(--ivory);
+  font-size: 20px;
+}
+.stickers button {
+  background: transparent;
+}
+.chosen,
+.moodchoices .chosen,
+.stickers .chosen {
+  background: var(--soft-sage);
+  box-shadow: inset 0 0 0 1px var(--green);
+  color: var(--ink);
+}
+.note,
+.dictate,
+.seal,
+aside p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.note {
+  margin: 7px 0 16px;
+}
+aside select {
+  margin: 9px 0 17px;
+  width: 100%;
+  font-size: 14px;
+}
+aside .primary {
+  width: 100%;
+  margin-top: 14px;
+}
+aside .seal {
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+input {
+  accent-color: var(--green);
+}
+input.title {
+  background: none;
+  margin: 0;
+  padding-top: 0;
+}
+.writingpage {
+  position: relative;
+  min-width: 0;
+}
+.writingpage textarea,
+.letters .body {
+  resize: vertical;
+  background: repeating-linear-gradient(
+    transparent 0 29px,
+    #b6a2a747 29px 30px
+  );
+  line-height: 30px;
+  border: none;
+  border-radius: 0;
+  min-height: 182px;
+  padding: 0 5px;
+}
+.writingpage .transcript {
+  min-height: 75px;
+  font-size: 14px;
+}
+.decal {
+  font-size: 30px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: rotate(12deg);
+}
+.writingpage:has(.decal) .title {
+  padding-right: 48px;
+}
+.attach {
+  gap: 7px;
+  justify-content: flex-start;
+}
+.attach button,
+.attach label,
+.outline {
+  font-size: 13px;
+  border: 1px solid #ded9d9;
+  border-radius: 24px;
+  padding: 9px 12px;
+  gap: 6px;
+  background: #fffdf9;
+}
+.attach button:hover,
+.attach label:hover,
+.outline:hover {
+  background: var(--peach);
+}
+.recording {
+  background: #f8efed;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.recording b,
+.recording span {
+  color: #933a42;
+}
+.recording span {
+  float: right;
+}
+.sketch canvas {
+  position: static;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  background: white;
+  cursor: crosshair;
+  border: 1px dashed var(--mauve);
+  border-radius: 8px;
+}
+.sketch button:last-child {
+  font-size: 13px;
+  width: auto;
+  padding: 0 8px;
+}
+.sketch .row {
+  justify-content: start;
+}
+.drawing {
+  width: 100%;
+}
+.memory {
+  animation: unfold 0.55s ease-out;
+  transform-origin: top;
+}
+@keyframes unfold {
+  from {
+    opacity: 0.1;
+    transform: perspective(900px) rotateX(-38deg) translateY(15px);
+  }
+}
+.memory h2 {
+  margin-top: 12px;
+}

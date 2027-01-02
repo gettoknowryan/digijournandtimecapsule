@@ -1,0 +1,133 @@
+@media (max-width: 960px) {
+  main,
+  .bar {
+    width: 93%;
+  }
+  .grid:not(.list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photo {
+    height: 23vw;
+  }
+  nav button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .actions {
+    gap: 14px;
+  }
+  .logo {
+    font-size: 25px;
+  }
+}
+@media (max-width: 790px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 10px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 62px;
+    justify-content: space-around;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .hero {
+    margin-top: 18px;
+  }
+  .intro {
+    padding: 32px 6% 58px;
+    font-size: 14px;
+  }
+  small {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  h1 {
+    font-size: clamp(24px, 6.5vw, 37px);
+    letter-spacing: -1px;
+  }
+  .primary {
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+  .tools {
+    margin: 24px 0;
+    gap: 6px;
+  }
+  .tools h2 {
+    font-size: 22px;
+    letter-spacing: -0.6px;
+  }
+  .select select {
+    padding: 9px 23px 9px 10px;
+    font-size: 12px;
+  }
+  .select svg {
+    right: 6px;
+    top: 10px;
+  }
+  .switch button {
+    padding: 5px 7px;
+  }
+  .switch button svg.lucide {
+    width: 17px;
+    height: 17px;
+  }
+  .sheet {
+    padding: 20px;
+  }
+  .grid {
+    padding-bottom: 110px;
+    gap: 24px 12px;
+  }
+  .list .photo {
+    height: 100px;
+  }
+  .list .copy {
+    padding: 4px;
+  }
+  .list .meta {
+    padding-right: 28px;
+    font-size: 11px;
+  }
+  .list .star {
+    right: 5px;
+    top: 12px;
+  }
+  .list h3 {
+    font-size: 18px;
+  }
+  .list .copy p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  .grid:not(.list) {
+    grid-template-columns: 1fr;
+  }
+  .photo {
+    height: 53vw;
+  }
+  .intro {
+    padding-bottom: 76px;
+  }
+  .intro .primary {
+    margin-top: 19px;
+  }
+  .intro > div {
+    max-width: 70%;
+  }
+  .hero {
+    border-radius: 17px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+  .calendar {
+    padding: 10px;
+    gap: 1px;
+  }
+}

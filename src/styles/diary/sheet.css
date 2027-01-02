@@ -1,0 +1,62 @@
+.sheet,
+.account {
+  padding: 0;
+  background: var(--surface);
+}
+dialog {
+  border-radius: 14px;
+  max-height: 93dvh;
+  overscroll-behavior: contain;
+}
+.writing {
+  width: min(870px, 95vw);
+}
+.heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 30px;
+  isolation: isolate;
+}
+.heading:before {
+  content: "";
+  z-index: -1;
+  background-size:
+    auto,
+    65% auto;
+}
+.heading button {
+  background: #ffffffef;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  align-self: flex-start;
+}
+.heading h2 {
+  margin: 4px 0 0;
+  font-size: 27px;
+}
+.heading small {
+  color: #73443e;
+  letter-spacing: 4px;
+}
+.pad {
+  padding: 22px 30px 28px;
+}
+.sheet.letters {
+  background: #fff8ef;
+}
+.letters .heading:before {
+  background-image:
+    linear-gradient(90deg, #ffecdb 35%, #ffecdb00), url(../../../assets/jp0.jpg);
+}
+.retro .heading:before {
+  background-image:
+    linear-gradient(90deg, #e9e0e6 35%, #ffecdb00), url(../../../assets/jp2.jpg);
+}
+.sheet.retro {
+  background-color: #fcf4fb;
+  background-image: radial-gradient(var(--mauve) 60 1px, transparent 1px);
+  background-size: 13px 13px;
+}

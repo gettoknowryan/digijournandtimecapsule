@@ -1,0 +1,194 @@
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .hero.scene1,
+  .hero.scene3 {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .intro {
+    font-size: 16px;
+  }
+  .intro h1 {
+    font-size: 32px;
+    margin: 8px 0;
+  }
+  .intro .primary {
+    margin-top: 14px;
+  }
+  .intro small {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .access {
+    grid-template-columns: 49% 51%;
+  }
+  .credentials {
+    padding-left: 7%;
+  }
+  .grid {
+    gap: 26px 18px;
+  }
+  .copy h3 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 790px) {
+  nav {
+    background: var(--surface);
+  }
+  .hero,
+  .hero.scene1,
+  .hero.scene3 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .scene1 .frontispiece,
+  .scene3 .frontispiece {
+    order: 0;
+  }
+  .hero .frontispiece {
+    max-height: 310px;
+    width: 100%;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 10px;
+    align-items: center;
+  }
+  .intro small {
+    grid-column: 1/-1;
+  }
+  .intro h1 {
+    font-size: clamp(24px, 5.9vw, 34px);
+    margin: 2px 0;
+  }
+  .intro > div {
+    grid-column: 1/-1;
+    max-width: none;
+    font-size: 15px;
+  }
+  .intro .primary {
+    grid-row: 2;
+    grid-column: 2;
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .intro .primary svg.lucide {
+    width: 16px;
+  }
+  .tools {
+    margin: 20px 0 16px;
+    padding-top: 17px;
+  }
+  .tools h2 {
+    font-size: 21px;
+  }
+  .list .copy {
+    padding: 3px 24px 3px 0;
+  }
+  .list .star {
+    top: 0;
+    width: 24px;
+    height: 24px;
+  }
+  .list .photo {
+    height: 100px;
+  }
+  .list .meta {
+    padding: 0;
+    letter-spacing: 0;
+    flex-wrap: wrap;
+    font-size: 10px;
+  }
+  .list .meta span {
+    padding: 2px 4px;
+    font-size: 11px;
+  }
+  .heading {
+    min-height: 85px;
+  }
+  .sheet .heading h2 {
+    font-size: 22px;
+  }
+  body .sheet .heading:before,
+  body .heading:before {
+    background:
+      linear-gradient(90deg, var(--wash) 44%, transparent 97%),
+      var(--paper) right center/57% auto no-repeat;
+  }
+  .calendar {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .access {
+    display: block;
+    padding: 16px 6% 26px;
+    max-width: 540px;
+  }
+  .coverArt {
+    gap: 12px;
+  }
+  .motto {
+    display: none;
+  }
+  .authPainting {
+    max-height: 174px;
+  }
+  .credentials {
+    padding: 18px 0 0;
+  }
+  .authPanel {
+    width: 100%;
+  }
+  .authPanel h1 {
+    margin: 2px 0 4px;
+  }
+  .authPanel p {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .intro {
+    display: block;
+  }
+  .intro h1 {
+    margin: 7px 0;
+  }
+  .intro .primary {
+    margin-top: 13px;
+    padding: 10px 17px;
+  }
+  .tools h2 {
+    font-size: 19px;
+  }
+  .tools {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .copy h3 {
+    margin-top: 6px;
+  }
+  .grid {
+    row-gap: 30px;
+  }
+  .copy p {
+    font-size: 16px;
+  }
+  .list .copy h3 {
+    font-size: 17px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  .sheet .heading {
+    background: var(--surface);
+  }
+}

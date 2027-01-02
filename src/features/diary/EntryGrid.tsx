@@ -1,18 +1,9 @@
+import { moodIcons } from "./moodIcons";
 import { Page } from "@/constants/pages";
-import { finishOf } from "@/features/capsules/finish";
+import { finishOf, finishes } from "@/features/capsules/finish";
 import type { Entry } from "@/types/Entry";
-import {
-  Bookmark,
-  BookOpen,
-  Hourglass,
-  Mail,
-  Cloud,
-  Smile,
-  Moon,
-  Heart,
-  Sun,
-} from "lucide-react";
-import Capsule, { finishes } from "@/features/capsules/Capsule";
+import { Bookmark, BookOpen, Hourglass, Mail } from "lucide-react";
+import Capsule from "@/features/capsules/Capsule";
 import { MemoryArt } from "@/components/common/Illustration";
 import {
   fmt,
@@ -22,8 +13,6 @@ import {
   statusOf,
   whenReady,
 } from "@/utils/journal";
-
-export const faces = [Cloud, Smile, Moon, Heart, Sun];
 
 export function EntryGrid({
   list,
@@ -43,7 +32,7 @@ export function EntryGrid({
   return (
     <div className={list ? "grid list" : "grid"}>
       {visible.map((entry) => {
-        const Face = faces[entry.mood];
+        const Face = moodIcons[entry.mood];
         return (
           <article
             key={entry.id}

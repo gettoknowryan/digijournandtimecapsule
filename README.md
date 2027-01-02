@@ -54,20 +54,20 @@ The [previous Next.js and Supabase edition](https://github.com/gettoknowryan/dig
 
 ## Checks and previews
 
-Install Google Chrome and run `npm run check` from the root after `npm ci`. GitHub Actions runs the same checks on pushes and pull requests to `main`. For individual browser checks or previews, build first.
+Install Google Chrome and run `npm run check` from the root after `npm ci`. GitHub Actions runs the same checks on pushes and pull requests to `develop` and `main`. For individual browser checks or previews, build first.
 
-| Command                   | Purpose                                        |
-| ------------------------- | ---------------------------------------------- |
-| `npm run lint`            | Check source, scripts and tests with ESLint    |
-| `npm run format:check`    | Verify formatting without editing files        |
-| `npm run format`          | Apply Prettier formatting                      |
-| `npm run typecheck`       | Check TypeScript without emitting files        |
-| `npm test`                | Run the main browser smoke test                |
-| `npm run test:all`        | Run unit, visual and end-to-end tests          |
-| `npm run test:unit`       | Run journal logic tests                        |
-| `npm run test:visual`     | Compare 12 desktop and mobile screens          |
-| `npm run test:e2e`        | Run seven browser checks                       |
-| `npm run gallery`         | Generate the desktop and mobile screen gallery |
-| `npm run preview:opening` | Render the capsule opening GIF                 |
+| Command                   | Purpose                                              |
+| ------------------------- | ---------------------------------------------------- |
+| `npm run lint`            | Check source, scripts and tests with ESLint          |
+| `npm run format:check`    | Verify formatting without editing files              |
+| `npm run format`          | Apply Prettier formatting                            |
+| `npm run typecheck`       | Check TypeScript without emitting files              |
+| `npm test`                | Run the main browser smoke test                      |
+| `npm run test:all`        | Run unit, visual and end-to-end tests                |
+| `npm run test:unit`       | Check filters, local accounts, storage and recording |
+| `npm run test:visual`     | Compare 12 desktop and mobile screens                |
+| `npm run test:e2e`        | Run seven browser checks                             |
+| `npm run gallery`         | Generate the desktop and mobile screen gallery       |
+| `npm run preview:opening` | Render the capsule opening GIF                       |
 
 The capsule test regenerates fallback images in the runtime `assets/` directory. Run `npm run build` again to restore the source copies.

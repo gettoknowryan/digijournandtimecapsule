@@ -41,6 +41,7 @@
     "@types/three": "^0.188.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
+    "fake-indexeddb": "^6.2.9",
     "gifenc": "^1.0.3",
     "globals": "^17.15.1",
     "playwright": "^1.66.1",

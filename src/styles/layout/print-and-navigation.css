@@ -1,0 +1,179 @@
+@media print {
+  header,
+  main,
+  .footer,
+  .row button {
+    display: none;
+  }
+  dialog[open] {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    width: 100%;
+  }
+  dialog::backdrop {
+    background: none;
+  }
+}
+.sealmark {
+  font:
+    600 16px/1 var(--mincho),
+    serif;
+  writing-mode: vertical-rl;
+  letter-spacing: 1px;
+  color: #a8544d;
+  border: 1.5px solid;
+  border-radius: 3px;
+  padding: 3px 2px;
+  margin-left: 6px;
+  transform: rotate(4deg);
+}
+nav button {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  gap: 3px 9px;
+}
+nav button svg {
+  grid-row: span 2;
+}
+.jp {
+  font:
+    500 12px var(--mincho),
+    serif;
+  letter-spacing: 2px;
+  color: #566c63;
+  text-align: left;
+}
+.flower {
+  color: #b16866;
+  font-size: 29px;
+}
+body {
+  background-color: var(--ivory);
+  background-image: repeating-linear-gradient(
+    112deg,
+    #c6b5bf0b 0 1px,
+    transparent 1px 4px
+  );
+}
+.hero,
+article,
+.photo {
+  border-radius: 9px;
+}
+article:before {
+  background-image: radial-gradient(
+    circle at 50% 100%,
+    transparent 26%,
+    #fff9 27% 32%,
+    transparent 33% 49%,
+    #fff9 50% 55%,
+    transparent 56%
+  );
+  background-size: 15px 9px;
+}
+@media (max-width: 960px) {
+  nav button {
+    gap: 3px 5px;
+  }
+  nav .jp {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 540px) {
+  .bar nav {
+    height: 70px;
+  }
+  .bar nav button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    font-size: clamp(10px, 2.85vw, 13px);
+  }
+  nav .jp {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  nav .notice {
+    top: 7px;
+    right: 10%;
+  }
+}
+@media (max-width: 600px) {
+  .flower {
+    display: none;
+  }
+  .intro {
+    padding-bottom: 116px;
+  }
+  .intro > div {
+    max-width: 80%;
+  }
+}
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.active,
+.star[aria-label="Remove bookmark"] {
+  color: #42665c;
+}
+.star[aria-label="Remove bookmark"] {
+  background: var(--ivory);
+}
+.meta .m3 {
+  background: var(--pink);
+  color: #704637;
+}
+.meta .m4 {
+  background: #e4e8ef;
+  color: #445066;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #616b68;
+}
+nav button {
+  font-weight: 500;
+}
+h1,
+h2,
+h3,
+.logo {
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+}
+[lang="ja"] {
+  font-family: var(--mincho);
+  font-weight: 600;
+}
+small {
+  font-family: var(--sans);
+}
+.copy p {
+  font: 400 16px/1.52 var(--written);
+}
+.folded .copy p {
+  font: 400 15px/1.55 var(--sans);
+}
+@media (max-width: 960px) {
+  .sealmark {
+    font-size: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .intro h1 {
+    font-size: clamp(22px, 6.2vw, 28px);
+  }
+  .tools h2 {
+    font-size: 20px;
+  }
+}

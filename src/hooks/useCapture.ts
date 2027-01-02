@@ -1,4 +1,5 @@
-import { attachmentLimitMB, MB, recordingLimitMs } from "@/constants/limits";
+import { startRecording, scheduleRecordingLimit } from "@/services/recording";
+import { attachmentLimitMB, MB } from "@/constants/limits";
 import {
   useRef,
   useState,
@@ -54,19 +55,15 @@ export function useCapture(
         rec("");
         return;
       }
-      const r = (recorder.current = new MediaRecorder(stream)),
-        chunks: Blob[] = [];
-      r.ondataavailable = (e) => chunks.push(e.data);
-      r.onstop = () => {
-        if (recognition.current)
-          try {
-            recognition.current.stop();
-          } catch {}
-        r.stream.getTracks().forEach((t) => t.stop());
-        rec("");
-        attach(new Blob(chunks, { type: r.mimeType }));
-      };
-      r.start();
+      const r = (recorder.current = new MediaRecorder(stream));
+      startRecording(
+        r,
+        () => recognition.current,
+        (file) => {
+          rec("");
+          attach(file);
+        },
+      );
       if (speech) {
         try {
           const api =
@@ -98,9 +95,7 @@ export function useCapture(
 
       rec(video ? "Video" : "Audio");
       if (video && preview.current) preview.current.srcObject = stream;
-      setTimeout(() => {
-        if (r.state === "recording") r.stop();
-      }, recordingLimitMs);
+      scheduleRecordingLimit(r);
     } catch {
       stream?.getTracks().forEach((t) => t.stop());
       rec("");

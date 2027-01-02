@@ -1,0 +1,23 @@
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  background: var(--surface);
+  padding: 22px;
+  border-radius: 18px;
+  margin-top: 25px;
+  text-align: center;
+}
+.calendar div {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.calendar button {
+  padding: 8px;
+  border-radius: 16px;
+}
+.marked {
+  background: var(--pink);
+}

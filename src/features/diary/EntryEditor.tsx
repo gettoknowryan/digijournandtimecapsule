@@ -1,12 +1,11 @@
+import { moodIcons } from "./moodIcons";
 import { Page } from "@/constants/pages";
 import { defaultUnlock, minuteMs, storageLimitMB } from "@/constants/limits";
-import { finishOf } from "@/features/capsules/finish";
+import { finishOf, finishes } from "@/features/capsules/finish";
 import { type ReactNode } from "react";
 import { X, ImagePlus, Mic, Video, Square, PenLine } from "lucide-react";
 import { Recording, Sketch } from "@/components/common/Stationery";
 import { MemoryArt } from "@/components/common/Illustration";
-import { faces } from "@/features/diary/EntryGrid";
-import { finishes } from "@/features/capsules/Capsule";
 import type { useCapture } from "@/hooks/useCapture";
 import type { Entry } from "@/types/Entry";
 import { locked, moods, size } from "@/utils/journal";
@@ -187,7 +186,7 @@ export function EntryEditor({
           <small>気分 · Mood</small>
           <div className="moodchoices">
             {moods.map((m, i) => {
-              const Face = faces[i];
+              const Face = moodIcons[i];
               return (
                 <button
                   key={m}

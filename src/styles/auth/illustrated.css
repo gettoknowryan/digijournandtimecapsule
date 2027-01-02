@@ -1,0 +1,54 @@
+.authPanel .field input {
+  background: none;
+}
+.access {
+  max-width: 1460px;
+  margin: auto;
+  grid-template-columns: 56% 44%;
+  padding: 0 4vw;
+  align-items: center;
+}
+.coverArt {
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+.coverArt .logo,
+.motto {
+  position: static;
+  text-align: left;
+}
+.coverArt .logo {
+  order: -1;
+}
+.authPainting {
+  width: 100%;
+}
+.motto h2 {
+  font-size: clamp(28px, 2.7vw, 40px);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+.motto h2 br {
+  display: none;
+}
+.motto h2 br:after {
+  content: " ";
+}
+.motto span {
+  color: var(--accent);
+}
+.credentials {
+  padding: 44px 0 44px 10%;
+}
+.demo {
+  color: var(--green);
+  border-color: var(--mauve);
+}
+.or:before,
+.or:after {
+  background: var(--line);
+}

@@ -1,0 +1,56 @@
+body [data-section] .folded .photo::before,
+.chestDetail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(../../../assets/lacquer.png) right bottom/202% 202% no-repeat;
+  opacity: 0.38;
+  mask-image: linear-gradient(black 48%, transparent 89%);
+  pointer-events: none;
+}
+
+.paperFallback .fallbackSheet,
+.letterPaper {
+  background-color: #fcfaf2;
+  background-image: linear-gradient(135deg, #fffdf7, #faf7ed);
+  color: #1e3651;
+  box-shadow:
+    0 2px 4px #382b1914,
+    0 12px 24px #382b1912;
+}
+.letterPaper {
+  width: min(100%, 406px);
+  aspect-ratio: 800 / 1046;
+  box-sizing: border-box;
+  padding: clamp(20px, 5vw, 34px) clamp(20px, 5vw, 31px);
+  margin: 0 auto 22px;
+}
+.sheet .letterPaper h2,
+.paperFallback .fallbackSheet strong {
+  font:
+    600 clamp(28px, 6vw, 34px)/1.2 Caveat,
+    var(--written);
+  color: #1e3651;
+  margin: 0 0 17px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sheet .memory .letterPaper .body,
+.paperFallback .fallbackSheet p {
+  font:
+    500 23px/34px Caveat,
+    var(--written);
+  color: #1b3657;
+  margin: 0;
+  background: repeating-linear-gradient(
+    transparent 0 24px,
+    #a2b5c4 24px 25px,
+    transparent 25px 34px
+  );
+  min-height: 272px;
+}
+@media (min-width: 540px) {
+  .sheet .memory .letterPaper .body {
+    min-height: 374px;
+  }
+}

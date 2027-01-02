@@ -1,0 +1,233 @@
+/* Page background and header */
+body {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse at 86% 0%, #ffdbd34d, transparent 52%),
+    linear-gradient(145deg, #ffecdb24, #adbd9d26);
+  background-attachment: fixed;
+}
+header {
+  background: #fffdf8eb;
+  border-color: var(--line);
+}
+.logo,
+.active,
+.jp,
+.greeting,
+.authPanel a,
+.calendar div button,
+.demo,
+.star,
+.swap a {
+  color: var(--ink);
+}
+.active:after {
+  background: var(--slate);
+  height: 3px;
+  border-radius: 10px;
+}
+.notice,
+.greeting span:first-child {
+  color: #925f74;
+}
+.intro small,
+.heading small,
+.sealmark,
+.flower,
+small,
+.meta,
+.sheet .heading small {
+  color: var(--accent);
+}
+.primary,
+.authPanel .primary,
+body .primary {
+  background: var(--ink);
+  border-radius: 30px;
+  color: white;
+  box-shadow: 0 4px 12px #2d343118;
+}
+body button.primary:hover {
+  background: #515c71;
+}
+.demo,
+.outline,
+.attach button,
+.attach label,
+.select select,
+.switch,
+.switch button,
+.tag,
+.meta span,
+.sealed p + p,
+.star {
+  border-radius: 30px;
+}
+.field,
+.plan,
+form select,
+input:not([type="checkbox"]),
+.stickers button,
+.moodchoices button,
+.calendar button {
+  border-radius: 11px;
+}
+.field svg,
+.field input::placeholder,
+input::placeholder,
+textarea::placeholder,
+.calendar b {
+  color: var(--muted);
+}
+.field:focus-within {
+  box-shadow: 0 0 0 3px #c6b5bf66;
+}
+.frontispiece,
+.authPainting,
+.calendar,
+dialog,
+.empty {
+  border-radius: 20px;
+  box-shadow: 0 8px 26px #44334d0c;
+}
+.illustration.cover,
+.memory .cover,
+.photo,
+.thumb,
+.paintedLetter {
+  border-radius: 13px;
+}
+.photo {
+  border: none;
+}
+.grid article {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 5px 18px #49324609;
+  border-radius: 20px;
+}
+.card {
+  padding: 10px;
+}
+.copy {
+  padding: 14px 9px 9px;
+}
+.copy h3 {
+  font-size: 22px;
+}
+.star {
+  top: 21px;
+  right: 21px;
+}
+.list .star {
+  right: 15px;
+}
+.meta span.m0,
+.calendar .marked:has(.m0, .m4) {
+  background: #e7eaf1;
+}
+.meta span.m1,
+.calendar .marked:has(.m1) {
+  background: var(--peach);
+}
+.meta span.m2,
+.calendar .marked:has(.m2, .caps) {
+  background: #eee6ec;
+}
+.meta span.m3,
+.calendar .marked:has(.m3) {
+  background: var(--pink);
+}
+.calendar .dots i {
+  background: var(--slate);
+}
+.calendar .dots .m1,
+.calendar .dots .m3 {
+  background: #9d6676;
+}
+.calendar .dots .caps {
+  background: var(--ink);
+}
+.calendar .selected {
+  background: var(--ink);
+}
+.calendar button.selected {
+  color: white;
+}
+.heading button {
+  border-radius: 50%;
+}
+.dialog,
+dialog::backdrop {
+  background: #2d343169;
+}
+body .writing .heading {
+  border-bottom: 1px solid var(--line);
+}
+body .writing .sheet {
+  --wash: var(--surface);
+}
+body .sheet.letters {
+  background: #fff7f1;
+  --wash: #fff7f1;
+}
+body .sheet.retro {
+  background-color: #f8eff5;
+  --wash: #f8eff5;
+}
+body .sheet .tag {
+  background: var(--pink);
+}
+.moodchoices button {
+  background: #f1ebee;
+}
+.vessel canvas {
+  object-fit: contain;
+  filter: drop-shadow(0 10px 7px #4a3c522d);
+}
+.vessel:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.105;
+  background-image: url("data:image/svg+xml,%3Csvg width='130' height='130' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.57' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h130v130H0z'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+@media (min-width: 961px) {
+  .hero {
+    margin-top: 32px;
+  }
+  .tools {
+    padding-top: 0;
+    border: 0;
+    margin: 31px 0 23px;
+  }
+  .intro .primary {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 790px) {
+  .list .star {
+    right: 6px;
+  }
+  .list .photo {
+    width: 30%;
+  }
+  .list .copy {
+    padding-right: 24px;
+  }
+  .list .copy .meta {
+    font-size: 10px;
+  }
+  .tools h2 {
+    font-size: 19px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  .memory .cover {
+    border-radius: 0;
+  }
+}

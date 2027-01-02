@@ -1,0 +1,64 @@
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+main,
+.bar {
+  width: min(1160px, 89%);
+  margin: auto;
+}
+.bar {
+  height: 83px;
+  justify-content: space-between;
+  position: relative;
+}
+.logo {
+  font: 700 32px var(--mincho);
+  letter-spacing: -1.5px;
+  gap: 5px;
+}
+nav {
+  height: 100%;
+  gap: clamp(18px, 3vw, 49px);
+}
+nav button {
+  height: 100%;
+  position: relative;
+  color: var(--muted);
+  font-size: 15px;
+}
+.active {
+  color: var(--ink);
+}
+.active:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--green);
+}
+.actions {
+  gap: 24px;
+}
+.actions img {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.actions button:first-child svg {
+  width: 23px;
+  height: 23px;
+}
+.profile {
+  position: absolute;
+  right: 0;
+  top: 90%;
+  z-index: 5;
+  background: var(--surface);
+  padding: 24px;
+  width: 280px;
+  border-radius: 18px;
+  box-shadow: 0 5px 30px #27293520;
+}

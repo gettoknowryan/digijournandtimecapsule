@@ -1,0 +1,54 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.48fr 1fr;
+  gap: 4.5%;
+  align-items: center;
+  border-radius: 0;
+  overflow: visible;
+  margin-top: 40px;
+}
+.hero.scene1,
+.hero.scene3 {
+  grid-template-columns: 1fr 1.48fr;
+}
+.scene1 .frontispiece,
+.scene3 .frontispiece {
+  order: 1;
+}
+.frontispiece,
+.authPainting,
+.photo,
+.illustration.cover,
+.letterBox {
+  position: relative;
+  aspect-ratio: 16/9;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.frontispiece img,
+.authPainting img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.intro {
+  padding: 0;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.intro h1 {
+  font-size: clamp(38px, 3.85vw, 55px);
+  margin: 16px 0;
+  line-height: 1.16;
+}
+.intro small,
+.meta {
+  font: 700 12px var(--sans);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.intro .primary {
+  margin-top: 23px;
+}

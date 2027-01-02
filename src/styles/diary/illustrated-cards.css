@@ -1,0 +1,84 @@
+.tools {
+  margin: 37px 0 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+.tools h2 {
+  font-size: 29px;
+}
+.grid {
+  gap: 37px 26px;
+}
+.grid article {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+article:before {
+  display: none;
+}
+.card {
+  padding: 0;
+}
+.photo {
+  border-radius: 0;
+  height: auto;
+  width: 100%;
+  background: #eee8ec;
+  isolation: isolate;
+}
+.photo .illustration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.photo img {
+  filter: none;
+}
+.photo:has(.illustration) {
+  background: none;
+}
+.star {
+  top: 10px;
+  right: 10px;
+  background: #fffcfaf5;
+  color: var(--green);
+  border-radius: 2px;
+  width: 32px;
+  height: 34px;
+}
+.star[aria-label="Remove bookmark"] {
+  color: var(--accent);
+}
+.copy {
+  padding: 14px 0 0;
+}
+.meta {
+  color: var(--accent);
+}
+.meta span[class] {
+  background: #f1e6e9;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+.copy h3 {
+  font-size: 25px;
+  margin: 9px 0 6px;
+}
+.copy p {
+  font-size: 17px;
+}
+.list .photo {
+  width: 26%;
+  height: auto;
+}
+.list .copy {
+  padding: 4px 44px 4px 14px;
+}
+.list .star {
+  right: 0;
+}
