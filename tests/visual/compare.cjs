@@ -6,6 +6,30 @@ const { pathToFileURL } = require("node:url");
 
 const update = process.argv.includes("--update");
 const failures = [];
+// Chrome resamples downscaled paintings differently on GPU and software runners.
+// Average signed channel differences in 2x2 blocks so fine texture cancels,
+// while retaining the separate, full-resolution changed-pixel limit.
+function blockDifference(before, after) {
+  const { width, height } = before;
+  let total = 0;
+  for (let y = 0; y < height; y += 2) {
+    for (let x = 0; x < width; x += 2) {
+      let red = 0,
+        green = 0,
+        blue = 0;
+      for (let row = y; row < Math.min(y + 2, height); row++) {
+        for (let col = x; col < Math.min(x + 2, width); col++) {
+          const i = 4 * (row * width + col);
+          red += before.data[i] - after.data[i];
+          green += before.data[i + 1] - after.data[i + 1];
+          blue += before.data[i + 2] - after.data[i + 2];
+        }
+      }
+      total += Math.max(Math.abs(red), Math.abs(green), Math.abs(blue));
+    }
+  }
+  return total / (width * height);
+}
 function compare(name, bytes) {
   const file = resolve(__dirname, "baseline", name + ".png");
   if (update) {
@@ -35,7 +59,12 @@ function compare(name, bytes) {
       (delta / count).toFixed(3),
     );
     // Allow minor antialiasing and GPU variance between Windows machines.
-    if (changed / count <= 0.015 && delta / count <= 2) return;
+    if (changed / count <= 0.015) {
+      if (delta / count <= 2) return;
+      const mean = blockDifference(before, after);
+      console.log(name, "2x2 mean difference", mean.toFixed(3));
+      if (mean <= 2) return;
+    }
   }
   failures.push(name);
   mkdirSync("output/visual", { recursive: true });

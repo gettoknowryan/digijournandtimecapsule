@@ -20,6 +20,6 @@ The browser loads global styles and tokens, followed by base component rules, sc
 
 ## Regression coverage
 
-GitHub Actions uses Windows and Chrome to run `npm run check` on pushes and pull requests to main. Visual tests use a fixed date, Manila time, English locale and demo data at widths of 1360 and 390 pixels. Image dimensions must match. A screen fails if more than 1.5% of pixels differ by over 32 levels in any RGB channel or the mean maximum channel difference exceeds 2. The tolerance allows small rendering differences. Interactive tests separately exercise the capsule opening, replay and skip controls.
+GitHub Actions uses Windows and Chrome to run `npm run check` on pushes and pull requests to main. Visual tests use a fixed date, Manila time, English locale and demo data at widths of 1360 and 390 pixels. Image dimensions must match. A screen fails if more than 1.5% of pixels differ by over 32 levels in any RGB channel or the mean maximum channel difference exceeds 2 even after averaging signed channel differences in 2×2 blocks. The pixel-count limit always uses full resolution. The tolerance allows small rendering differences. Interactive tests separately exercise the capsule opening, replay and skip controls.
 
 See [Contributing](../CONTRIBUTING.md) for development commands and the baseline review process.
