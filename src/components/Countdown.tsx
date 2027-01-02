@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 export function Countdown({ date }: { date: number }) {
   const [now, tick] = useState(Date.now());
   useEffect(() => {
-    let timer = setInterval(() => tick(Date.now()), 1000);
+    const timer = setInterval(() => tick(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
-  let s = Math.ceil((date - now) / 1000);
+  const s = Math.ceil((date - now) / 1000);
   return (
     <p>
       {s > 0

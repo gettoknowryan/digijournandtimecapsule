@@ -22,8 +22,7 @@ const { chromium } = require("playwright"),
     await p.evaluate(() => {
       const raf = window.requestAnimationFrame.bind(window);
       window.mockTime = 0;
-      window.requestAnimationFrame = (f) =>
-        raf((t) => f(500 + window.mockTime));
+      window.requestAnimationFrame = (f) => raf(() => f(500 + window.mockTime));
     });
     await click("Open letter");
     await p.waitForSelector(".opening");

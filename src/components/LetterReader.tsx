@@ -33,10 +33,22 @@ export function LetterReader({ entry }: { entry: Entry }) {
         )}
       </div>
       <div className="turnControls">
-        <span className="tag">{moods[entry.mood]} {entry.sticker}</span>
+        <span className="tag">
+          {moods[entry.mood]} {entry.sticker}
+        </span>
         {entry.photo && (
           <button type="button" className="turnButton" onClick={turn}>
-            {back ? <>Read letter<ChevronRight size={17}/></> : <><ChevronLeft size={17}/>Back to photo</>}
+            {back ? (
+              <>
+                Read letter
+                <ChevronRight size={17} />
+              </>
+            ) : (
+              <>
+                <ChevronLeft size={17} />
+                Back to photo
+              </>
+            )}
           </button>
         )}
       </div>

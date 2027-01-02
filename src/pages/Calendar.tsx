@@ -12,7 +12,13 @@ export function CalendarIntro() {
   );
 }
 
-export function Calendar({ entries, month, move, date, pick }: {
+export function Calendar({
+  entries,
+  month,
+  move,
+  date,
+  pick,
+}: {
   entries: Entry[];
   month: Date;
   move: (month: Date) => void;
@@ -56,7 +62,7 @@ export function Calendar({ entries, month, move, date, pick }: {
           ).getDate(),
         },
         (_, i) => {
-          let d = fmt(
+          const d = fmt(
             +new Date(month.getFullYear(), month.getMonth(), i + 1),
           );
           return (

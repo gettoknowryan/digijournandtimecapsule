@@ -400,7 +400,9 @@ export default function Capsule({
           !showReady && <span aria-label={"Opens " + date}>{date}</span>
         ) : (
           <>
-            <strong>{showReady ? "Ready to open" : "Sealed time capsule"}</strong>
+            <strong>
+              {showReady ? "Ready to open" : "Sealed time capsule"}
+            </strong>
             <span>{showReady ? "Open your letter" : "Opens " + date}</span>
           </>
         )}
@@ -411,7 +413,13 @@ export default function Capsule({
 
 // Independent scene so a reveal cannot move the cached card models.
 declare const PHOTO_SCENES: string;
-function openingScene(title: string, body: string, finish: number, photo?: HTMLImageElement, panel?:number) {
+function openingScene(
+  title: string,
+  body: string,
+  finish: number,
+  photo?: HTMLImageElement,
+  panel?: number,
+) {
   const { scene, cam, model, lid, letters, hasp, button } = buildModel(
     false,
     true,
@@ -617,18 +625,29 @@ function openingScene(title: string, body: string, finish: number, photo?: HTMLI
   });
   // Only the front of the unfolded sheet is visible before the reader turns it.
   if (photo) {
-    ctx.fillStyle="#fffefb";
-    ctx.fillRect(0,0,800,1046);
-    const atlas=panel!==undefined;
-    const w=photo.naturalWidth/(atlas?2:1),h=photo.naturalHeight/(atlas?3:1);
-    const scale=Math.min(710/w,810/h);
-    const x=panel===undefined?0:(panel%2)*w;
-    const y=panel===undefined?0:Math.floor(panel/2)*h;
-    ctx.drawImage(photo,x,y,w,h,400-w*scale/2,480-h*scale/2,w*scale,h*scale);
-    ctx.fillStyle="#1e3651";
-    ctx.font="500 54px Caveat, Yomogi";
-    ctx.textAlign="center";
-    ctx.fillText(title,400,556+h*scale/2,700);
+    ctx.fillStyle = "#fffefb";
+    ctx.fillRect(0, 0, 800, 1046);
+    const atlas = panel !== undefined;
+    const w = photo.naturalWidth / (atlas ? 2 : 1),
+      h = photo.naturalHeight / (atlas ? 3 : 1);
+    const scale = Math.min(710 / w, 810 / h);
+    const x = panel === undefined ? 0 : (panel % 2) * w;
+    const y = panel === undefined ? 0 : Math.floor(panel / 2) * h;
+    ctx.drawImage(
+      photo,
+      x,
+      y,
+      w,
+      h,
+      400 - (w * scale) / 2,
+      480 - (h * scale) / 2,
+      w * scale,
+      h * scale,
+    );
+    ctx.fillStyle = "#1e3651";
+    ctx.font = "500 54px Caveat, Yomogi";
+    ctx.textAlign = "center";
+    ctx.fillText(title, 400, 556 + (h * scale) / 2, 700);
   }
   const sheet = new T.Group(),
     fold = new T.Group();
@@ -763,14 +782,16 @@ function openingScene(title: string, body: string, finish: number, photo?: HTMLI
 }
 
 export function Opening({
-  finishIndex = 0, photo="",
+  finishIndex = 0,
+  photo = "",
   title,
   body,
   finish,
 }: {
   title: string;
   body: string;
-  finishIndex?: number; photo?:string;
+  finishIndex?: number;
+  photo?: string;
   finish: () => void;
 }) {
   const ref = useRef<HTMLCanvasElement>(null),
@@ -815,8 +836,8 @@ export function Opening({
     }
     let cancelled = false;
     const panel = photo.match(/^assets\/(?:jp)?([0-5])\.jpg$/);
-    const image=photo?new Image():undefined;
-    if(image) image.src=panel?PHOTO_SCENES:photo;
+    const image = photo ? new Image() : undefined;
+    if (image) image.src = panel ? PHOTO_SCENES : photo;
     Promise.allSettled([
       image?.decode(),
       document.fonts.load("500 53px Caveat, Yomogi", body.slice(0, 800)),
@@ -825,7 +846,14 @@ export function Opening({
       if (cancelled || done.current) return;
       try {
         if (!renderer) frame(false);
-        if (renderer) stage = openingScene(title, body, finishIndex,image?.naturalWidth?image:undefined,panel?Number(panel[1]):undefined);
+        if (renderer)
+          stage = openingScene(
+            title,
+            body,
+            finishIndex,
+            image?.naturalWidth ? image : undefined,
+            panel ? Number(panel[1]) : undefined,
+          );
       } catch {}
       if (!stage) host.classList.add("paperFallback");
       frameId = requestAnimationFrame(run);
@@ -836,12 +864,19 @@ export function Opening({
       stage?.dispose();
       if (renderer) renderer.setSize(800, 450, false);
     };
-  }, [title, body, finishIndex,photo]);
+  }, [title, body, finishIndex, photo]);
   return (
     <div className="opening" role="status" aria-label="Opening your letter">
       <canvas ref={ref} width="960" height="800" aria-hidden />
       <div className="fallbackSheet" aria-hidden>
-        {photo ? <img alt="Enclosed photo" src={photo}/> : <><strong>{title}</strong><p>{body}</p></>}
+        {photo ? (
+          <img alt="Enclosed photo" src={photo} />
+        ) : (
+          <>
+            <strong>{title}</strong>
+            <p>{body}</p>
+          </>
+        )}
       </div>
       <button type="button" className="outline" onClick={complete}>
         Skip animation

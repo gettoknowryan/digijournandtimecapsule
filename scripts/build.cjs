@@ -6,7 +6,10 @@ require("esbuild").buildSync({
   bundle: true,
   minify: true,
   define: {
-    PHOTO_SCENES: JSON.stringify("data:image/png;base64," + fs.readFileSync("assets/spring-scenes.png", "base64")),
+    PHOTO_SCENES: JSON.stringify(
+      "data:image/png;base64," +
+        fs.readFileSync("assets/spring-scenes.png", "base64"),
+    ),
     LACQUER_ATLAS: JSON.stringify(
       "data:image/png;base64," +
         fs.readFileSync("assets/lacquer.png", "base64"),

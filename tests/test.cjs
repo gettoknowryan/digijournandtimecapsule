@@ -30,7 +30,11 @@ const { chromium } = require("playwright");
       await p.waitForSelector("dialog", { state: "hidden" });
       await p.reload();
       if (lock) await click("Time Capsules");
-      await (lock ? p.locator('[data-state="1"] .card') : p.getByText("Tomoni QA",{exact:true}))
+      await (
+        lock
+          ? p.locator('[data-state="1"] .card')
+          : p.getByText("Tomoni QA", { exact: true })
+      )
         .first()
         .waitFor({ timeout: 3000 });
       if (lock && (await p.getByText("Secret").count())) throw Error("exposed");

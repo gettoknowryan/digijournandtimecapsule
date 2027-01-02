@@ -1,14 +1,38 @@
 import type { Entry } from "../types/Entry";
-import { Bookmark, BookOpen, Hourglass, Mail, Cloud, Smile, Moon, Heart, Sun } from "lucide-react";
+import {
+  Bookmark,
+  BookOpen,
+  Hourglass,
+  Mail,
+  Cloud,
+  Smile,
+  Moon,
+  Heart,
+  Sun,
+} from "lucide-react";
 import Capsule, { finishes } from "./Capsule";
 import { MemoryArt } from "./Illustration";
-import { fmt, locked, moods, pending, statusOf, whenReady } from "../utils/journal";
+import {
+  fmt,
+  locked,
+  moods,
+  pending,
+  statusOf,
+  whenReady,
+} from "../utils/journal";
 
 export const faces = [Cloud, Smile, Moon, Heart, Sun];
 export const finishOf = (e: Entry) =>
   e.finish ?? Math.floor(e.id / 86400000) % finishes.length;
 
-export function EntryGrid({ list, visible, entries, page, display, save }: {
+export function EntryGrid({
+  list,
+  visible,
+  entries,
+  page,
+  display,
+  save,
+}: {
   list: boolean;
   visible: Entry[];
   entries: Entry[];
@@ -46,18 +70,13 @@ export function EntryGrid({ list, visible, entries, page, display, save }: {
               </div>
               {page === 2 ? (
                 <div className="letterInfo">
-
                   <h3>
                     {a.revealed || a.publicTitle
                       ? a.title
                       : finishes[finishOf(a)].name + " capsule"}
                   </h3>
                   <div className="letterStatus">
-                    {locked(a) ? (
-                      <Hourglass size={14} />
-                    ) : (
-                      <Mail size={15} />
-                    )}
+                    {locked(a) ? <Hourglass size={14} /> : <Mail size={15} />}
                     {locked(a)
                       ? whenReady(a.unlock!)
                       : a.revealed
@@ -87,9 +106,7 @@ export function EntryGrid({ list, visible, entries, page, display, save }: {
                 className="star"
                 onClick={() =>
                   save(
-                    entries.map((t) =>
-                      t === a ? { ...t, star: !t.star } : t,
-                    ),
+                    entries.map((t) => (t === a ? { ...t, star: !t.star } : t)),
                   )
                 }
               >

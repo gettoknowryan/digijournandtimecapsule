@@ -1,14 +1,11 @@
+import { demo, type Profile } from "./services/auth";
+import { EntryEditor } from "./components/EntryEditor";
+import { useCapture } from "./hooks/useCapture";
 import Capsule, { Opening, finishes } from "./components/Capsule";
-import { Account, Heading, Letter, Recording, Sketch } from "./components/Stationery";
+import { Account, Heading, Letter } from "./components/Stationery";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  Auth,
-  Avatar,
-  Brand,
-  demo,
-  type Profile,
-} from "./components/Auth";
+import { Auth, Avatar, Brand } from "./components/Auth";
 import {
   BookOpen,
   CalendarDays,
@@ -19,20 +16,24 @@ import {
   Bookmark,
   LayoutGrid,
   List,
-  X,
-  ImagePlus,
-  Mic,
-  Video,
-  Square,
   Trash2,
   Printer,
-  PenLine,
 } from "lucide-react";
 import { Cover, MemoryArt } from "./components/Illustration";
 import type { Entry } from "./types/Entry";
 import { useJournal } from "./hooks/useJournal";
-import { day, today, fmt, moods, statuses, statusOf, pending, locked, size } from "./utils/journal";
-import { EntryGrid, faces, finishOf } from "./components/EntryGrid";
+import {
+  day,
+  today,
+  fmt,
+  moods,
+  statuses,
+  statusOf,
+  pending,
+  locked,
+  size,
+} from "./utils/journal";
+import { EntryGrid, finishOf } from "./components/EntryGrid";
 import { Countdown } from "./components/Countdown";
 import { LetterReader } from "./components/LetterReader";
 import { DiaryIntro } from "./pages/Diary";
@@ -60,14 +61,10 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
       new Date(today.getFullYear(), today.getMonth(), 1),
     ),
     [date, pick] = useState(""),
-    [record, rec] = useState(""),
     [error, warn] = useState("");
   const [plus, upgrade] = useState(localStorage[plusKey] === "true"),
     [draw, setDraw] = useState(false),
-    [speech, transcribe] = useState(false),
-    [reading, busy] = useState(false),
     [, tick] = useState(0);
-  const recognition = useRef<any>(null);
   const { entries, save } = useJournal(user, warn);
   const used = entries.reduce((n, e) => n + size(e), 0);
   const ready = entries.filter((a) => pending(a) && !locked(a)).length;
@@ -75,9 +72,8 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
     const id = setInterval(() => tick((t) => t + 1), 1000);
     return () => clearInterval(id);
   }, []);
-  const dialog = useRef<HTMLDialogElement>(null),
-    recorder = useRef<MediaRecorder | null>(null),
-    preview = useRef<HTMLVideoElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const recording = useCapture(entry, open, dialog, warn);
   function navigate(i: number) {
     window.scrollTo(0, 0);
     go(i);
@@ -91,7 +87,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
   function display(e: Entry, write = false) {
     show(false);
     setDraw(!!e.sketch);
-    transcribe(false);
+    recording.transcribe(false);
     warn("");
     open(e);
     edit(write);
@@ -103,100 +99,10 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
   const [playing, play] = useState(false);
   function close() {
     play(false);
-    if (recorder.current?.state === "recording") recorder.current.stop();
-    recognition.current?.abort();
-    recognition.current = null;
+    recording.stopCapture();
     dialog.current?.close();
     open(null);
     warn("");
-  }
-  function attach(file: Blob) {
-    if (file.size > 25 * 1024 * 1024) return warn("Choose a file under 25 MB.");
-    busy(true);
-    warn("");
-    let reader = new FileReader(),
-      id = entry?.id;
-    reader.onloadend = () => busy(false);
-    reader.onerror = () => warn("Unable to read file.");
-    reader.onload = () =>
-      open((old) =>
-        old && old.id === id
-          ? {
-              ...old,
-              [file.type.startsWith("image") ? "photo" : "media"]:
-                reader.result as string,
-            }
-          : old,
-      );
-    reader.readAsDataURL(file);
-  }
-  async function capture(video: boolean) {
-    const owner = preview.current;
-    let stream: MediaStream | undefined;
-    try {
-      rec("Waiting");
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: true,
-        video,
-      });
-      if (!dialog.current?.open || preview.current !== owner) {
-        stream.getTracks().forEach((t) => t.stop());
-        rec("");
-        return;
-      }
-      const r = (recorder.current = new MediaRecorder(stream)),
-        chunks: Blob[] = [];
-      r.ondataavailable = (e) => chunks.push(e.data);
-      r.onstop = () => {
-        if (recognition.current)
-          try {
-            recognition.current.stop();
-          } catch {}
-        r.stream.getTracks().forEach((t) => t.stop());
-        rec("");
-        attach(new Blob(chunks, { type: r.mimeType }));
-      };
-      r.start();
-      if (speech) {
-        try {
-          const api =
-            (window as any).SpeechRecognition ||
-            (window as any).webkitSpeechRecognition;
-          const sr = (recognition.current = new api());
-          sr.continuous = true;
-          sr.lang = navigator.language;
-          sr.onresult = (ev: any) => {
-            let text = Array.from(ev.results, (r: any) => r[0].transcript).join(
-              " ",
-            );
-            open((old) =>
-              old && old.id === entry?.id ? { ...old, transcript: text } : old,
-            );
-          };
-          sr.onerror = () => {
-            if (r.state === "recording")
-              warn(
-                "Speech recognition unavailable. You can type a transcript below.",
-              );
-          };
-          sr.start();
-        } catch {
-          warn(
-            "Live transcription isn't supported here. Add a transcript manually.",
-          );
-        }
-      }
-
-      rec(video ? "Video" : "Audio");
-      if (video && preview.current) preview.current.srcObject = stream;
-      setTimeout(() => {
-        if (r.state === "recording") r.stop();
-      }, 60000);
-    } catch {
-      stream?.getTracks().forEach((t) => t.stop());
-      rec("");
-      warn("Recording unavailable. Check device permissions or attach a file.");
-    }
   }
   const matching = entries.filter(
     (e) =>
@@ -350,7 +256,13 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
           </div>
         </section>
         {page === 1 && (
-          <Calendar entries={entries} month={month} move={move} date={date} pick={pick} />
+          <Calendar
+            entries={entries}
+            month={month}
+            move={move}
+            date={date}
+            pick={pick}
+          />
         )}
         <div className="tools">
           <span className="flower" aria-hidden="true">
@@ -394,7 +306,11 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
           </div>
         </div>
         {page === 2 && (
-          <LetterTabs matching={matching} status={status} setStatus={setStatus} />
+          <LetterTabs
+            matching={matching}
+            status={status}
+            setStatus={setStatus}
+          />
         )}
         {finding && (
           <input
@@ -432,7 +348,14 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
             </p>
           </div>
         )}
-        <EntryGrid list={list} visible={visible} entries={entries} page={page} display={display} save={save} />
+        <EntryGrid
+          list={list}
+          visible={visible}
+          entries={entries}
+          page={page}
+          display={display}
+          save={save}
+        />
         {!e && error}
       </main>
       <dialog
@@ -510,317 +433,34 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
                       )}
                     </div>
                   ) : editing ? (
-                    <form
-                      onSubmit={async (ev) => {
-                        ev.preventDefault();
-                        const old = entries.find((t) => t.id === e.id);
-                        if (
-                          size(e) >
-                            size(
-                              old || { ...e, media: "", photo: "", sketch: "" },
-                            ) &&
-                          used + size(e) - (old ? size(old) : 0) >
-                            (plus ? 500 : 100)
-                        )
-                          return warn(
-                            "Media limit reached. Remove an attachment or review plans in your profile.",
-                          );
-                        if (!e.title.trim()) return warn("Add a title first.");
-                        if (
-                          e.unlock &&
-                          e.unlock <= Date.now() &&
-                          !entries.find((a) => a.id === e.id)?.unlock
-                        )
-                          return warn("Choose a future time.");
-                        if (
-                          await save(
-                            [e, ...entries.filter((a) => a.id !== e.id)].sort(
-                              (a, b) => b.id - a.id,
-                            ),
-                          )
-                        ) {
-                          navigate(e.unlock ? 2 : 0);
-                          close();
-                        }
-                      }}
-                    >
-                      <div className="studio">
-                        <div className="writingpage">
-                          <input
-                            className="title"
-                            placeholder="Entry title"
-                            required
-                            value={e.title}
-                            onChange={(ev) => patch({ title: ev.target.value })}
-                          />
-                          <textarea
-                            placeholder="Write your thoughts…"
-                            value={e.body}
-                            onChange={(ev) => patch({ body: ev.target.value })}
-                          />
-                          {e.sticker && (
-                            <div className="decal">{e.sticker}</div>
-                          )}
-                          {draw && (
-                            <Sketch
-                              src={e.sketch}
-                              change={(sketch) => patch({ sketch })}
-                            />
-                          )}
-                          {e.photo && (
-                            <button
-                              type="button"
-                              onClick={() => patch({ photo: "" })}
-                            >
-                              <MemoryArt src={e.photo} variant="thumb" />
-                              Remove photo
-                            </button>
-                          )}
-                          {record && record !== "Waiting" && (
-                            <Recording kind={record} />
-                          )}
-                          <video
-                            autoPlay
-                            muted
-                            playsInline
-                            hidden={record !== "Video"}
-                            ref={preview}
-                          />
-                          {media}
-                          {e.media && (
-                            <button
-                              type="button"
-                              onClick={() => patch({ media: "" })}
-                            >
-                              Remove recording
-                            </button>
-                          )}
-                          <div className="row attach">
-                            <label>
-                              <ImagePlus />
-                              Attach
-                              <input
-                                hidden
-                                type="file"
-                                accept="image/*,audio/*,video/*"
-                                onChange={(ev) => {
-                                  let f = ev.target.files?.[0];
-                                  if (f) attach(f);
-                                  ev.target.value = "";
-                                }}
-                              />
-                            </label>
-                            {record ? (
-                              <button
-                                type="button"
-                                disabled={record === "Waiting"}
-                                onClick={() => recorder.current?.stop()}
-                              >
-                                <Square />
-                                {record === "Waiting"
-                                  ? "Waiting"
-                                  : "Stop recording"}
-                              </button>
-                            ) : (
-                              <>
-                                <button
-                                  type="button"
-                                  onClick={() => capture(false)}
-                                >
-                                  <Mic />
-                                  Voice
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => capture(true)}
-                                >
-                                  <Video />
-                                  Video
-                                </button>
-                              </>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => setDraw(!draw)}
-                            >
-                              <PenLine />
-                              {draw ? "Hide sketch" : "Doodle"}
-                            </button>
-                          </div>
-                          <label className="dictate">
-                            <input
-                              type="checkbox"
-                              checked={speech}
-                              disabled={!!record}
-                              onChange={(ev) => transcribe(ev.target.checked)}
-                            />{" "}
-                            Live transcript during recording
-                          </label>
-                          {speech && (
-                            <p className="note">
-                              Your browser may process speech online.
-                            </p>
-                          )}
-                          {(speech ||
-                            e.transcript !== undefined ||
-                            e.media) && (
-                            <textarea
-                              className="transcript"
-                              placeholder="Transcript preview · edit or type here"
-                              value={e.transcript || ""}
-                              onChange={(ev) =>
-                                patch({ transcript: ev.target.value })
-                              }
-                            />
-                          )}
-                        </div>
-                        <aside>
-                          <small>気分 · Mood</small>
-                          <div className="moodchoices">
-                            {moods.map((m, i) => {
-                              const Face = faces[i];
-                              return (
-                                <button
-                                  key={m}
-                                  type="button"
-                                  title={m}
-                                  aria-label={m}
-                                  className={e.mood === i ? "chosen" : ""}
-                                  onClick={() => patch({ mood: i })}
-                                >
-                                  <Face />
-                                </button>
-                              );
-                            })}
-                          </div>
-                          <p className="note">{moods[e.mood]}</p>
-                          <small>便箋 · Stationery</small>
-                          <select
-                            aria-label="Theme"
-                            value={e.theme || ""}
-                            onChange={(ev) => patch({ theme: ev.target.value })}
-                          >
-                            <option value="">Polaroid Stories</option>
-                            <option value="letters">Letters to Tomorrow</option>
-                            <option value="retro">Retro Slambook</option>
-                          </select>
-                          <small>シール · Stickers</small>
-                          <div className="stickers">
-                            {[
-                              "🌸",
-                              "🍵",
-                              "🗻",
-                              "🎐",
-                              "🍁",
-                              ...(plus ? ["🎏", "🍡", "🎎", "🏮"] : []),
-                              "",
-                            ].map((s) => (
-                              <button
-                                type="button"
-                                key={s}
-                                aria-label={s || "Remove sticker"}
-                                className={s && s === e.sticker ? "chosen" : ""}
-                                onClick={() => patch({ sticker: s })}
-                              >
-                                {s || <X />}
-                              </button>
-                            ))}
-                          </div>
-                          {!entries.find((a) => a.id === e.id)?.unlock && (
-                            <>
-                              <label className="seal">
-                                <input
-                                  type="checkbox"
-                                  checked={!!e.unlock}
-                                  onChange={(ev) =>
-                                    patch({
-                                      unlock: ev.target.checked
-                                        ? Math.floor(
-                                            (Date.now() + day) / 60000,
-                                          ) * 60000
-                                        : undefined,
-                                    })
-                                  }
-                                />{" "}
-                                Seal as a time capsule
-                              </label>
-                              {e.unlock && (
-                                <>
-                                  <fieldset className="finishPicker">
-                                    <legend>Wood finish</legend>
-                                    {finishes.map((f, i) => (
-                                      <button
-                                        type="button"
-                                        key={f.name}
-                                        aria-pressed={finishOf(e) === i}
-                                        onClick={() => patch({ finish: i })}
-                                      >
-                                        <i
-                                          style={{ backgroundColor: f.wood }}
-                                        />
-                                        {f.name}
-                                      </button>
-                                    ))}
-                                  </fieldset>
-                                  <label className="seal">
-                                    <input
-                                      type="checkbox"
-                                      checked={!!e.publicTitle}
-                                      onChange={(ev) =>
-                                        patch({
-                                          publicTitle: ev.target.checked,
-                                        })
-                                      }
-                                    />{" "}
-                                    Show title before opening
-                                  </label>
-                                  <input
-                                    aria-label="Unlock time"
-                                    type="datetime-local"
-                                    required
-                                    defaultValue={new Date(
-                                      e.unlock -
-                                        new Date(e.unlock).getTimezoneOffset() *
-                                          60000,
-                                    )
-                                      .toISOString()
-                                      .slice(0, 16)}
-                                    onChange={(ev) =>
-                                      patch({
-                                        unlock:
-                                          new Date(ev.target.value).getTime() ||
-                                          -1,
-                                      })
-                                    }
-                                  />
-                                  <p>
-                                    Demo only. The lock uses this device’s clock
-                                    and local data.
-                                  </p>
-                                </>
-                              )}
-                            </>
-                          )}
-                          <button
-                            className="primary"
-                            disabled={!!record || reading}
-                          >
-                            {e.unlock && locked(e)
-                              ? "Seal capsule"
-                              : "Save entry"}
-                          </button>
-                        </aside>
-                      </div>
-                    </form>
+                    <EntryEditor
+                      draw={draw}
+                      setDraw={setDraw}
+                      e={e}
+                      entries={entries}
+                      used={used}
+                      plus={plus}
+                      media={media}
+                      patch={patch}
+                      warn={warn}
+                      save={save}
+                      navigate={navigate}
+                      close={close}
+                      recording={recording}
+                    />
                   ) : (
                     <div className="memory">
                       {e.unlock && e.revealed ? (
                         <LetterReader key={e.id} entry={e} />
                       ) : (
                         <>
-                          <h2>{e.title} {e.sticker}</h2>
+                          <h2>
+                            {e.title} {e.sticker}
+                          </h2>
                           <span className="tag">{moods[e.mood]}</span>
-                          {e.photo && <MemoryArt src={e.photo} variant="cover" />}
+                          {e.photo && (
+                            <MemoryArt src={e.photo} variant="cover" />
+                          )}
                           <p className="body">{e.body}</p>
                         </>
                       )}

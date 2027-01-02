@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { get, set, update } from "idb-keyval";
+import { authenticate, demo, type Profile } from "../services/auth";
 import {
   Eye,
   EyeOff,
@@ -12,58 +12,6 @@ import {
 } from "lucide-react";
 import { Scene } from "./Illustration";
 
-export type Profile = { id: string; name: string; key?: CryptoKey };
-type Packet = { iv: Uint8Array<ArrayBuffer>; data: ArrayBuffer };
-type AccountRecord = { salt: Uint8Array<ArrayBuffer>; identity: Packet };
-const encode = new TextEncoder();
-async function derive(password: string, salt: Uint8Array<ArrayBuffer>) {
-  const base = await crypto.subtle.importKey(
-    "raw",
-    encode.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveKey"],
-  );
-  return crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" },
-    base,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["encrypt", "decrypt"],
-  );
-}
-async function pack(key: CryptoKey, value: unknown) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  return {
-    iv,
-    data: await crypto.subtle.encrypt(
-      { name: "AES-GCM", iv },
-      key,
-      encode.encode(JSON.stringify(value)),
-    ),
-  };
-}
-async function unpack(key: CryptoKey, packet: Packet) {
-  return JSON.parse(
-    new TextDecoder().decode(
-      await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: packet.iv },
-        key,
-        packet.data,
-      ),
-    ),
-  );
-}
-export async function loadJournal(profile: Profile) {
-  if (!profile.key) return get("journal");
-  const packet = await get<Packet>("journal:" + profile.id);
-  return packet ? unpack(profile.key, packet) : [];
-}
-export async function saveJournal(profile: Profile, data: unknown) {
-  if (!profile.key) return set("journal", data);
-  return set("journal:" + profile.id, await pack(profile.key, data));
-}
-export const demo = { id: "", name: "Mika" };
 export function Brand() {
   return (
     <>
@@ -163,26 +111,9 @@ export function Auth({ enter }: { enter: (p: Profile) => void }) {
     wait(true);
     warn("");
     try {
-      const index = "account:" + address;
-      const account = await get<AccountRecord>(index);
-      if (signup && account)
-        return warn("This email already has a local account. Log in instead.");
-      if (!signup && !account)
-        return warn("No account found for this email in this browser.");
-      const salt = account?.salt ?? crypto.getRandomValues(new Uint8Array(16));
-      const key = await derive(password, salt);
-      if (signup) {
-        const identity = { id: crypto.randomUUID(), name };
-        const record = { salt, identity: await pack(key, identity) };
-        await update(index, (old) => {
-          if (old) throw Error();
-          return record;
-        });
-        enter({ ...identity, key });
-      } else if (account) {
-        const identity = await unpack(key, account.identity);
-        enter({ ...identity, key });
-      }
+      const result = await authenticate(address, password, name, signup);
+      if (typeof result === "string") return warn(result);
+      enter(result);
     } catch (e) {
       warn(
         e instanceof DOMException && e.name === "OperationError"

@@ -1,6 +1,7 @@
 import type { Entry } from "../types/Entry";
 import { useState, useEffect } from "react";
-import { loadJournal, saveJournal, type Profile } from "../components/Auth";
+import { loadJournal, saveJournal } from "../services/journal";
+import type { Profile } from "../services/auth";
 import { samples } from "../utils/samples";
 
 export function useJournal(user: Profile, warn: (message: string) => void) {

@@ -4,6 +4,23 @@ A personal browser diary with voice and video entries, a calendar, and letters t
 
 ![Tomoni time capsules](docs/branding/Collection.jpg)
 
+## Features
+
+- Write diary entries with photos, doodles, stickers and mood tags.
+- Record voice and video, add transcripts, and revisit memories using the calendar, search or bookmarks.
+- Seal letters in one of five wooden boxes. When the date arrives, play the 3D opening sequence, view the photo and turn it over to read the letter.
+- Explore a demo journal or create a local account.
+
+## Technology
+
+| Area                        | Tools                                                    |
+| --------------------------- | -------------------------------------------------------- |
+| Interface                   | React, TypeScript, CSS and Lucide                        |
+| Illustrations and animation | Three.js, Canvas and Fontsource                          |
+| Local data                  | IndexedDB via idb-keyval, Web Crypto                     |
+| Browser recording           | MediaRecorder and optional speech recognition            |
+| Build and checks            | esbuild, ESLint, Prettier, Playwright and GitHub Actions |
+
 ## Run locally
 
 Use Node.js 24 or 26 and npm. Run these commands from the repository root.
@@ -17,18 +34,19 @@ Open the generated `index.html` in Chrome or Edge. Choose **Explore demo** to tr
 
 ## Project structure
 
-| Path | Purpose |
-| --- | --- |
-| `src/App.tsx` | Application entry point, navigation and editor |
-| `src/pages/` | Diary, calendar, time capsule and bookmark views |
-| `src/components/` | Shared React UI, illustrations, letter reader and 3D capsule |
-| `src/hooks/` | React state and journal persistence |
-| `src/styles/` | Stylesheets in their original cascade order |
+| Path                          | Purpose                                                             |
+| ----------------------------- | ------------------------------------------------------------------- |
+| `src/App.tsx`                 | Application entry point, navigation and editor                      |
+| `src/pages/`                  | Diary, calendar, time capsule and bookmark views                    |
+| `src/components/`             | Shared React UI, illustrations, letter reader and 3D capsule        |
+| `src/hooks/`                  | React state, journal loading and media capture                      |
+| `src/services/`               | Local accounts, storage and journal persistence                     |
+| `src/styles/`                 | Stylesheets in their original cascade order                         |
 | `src/types/` and `src/utils/` | Entry types, sample entries, journal helpers and texture generation |
-| `public/assets/` | Source artwork and license files |
-| `scripts/` | Build, screen gallery and animation preview |
-| `tests/` | Browser checks using Playwright and Chrome |
-| `docs/branding/` | Color palette, brand colors and UI preview |
+| `public/assets/`              | Source artwork and license files                                    |
+| `scripts/`                    | Build, screen gallery and animation preview                         |
+| `tests/`                      | Browser checks using Playwright and Chrome                          |
+| `docs/branding/`              | Color palette, brand colors and UI preview                          |
 
 Edit artwork in `public/assets/`. The build copies it to `assets/` to keep existing journal image paths working.
 
@@ -40,14 +58,17 @@ The [previous Next.js and Supabase edition](https://github.com/gettoknowryan/dig
 
 ## Checks and previews
 
-Run these after the build with Google Chrome installed.
+Install Google Chrome and run `npm run check` from the root after `npm ci`. GitHub Actions runs the same checks on pushes and pull requests to `main`. For individual browser checks or previews, build first.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Run the main browser smoke test |
-| `npm run test:all` | Run all six browser checks |
-| `npm run gallery` | Generate the desktop and mobile screen gallery |
-| `npm run preview:opening` | Render the capsule opening GIF |
+| Command                   | Purpose                                        |
+| ------------------------- | ---------------------------------------------- |
+| `npm run lint`            | Check source, scripts and tests with ESLint    |
+| `npm run format:check`    | Verify formatting without editing files        |
+| `npm run format`          | Apply Prettier formatting                      |
+| `npm run typecheck`       | Check TypeScript without emitting files        |
+| `npm test`                | Run the main browser smoke test                |
+| `npm run test:all`        | Run all seven browser checks                   |
+| `npm run gallery`         | Generate the desktop and mobile screen gallery |
+| `npm run preview:opening` | Render the capsule opening GIF                 |
 
 The capsule test regenerates fallback images in the runtime `assets/` directory. Run `npm run build` again to restore the source copies.

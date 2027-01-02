@@ -3,7 +3,6 @@ import { useState, useRef, useEffect } from "react";
 import {
   X,
   Check,
-  PenLine,
   Eraser,
   Undo2,
   HardDrive,
@@ -113,7 +112,7 @@ export function Sketch({
           type="button"
           aria-label="Undo stroke"
           onClick={() => {
-            let s = history.current.pop();
+            const s = history.current.pop();
             if (s) {
               load(s);
               change(s);
@@ -248,7 +247,7 @@ export function Account({
 export function Recording({ kind }: { kind: string }) {
   const [time, set] = useState(0);
   useEffect(() => {
-    let id = setInterval(() => set((t) => t + 1), 1000);
+    const id = setInterval(() => set((t) => t + 1), 1000);
     return () => clearInterval(id);
   }, []);
   return (
