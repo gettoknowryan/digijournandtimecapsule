@@ -1,6 +1,8 @@
 const fs = require("fs");
+// Preserve existing asset URLs in saved journals and the offline build.
+fs.cpSync("public/assets", "assets", { recursive: true });
 require("esbuild").buildSync({
-  entryPoints: ["app.tsx"],
+  entryPoints: ["src/App.tsx"],
   bundle: true,
   minify: true,
   define: {
@@ -15,7 +17,7 @@ require("esbuild").buildSync({
 });
 fs.writeFileSync(
   "index.html",
-  `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomoni · My Diary</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="screens.css"><link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="paper.css"></head><body><div id="root"></div><script src="app.js"></script></body></html>`,
+  `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomoni · My Diary</title><link rel="stylesheet" href="src/styles/style.css"><link rel="stylesheet" href="src/styles/screens.css"><link rel="stylesheet" href="src/styles/auth.css"><link rel="stylesheet" href="src/styles/paper.css"></head><body><div id="root"></div><script src="app.js"></script></body></html>`,
 );
 
 const dir = "assets/fonts";

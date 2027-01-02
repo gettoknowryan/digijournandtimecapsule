@@ -7,7 +7,7 @@ tmp/
 output/
 dist/
 screens/
-assets/fonts/
+/assets/
 app.js
 index.html
 gallery.html
@@ -15,7 +15,4 @@ gallery.html
 /*.png
 /*.gif
 /*.zip
-assets/dawn-*
-assets/diary.png
-assets/letters.png
-assets/scenes.png
+*.fig

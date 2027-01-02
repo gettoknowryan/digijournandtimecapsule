@@ -1,11 +1,14 @@
 {
   "name": "tomoni",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Tomoni personal diary and time capsules",
   "scripts": {
-    "test": "node test.cjs",
-    "build": "node build.cjs"
+    "build": "node scripts/build.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/test.cjs",
+    "test:all": "node tests/auth-test.cjs && node tests/capsule-test.cjs && node tests/collection-test.cjs && node tests/opening-test.cjs && node tests/test.cjs && node tests/typography-test.cjs",
+    "gallery": "node scripts/gallery.cjs",
+    "preview:opening": "node scripts/preview-opening.cjs"
   },
   "keywords": [],
   "author": "",

@@ -132,7 +132,7 @@ input:not([type="checkbox"]) {
   transform: translate(-50%, -50%);
   width: max(101cqw, 228cqh);
   height: max(45cqw, 101cqh);
-  background-image: url(assets/spring-scenes.png);
+  background-image: url(../../assets/spring-scenes.png);
   background-size: 200% 300%;
   background-repeat: no-repeat;
 }
@@ -340,11 +340,11 @@ body .writing .sheet:not(.retro, .letters),
 .sheet,
 .account {
   --wash: var(--surface);
-  --paper: url(assets/spring-diary.png);
+  --paper: url(../../assets/spring-diary.png);
 }
 .sheet.correspondence,
 .twilight .sheet {
-  --paper: url(assets/spring-letters.png);
+  --paper: url(../../assets/spring-letters.png);
   --wash: var(--surface);
 }
 .heading {
@@ -980,11 +980,11 @@ body [data-section] .folded .photo:has(.opened),
   filter: drop-shadow(0 7px 5px #2c34232b);
 }
 .vessel:has(canvas[hidden]) {
-  background-image: url(assets/closed-case.png);
+  background-image: url(../../assets/closed-case.png);
   background-size: 100% 100%;
 }
 .vessel.opened:has(canvas[hidden]) {
-  background-image: url(assets/open-case.png);
+  background-image: url(../../assets/open-case.png);
 }
 .nameplate {
   position: absolute;
@@ -1085,11 +1085,11 @@ body [data-section="capsules"] .grid:not(.list) {
   content: "";
   position: absolute;
   inset: 0;
-  background: center/contain no-repeat url(assets/closed-case.png);
+  background: center/contain no-repeat url(../../assets/closed-case.png);
   animation: removeBox 1.8s forwards;
 }
 .paperFallback:after {
-  background-image: url(assets/open-case.png);
+  background-image: url(../../assets/open-case.png);
   animation: openBox 3.5s forwards;
 }
 .paperFallback .fallbackSheet {
@@ -1162,7 +1162,7 @@ body [data-section] .folded .photo::before,
   content: "";
   position: absolute;
   inset: 0;
-  background: url(assets/lacquer.png) right bottom/202% 202% no-repeat;
+  background: url(../../assets/lacquer.png) right bottom/202% 202% no-repeat;
   opacity: .38;
   mask-image: linear-gradient(black 48%, transparent 89%);
   pointer-events: none;
@@ -1298,11 +1298,11 @@ body [data-section="capsules"] .grid .folded .photo {
 [data-section="capsules"] .list .card {align-items:center}
 body [data-section="capsules"] .list .folded .photo {width:clamp(170px,32%,280px)}
 body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="1"]) {background:linear-gradient(#f4ede9,#d0dde7)!important}
-body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="1"])::before {background:url(assets/spring-scenes.png) 0 50%/200% 300%; opacity:.55}
+body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="1"])::before {background:url(../../assets/spring-scenes.png) 0 50%/200% 300%; opacity:.55}
 body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="2"]) {background:linear-gradient(#ffebd2,#e3c0a5)!important}
-body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="2"])::before {background:url(assets/spring-scenes.png) right top/200% 300%;filter:sepia(.6) saturate(1.6);opacity:.46}
+body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="2"])::before {background:url(../../assets/spring-scenes.png) right top/200% 300%;filter:sepia(.6) saturate(1.6);opacity:.46}
 body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="3"]) {background:linear-gradient(#f6fafc,#d9dfe2)!important}
-body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="3"])::before {background:url(assets/spring-scenes.png) left top/200% 300%;filter:grayscale(.85);opacity:.33}
+body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="3"])::before {background:url(../../assets/spring-scenes.png) left top/200% 300%;filter:grayscale(.85);opacity:.33}
 body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="4"]) {background:linear-gradient(#606885,#bbc9ce)!important}
 body :is([data-section]:not([data-section="capsules"]) .folded .photo,.chestDetail):has([data-finish="4"])::before {filter:grayscale(1);opacity:.56}
 [data-finish="4"] .nameplate :is(span,strong) {color:#fff7df;text-shadow:0 1px 2px #152f28}

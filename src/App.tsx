@@ -1,5 +1,5 @@
-import Capsule, { Opening, finishes } from "./Capsule";
-import { Account, Heading, Letter, Recording, Sketch } from "./Stationery";
+import Capsule, { Opening, finishes } from "./components/Capsule";
+import { Account, Heading, Letter, Recording, Sketch } from "./components/Stationery";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -7,197 +7,46 @@ import {
   Avatar,
   Brand,
   demo,
-  loadJournal,
-  saveJournal,
   type Profile,
-} from "./Auth";
+} from "./components/Auth";
 import {
   BookOpen,
   CalendarDays,
   Hourglass,
   Search,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Feather,
   Bookmark,
   LayoutGrid,
   List,
-  Smile,
-  Sun,
-  Cloud,
-  Heart,
-  Moon,
   X,
   ImagePlus,
   Mic,
   Video,
   Square,
-  Mail,
   Trash2,
   Printer,
   PenLine,
 } from "lucide-react";
-import { Cover, MemoryArt } from "./Illustration";
+import { Cover, MemoryArt } from "./components/Illustration";
+import type { Entry } from "./types/Entry";
+import { useJournal } from "./hooks/useJournal";
+import { day, today, fmt, moods, statuses, statusOf, pending, locked, size } from "./utils/journal";
+import { EntryGrid, faces, finishOf } from "./components/EntryGrid";
+import { Countdown } from "./components/Countdown";
+import { LetterReader } from "./components/LetterReader";
+import { DiaryIntro } from "./pages/Diary";
+import { Calendar, CalendarIntro } from "./pages/Calendar";
+import { CapsulesIntro, LetterTabs } from "./pages/TimeCapsules";
+import { BookmarksIntro } from "./pages/Bookmarks";
 
-const day = 86400000,
-  today = new Date(),
-  fmt = (
-    n: number,
-    opts: Intl.DateTimeFormatOptions = {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    },
-  ) => new Date(n).toLocaleDateString("en-US", opts);
-const moods = ["Peaceful", "Happy", "Dreamy", "Grateful", "Reflective"],
-  faces = [Cloud, Smile, Moon, Heart, Sun];
 const pages = ["My Diary", "Calendar", "Time Capsules", "Bookmarks"],
   icons = [BookOpen, CalendarDays, Hourglass, Bookmark];
-type Entry = {
-  id: number;
-  title: string;
-  body: string;
-  mood: number;
-  photo: string;
-  media?: string;
-  star?: boolean;
-  unlock?: number;
-  theme?: string;
-  finish?: number;
-  publicTitle?: boolean;
-  sticker?: string;
-  sketch?: string;
-  revealed?: boolean;
-  transcript?: string;
-};
-function LetterReader({ entry }: { entry: Entry }) {
-  const [back, showPhoto] = useState(Boolean(entry.photo));
-  const reader = useRef<HTMLDivElement>(null);
-  function turn() {
-    showPhoto(!back);
-    const dialog = reader.current?.closest("dialog");
-    if (dialog) dialog.scrollTop = 0;
-  }
-  return (
-    <div className="letterReader" ref={reader} data-back={back}>
-      <div className="turnSheet">
-        <div className="letterPaper letterFront" aria-hidden={back}>
-          <h2>{entry.title}</h2>
-          <p className="body">{entry.body}</p>
-        </div>
-        {entry.photo && (
-          <div className="letterPaper letterBack" aria-hidden={!back}>
-            <figure>
-              {entry.photo.startsWith("assets/") ? (
-                <MemoryArt src={entry.photo} variant="keepsakePhoto" />
-              ) : (
-                <img src={entry.photo} alt="Photo enclosed with the letter" />
-              )}
-              <figcaption>{entry.title}</figcaption>
-            </figure>
-          </div>
-        )}
-      </div>
-      <div className="turnControls">
-        <span className="tag">{moods[entry.mood]} {entry.sticker}</span>
-        {entry.photo && (
-          <button type="button" className="turnButton" onClick={turn}>
-            {back ? <>Read letter<ChevronRight size={17}/></> : <><ChevronLeft size={17}/>Back to photo</>}
-          </button>
-        )}
-      </div>
-    </div>
-  );
-}
 
-const samples: Entry[] = [
-  "An evening in Gion",
-  "First blossoms",
-  "Dusk over Fuji",
-  "A space of my own",
-  "Before the world wakes",
-  "Flowers on the way home",
-  "Dear future me",
-].map((title, i) => ({
-  title,
-  id: +today - [0, 1, 3, 5, 6, 9, 14][i] * day,
-  body: [
-    "The lanterns were just coming on as we turned down the little street. I could hear the soft clatter of dishes behind a curtain.",
-    "The first sakura opened by the river this morning. We stood under the branches until our tea went cold.",
-    "On the train home to Kyoto, the sky turned the softest shade of pink. We stayed until the last bit of light disappeared.",
-    "Finally finished setting up my little corner by the window.",
-    "I set my alarm early for our walk. Mugi had other plans and fell asleep beside my books.",
-    "Stopped by the flower stand after class and picked up a bunch for Mom.",
-    "I hope you still take the long way home.",
-  ][i],
-  mood: [0, 1, 2, 4, 0, 3, 2][i],
-  photo: i === 6 ? "" : "assets/" + (i < 3 ? "jp" : "") + i + ".jpg",
-  star: i === 1,
-  finish: i === 6 ? 1 : undefined,
-  unlock: i === 6 ? +today + 30 * day : undefined,
-}));
-samples.push({
-  title: "A letter from spring",
-  id: +today - 90 * day,
-  body: "Remember the day we took the wrong train and found a whole riverbank in bloom? I hope you still leave room for little detours.",
-  photo: "assets/jp1.jpg",
-  mood: 3,
-  finish: 0,
-  unlock: +today - day,
-  theme: "letters",
-});
-const finishOf = (e: Entry) =>
-  e.finish ?? Math.floor(e.id / 86400000) % finishes.length;
-const statuses = ["All letters", "Sealed", "Ready", "Opened"];
-const statusOf = (e: Entry) => (e.revealed ? 3 : locked(e) ? 1 : 2);
-function whenReady(date: number) {
-  const now = new Date(),
-    due = new Date(date);
-  const midnight = (d: Date) =>
-    Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-  const days = (midnight(due) - midnight(now)) / day;
-  return days === 0
-    ? "Opens today"
-    : days === 1
-      ? "Opens tomorrow"
-      : "Opens in " + days + " days";
-}
-const pending = (e: Entry) => !!e.unlock && !e.revealed;
-function size(e: Entry) {
-  return [e.media, e.photo, e.sketch].reduce(
-    (n, s) => n + (s?.startsWith("data:") ? (s.length * 0.75) / 1048576 : 0),
-    0,
-  );
-}
-const locked = (e: Entry) => (e.unlock || 0) > Date.now();
-function Countdown({ date }: { date: number }) {
-  const [now, tick] = useState(Date.now());
-  useEffect(() => {
-    let timer = setInterval(() => tick(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-  let s = Math.ceil((date - now) / 1000);
-  return (
-    <p>
-      {s > 0
-        ? Math.floor(s / 86400) +
-          "d " +
-          (Math.floor(s / 3600) % 24) +
-          "h " +
-          (Math.floor(s / 60) % 60) +
-          "m " +
-          (s % 60) +
-          "s remaining"
-        : "Ready to open"}
-    </p>
-  );
-}
 function App({ user, logout }: { user: Profile; logout: () => void }) {
   const nameKey = "tomoniName" + user.id,
     plusKey = "tomoniPlus" + user.id;
-  const [entries, update] = useState<Entry[]>([]),
-    [page, go] = useState(0),
+  const [page, go] = useState(0),
     [list, toggle] = useState(false),
     [status, setStatus] = useState(0),
     [filter, choose] = useState(-1),
@@ -219,6 +68,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
     [reading, busy] = useState(false),
     [, tick] = useState(0);
   const recognition = useRef<any>(null);
+  const { entries, save } = useJournal(user, warn);
   const used = entries.reduce((n, e) => n + size(e), 0);
   const ready = entries.filter((a) => pending(a) && !locked(a)).length;
   useEffect(() => {
@@ -228,14 +78,6 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null),
     recorder = useRef<MediaRecorder | null>(null),
     preview = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    loadJournal(user)
-      .then((data) => {
-        update(data ?? samples);
-        if (!data) return saveJournal(user, samples);
-      })
-      .catch(() => warn("Can't access local storage."));
-  }, []);
   function navigate(i: number) {
     window.scrollTo(0, 0);
     go(i);
@@ -245,16 +87,6 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
     find(false);
     pick("");
     show(false);
-  }
-  async function save(data: Entry[]) {
-    try {
-      await saveJournal(user, data);
-      update(data);
-      return true;
-    } catch {
-      warn("Could not save. Check browser storage or try a smaller file.");
-      return false;
-    }
   }
   function display(e: Entry, write = false) {
     show(false);
@@ -483,50 +315,10 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
         <section className={"hero scene" + page}>
           <Cover page={page} />
           <div className="intro">
-            {!page ? (
-              <>
-                <small>
-                  {fmt(+today, {
-                    weekday: "long",
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </small>
-                <h1>
-                  Good{" "}
-                  {today.getHours() < 12
-                    ? "morning"
-                    : today.getHours() < 18
-                      ? "afternoon"
-                      : "evening"}
-                  , {name}.
-                </h1>
-                <div>What would you like to remember today?</div>
-              </>
-            ) : (
-              <>
-                <small lang="ja">
-                  {["", "思い出の暦", "未来への手紙", "しおり"][page]}
-                </small>
-                <h1>
-                  {["", "Memory calendar", "Time capsules", "Bookmarks"][page]}
-                </h1>
-                <div>
-                  {page === 1
-                    ? "Choose a day to revisit your memories."
-                    : page === 2
-                      ? ready
-                        ? ready +
-                          " ready to open · " +
-                          entries.filter(locked).length +
-                          " sealed"
-                        : "Letters to your future self."
-                      : entries.filter((e) => e.star).length +
-                        " saved memories"}
-                </div>
-              </>
-            )}
+            {page === 0 && <DiaryIntro name={name} />}
+            {page === 1 && <CalendarIntro />}
+            {page === 2 && <CapsulesIntro entries={entries} ready={ready} />}
+            {page === 3 && <BookmarksIntro entries={entries} />}
             <button
               className="primary"
               onClick={() =>
@@ -558,78 +350,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
           </div>
         </section>
         {page === 1 && (
-          <section className="calendar">
-            <div>
-              <button
-                aria-label="Previous month"
-                onClick={() => {
-                  move(new Date(month.getFullYear(), month.getMonth() - 1));
-                  pick("");
-                }}
-              >
-                <ChevronLeft />
-              </button>
-              <button onClick={() => pick("")}>
-                {fmt(+month, { month: "long", year: "numeric" })}
-              </button>
-              <button
-                aria-label="Next month"
-                onClick={() => {
-                  move(new Date(month.getFullYear(), month.getMonth() + 1));
-                  pick("");
-                }}
-              >
-                <ChevronRight />
-              </button>
-            </div>
-            {"SMTWTFS".split("").map((s, i) => (
-              <b key={i}>{s}</b>
-            ))}
-            {Array.from(
-              {
-                length: new Date(
-                  month.getFullYear(),
-                  month.getMonth() + 1,
-                  0,
-                ).getDate(),
-              },
-              (_, i) => {
-                let d = fmt(
-                  +new Date(month.getFullYear(), month.getMonth(), i + 1),
-                );
-                return (
-                  <button
-                    key={i}
-                    style={{
-                      gridColumn: i === 0 ? month.getDay() + 1 : undefined,
-                    }}
-                    className={
-                      date === d
-                        ? "selected"
-                        : entries.some((a) => fmt(a.id) === d)
-                          ? "marked"
-                          : ""
-                    }
-                    onClick={() => pick(date === d ? "" : d)}
-                  >
-                    {i + 1}
-                    <span className="dots">
-                      {entries
-                        .filter((a) => fmt(a.id) === d)
-                        .slice(0, 3)
-                        .map((a) => (
-                          <i
-                            key={a.id}
-                            title={pending(a) ? "Capsule" : moods[a.mood]}
-                            className={pending(a) ? "caps" : "m" + a.mood}
-                          />
-                        ))}
-                    </span>
-                  </button>
-                );
-              },
-            )}
-          </section>
+          <Calendar entries={entries} month={month} move={move} date={date} pick={pick} />
         )}
         <div className="tools">
           <span className="flower" aria-hidden="true">
@@ -673,22 +394,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
           </div>
         </div>
         {page === 2 && (
-          <div className="letterTabs" role="group" aria-label="Letter status">
-            {statuses.map((label, i) => (
-              <button
-                key={label}
-                aria-pressed={status === i}
-                onClick={() => setStatus(i)}
-              >
-                {label}
-                <span>
-                  {i
-                    ? matching.filter((a) => statusOf(a) === i).length
-                    : matching.length}
-                </span>
-              </button>
-            ))}
-          </div>
+          <LetterTabs matching={matching} status={status} setStatus={setStatus} />
         )}
         {finding && (
           <input
@@ -726,89 +432,7 @@ function App({ user, logout }: { user: Profile; logout: () => void }) {
             </p>
           </div>
         )}
-        <div className={list ? "grid list" : "grid"}>
-          {visible.map((a) => {
-            const Face = faces[a.mood];
-            return (
-              <article
-                key={a.id}
-                className={
-                  (a.theme || "") + (pending(a) || page === 2 ? " folded" : "")
-                }
-                data-state={page === 2 ? statusOf(a) : undefined}
-              >
-                <button className="card" onClick={() => display(a)}>
-                  <div className="photo">
-                    {pending(a) || page === 2 ? (
-                      <Capsule
-                        finish={finishOf(a)}
-                        collection={page === 2}
-                        ready={!locked(a)}
-                        date={fmt(a.unlock!)}
-                      />
-                    ) : a.photo ? (
-                      <MemoryArt src={a.photo} />
-                    ) : (
-                      <BookOpen size={48} />
-                    )}{" "}
-                    {page !== 2 && !pending(a) && a.sticker}
-                  </div>
-                  {page === 2 ? (
-                    <div className="letterInfo">
-
-                      <h3>
-                        {a.revealed || a.publicTitle
-                          ? a.title
-                          : finishes[finishOf(a)].name + " capsule"}
-                      </h3>
-                      <div className="letterStatus">
-                        {locked(a) ? (
-                          <Hourglass size={14} />
-                        ) : (
-                          <Mail size={15} />
-                        )}
-                        {locked(a)
-                          ? whenReady(a.unlock!)
-                          : a.revealed
-                            ? "Opened"
-                            : "Ready to read"}
-                      </div>
-                    </div>
-                  ) : (
-                    !pending(a) && (
-                      <div className="copy">
-                        <div className="meta">
-                          {fmt(a.id)}
-                          <span className={"m" + a.mood}>
-                            <Face />
-                            {moods[a.mood]}
-                          </span>
-                        </div>
-                        <h3>{a.title}</h3>
-                        <p>{a.body || a.transcript || "View memory"}</p>
-                      </div>
-                    )
-                  )}
-                </button>
-                {!pending(a) && (
-                  <button
-                    aria-label={a.star ? "Remove bookmark" : "Bookmark"}
-                    className="star"
-                    onClick={() =>
-                      save(
-                        entries.map((t) =>
-                          t === a ? { ...t, star: !t.star } : t,
-                        ),
-                      )
-                    }
-                  >
-                    <Bookmark fill={a.star ? "currentColor" : "none"} />
-                  </button>
-                )}
-              </article>
-            );
-          })}
-        </div>
+        <EntryGrid list={list} visible={visible} entries={entries} page={page} display={display} save={save} />
         {!e && error}
       </main>
       <dialog

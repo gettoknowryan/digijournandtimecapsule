@@ -136,7 +136,7 @@ const { chromium } = require("playwright"),
     }
     fs.writeFileSync(
       "gallery.html",
-      `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Tomoni · Screen gallery</title><link rel=stylesheet href="style.css"><link rel=stylesheet href="paper.css"><style>main{padding:40px 0}section{display:grid;grid-template-columns:3.5fr 1.1fr;gap:16px;margin:18px 0 55px}img{width:100%;border-radius:8px;border:1px solid #d6ccc2}h1{margin-bottom:32px}a{color:inherit}@media(max-width:650px){section{display:block}section a+a img{max-width:280px}}</style><main><a href="index.html">Open Tomoni ↗</a><h1>共に · Screen gallery</h1>` +
+      `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Tomoni · Screen gallery</title><link rel=stylesheet href="src/styles/style.css"><link rel=stylesheet href="src/styles/paper.css"><style>main{padding:40px 0}section{display:grid;grid-template-columns:3.5fr 1.1fr;gap:16px;margin:18px 0 55px}img{width:100%;border-radius:8px;border:1px solid #d6ccc2}h1{margin-bottom:32px}a{color:inherit}@media(max-width:650px){section{display:block}section a+a img{max-width:280px}}</style><main><a href="index.html">Open Tomoni ↗</a><h1>共に · Screen gallery</h1>` +
         pages
           .map(
             (n) =>

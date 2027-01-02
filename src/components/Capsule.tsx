@@ -1,4 +1,4 @@
-import { painted, pigment, loaded } from "./Pigment";
+import { painted, pigment, loaded } from "../utils/Pigment";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { useEffect, useRef } from "react";
 import * as T from "three";
